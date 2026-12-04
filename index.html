@@ -1681,10 +1681,11 @@ async function loadSeed() {
     fill.style.width = `${clamp(pct, 12, 92)}%`;
     msg.textContent = `loading PubMed seed · ${(bytes / 1048576).toFixed(1)} MB`;
   };
-  const core = await getJSON('data/core.json', g => show(g, 18 + (g / 250000) * 14));
+  const core = await getJSON('data/core.json?v=1164', g => show(g, 18 + (g / 1700000) * 14));
+  const dv = encodeURIComponent(core.harvested || '1');
   const sizes = new Array(core.parts).fill(0);
   const parts = await Promise.all(Array.from({ length: core.parts }, (_, k) =>
-    getJSON(`data/papers-${k}.json`, g => { sizes[k] = g; const tot = sizes.reduce((a, b) => a + b, 0); show(tot, 32 + Math.min(58, (tot / 2900000) * 58)); })
+    getJSON(`data/papers-${k}.json?v=${dv}`, g => { sizes[k] = g; const tot = sizes.reduce((a, b) => a + b, 0); show(tot, 32 + Math.min(58, (tot / (core.parts * 3200000)) * 58)); })
   ));
   core.papers = Object.assign({}, ...parts);
   return core;
