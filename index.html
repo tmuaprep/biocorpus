@@ -415,7 +415,11 @@ html,body{font:12.5px/1.5 var(--sans);letter-spacing:-.005em;font-feature-settin
 .lab.box i{width:6px;height:6px;border-radius:50%;display:inline-block;flex:none}
 .lab.box span{color:var(--dm);font-variant-numeric:tabular-nums}
 .lab.box.hot{border-color:#fff;background:rgba(20,20,22,.94)}
-.lab.tl{transform:translate(0,-100%)}
+.lab.tl{transform:translate(0,-100%)}.lab.tl2{transform:translate(0,0)}
+.lab.tick.col{transform:translate(-50%,-100%);font-size:9.5px;color:var(--mu)}
+.lab.tick.sub{transform:translate(0,0);font-size:9px;color:rgba(255,255,255,.45)}
+.viewas{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.viewas button{all:unset;cursor:pointer;font-size:10.5px;color:var(--mu);border:1px solid var(--ln);border-radius:4px;padding:3px 8px}.viewas button:hover{color:var(--ink);border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.04)}
+#formHint{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);z-index:8;font-size:11px;color:var(--dm);pointer-events:none;transition:opacity .4s;white-space:nowrap}
 .lab.tick{border:0;background:transparent;color:var(--dm);font-size:9.5px;padding:0;font-variant-numeric:tabular-nums;-webkit-backdrop-filter:none;backdrop-filter:none}
 .lab.note{border:0;background:transparent;color:var(--dm);font-size:10.5px}
 #legend .row{font-size:11.5px}
@@ -492,7 +496,7 @@ html,body{font:12.5px/1.5 var(--sans);letter-spacing:-.005em;font-feature-settin
 </nav>
 
 <div id="stageTop">
-  <div id="formBar" role="tablist" aria-label="Form"><span class="fg">Atlas</span><button data-v="0" class="on">Anatomy</button><button data-v="1">Shells</button><button data-v="2">Constellation</button><button data-v="3">Clusters</button><span class="sep"></span><span class="fg">Papers</span><button data-v="4">Wheel</button><button data-v="5">Ribbon</button><button data-v="6">Grid</button><button data-v="7">Spheres</button><button data-v="8">Helix</button></div>
+  <div id="formBar" role="tablist" aria-label="Form"><span class="fg">Atlas</span><button data-v="0" class="on">Anatomy</button><button data-v="1">Shells</button><button data-v="2">Constellation</button><button data-v="3">Clusters</button><span class="sep"></span><span class="fg">Papers</span><button data-v="4">Wheel</button><button data-v="5">Ribbon</button><button data-v="6">Grid</button><button data-v="7">Spheres</button><button data-v="8">Helix</button><button data-v="9">Matrix</button><button data-v="10">Bars</button><button data-v="11">Spiral</button><button data-v="12">Nebula</button><button data-v="13">Treemap</button></div>
   <div id="layerBar" role="toolbar" aria-label="Anatomical layers and angles">
     <button data-l="-1" class="on">Full Body</button>
     <button data-l="1">Muscles</button>
@@ -632,6 +636,7 @@ html,body{font:12.5px/1.5 var(--sans);letter-spacing:-.005em;font-feature-settin
 <div id="tip"><div class="tn"></div><div class="ts"></div></div>
 <div id="cmd"><div id="cmdbox" class="pn"><input id="cmdin" placeholder="Search an organ, muscle, compound, pathway, or PMID…" aria-label="Search atlas"><div id="cmdres"></div></div></div>
 <div id="toast"></div>
+<div id="formHint"></div>
 <div id="boot"><div class="box"><b><em>bio</em>corpus</b><div id="bootbar"><div id="bootfill"></div></div><span id="bootmsg">initializing WebGL2 atlas…</span></div></div>
 
 <script>
@@ -1196,8 +1201,16 @@ void main(){
     vec2 q = k.xy - vec2(0., 1.);
     k.xy = vec2(0., 1.) + mat2(cos(a), sin(a), -sin(a), cos(a)) * q;
   }
-  vec3 dpos = mix(aT0, aT1, uTm);
-  vec3 p = aA * uW.x + aS * uW.y + k * uW.z + aC * uW.w + dpos * uWd;
+  // staggered, arcing morphs: each particle leaves on its own beat and lifts out of plane mid-flight
+  float hs = h1(ph * 523.);
+  float tml = smoothstep(hs * .45, hs * .45 + .55, uTm);
+  vec3 dpos = mix(aT0, aT1, tml);
+  dpos.z += sin(tml * 3.14159) * (h1(ph * 77.) - .5) * 1.3 * (1. - step(.999, uTm));
+  dpos += vec3(sin(uT * .7 + ph * 40.), cos(uT * .6 + ph * 31.), sin(uT * .5 + ph * 23.)) * .005;
+  float aw = uW.x + uW.y + uW.z + uW.w;
+  vec3 apos = (aA * uW.x + aS * uW.y + k * uW.z + aC * uW.w) / max(aw, 1e-4);
+  float wd = smoothstep(hs * .4, hs * .4 + .6, uWd);
+  vec3 p = aw < 1e-4 ? dpos : mix(apos, dpos, wd);
   float maxW = max(max(max(uW.x, uW.y), max(uW.z, uW.w)), uWd);
   float mid = 1. - maxW;
   p += (vec3(h1(ph*91.), h1(ph*57.+3.), h1(ph*13.+7.)) - .5) * mid * 2.0;
@@ -2088,7 +2101,7 @@ function frame(now) {
   S.occL += (S.occLg - S.occL) * Math.min(1, k * 1.6);
   S.occR += (S.occRg - S.occR) * Math.min(1, k * 1.6);
   dimIn = Math.min(1, dimIn + dt * 0.9);
-  if (S.rot && !drag && !TW) CAM.yaw += dt * 0.065 * S.orb * (S.form === 0 ? 1 : S.form === 3 ? 0.5 : S.form === 7 ? 0.35 : S.form === 8 ? 0.8 : S.form >= 4 ? 0 : 0.25);
+  if (S.rot && !drag && !TW) CAM.yaw += dt * 0.065 * S.orb * (S.form === 0 ? 1 : S.form === 3 ? 0.5 : S.form === 7 ? 0.35 : S.form === 8 ? 0.8 : S.form === 12 ? 0.55 : S.form >= 4 ? 0 : 0.25);
 
   // adaptive resolution: hold ~60fps by trading render scale, never below 0.6x
   PERF.acc += dt; PERF.n++;
@@ -2108,7 +2121,7 @@ function frame(now) {
     drawN: Math.round(NB * S.den), poolStart: NB, poolN: POOLc,
     bloom: S.bloom * (S.solid ? 0.35 : 0.86), pulse: S.pul ? 1 : 0, speed: 0.6 + S.orb * 0.4, solid: S.solid,
     dataAll: (TB.drill.length || TB.hidden.size) ? 1 : 0, dataTint: S.form < 4 && TB.color !== 'anatomical' ? 1 : 0,
-    tm: dataTm(), dataCol: dataColMode(), hoverG: HOVG, selG: -1, cat: CAT,
+    tm: dataTm(), dataCol: dataColMode(), hoverG: HOVG >= 0 ? HOVG : HOVG2, selG: -1, cat: CAT,
     lineSets: [
       ['anat', S.fil ? Math.max(0, (S.w[0] - 0.12) / 0.88) * dimIn : 0, 0],
       ['path', (S.comp || S.pathName || S.synSel.length) ? Math.max(0, (S.w[0] - 0.12) / 0.88) * 0.85 : 0, 0],
@@ -2126,6 +2139,7 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
+let HOVG2 = -1;
 const PERF = { acc: 0, n: 0, scale: 1, sig: '', lblRev: 0 };
 let SYSCOL = new Float32Array(18), REGE = new Float32Array(18), REGSYS = new Float32Array(18);
 function uniformsFromData() {
@@ -2278,12 +2292,12 @@ function hoverAt(x, y) {
   HC = h && h.cluster ? h.cluster : null;
   S.hover = r;
   $('#gl').style.cursor = h ? 'pointer' : 'grab';
-  if (!h) { tip.style.display = 'none'; hoverLeader = ''; HOVP = -1; return; }
+  if (!h) { tip.style.display = 'none'; hoverLeader = ''; HOVP = -1; HOVG2 = -1; return; }
   let title = '', sub = '', anchor = null;
   if (h.paper) {
     const p = h.paper; title = p.t.length > 96 ? p.t.slice(0, 94) + '…' : p.t;
     const g = DGROUPS[DGIDX[p.i]]; sub = `${p.y || 'n.d.'} · ${TYPEN[p.ty] || ''} · ${g ? g.k : ''} · PMID ${p.pmid}`;
-    anchor = proj([CPU.ANC[p.i * 3], CPU.ANC[p.i * 3 + 1], CPU.ANC[p.i * 3 + 2]]); HOVP = p.i;
+    anchor = proj([CPU.ANC[p.i * 3], CPU.ANC[p.i * 3 + 1], CPU.ANC[p.i * 3 + 2]]); HOVP = p.i; HOVG2 = DGIDX[p.i];
   } else if (HN) {
     title = HN.kind === 'pap' ? `PMID ${HN.ref.id}` : (HN.full || HN.label);
     sub = HN.kind === 'pap' ? `${HN.pp.y || ''} · ${TYN[HN.pp.ty] || ''}` : (HN.sub || HN.kind);
@@ -2465,7 +2479,7 @@ function setForm(f) {
   if (f === 3) clusterLines();
   if (f >= 4) { buildData(f); if (innerWidth > 860) { $('#arrange').classList.add('open'); $('#nArr') && $('#nArr').classList.add('on'); syncLayout(); } }
   else { leaveData(f); if (TB.drill.length || TB.hidden.size) computeQ(); arrangePanel(); }
-  updateCtxBar(); PERF.lblRev++;
+  updateCtxBar(); PERF.lblRev++; showHint(f);
   flyTo(f === 0 && S.sel >= 0 ? { t: REPS[S.sel].c, dist: clamp(REPS[S.sel].ext * 5.2 + 1.65, 2.1, 6.2), pitch: 0.07 } : CAMDEF(), 1.15);
 }
 
@@ -2526,7 +2540,7 @@ function regionDossier(i, tab = 'ov', push = true) {
   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
     <button class="btn sm" id="dFocusBtn">Focus organ</button>
     <button class="btn sm" id="dStarBtn">Open star-map</button>
-    <button class="btn sm" id="dWheelBtn">Papers as wheel</button>
+
     <button class="btn sm" id="dScrapeBtn">Search live PubMed</button>
   </div>
   <div class="tabs"><button data-tab="ov" class="${tab === 'ov' ? 'on' : ''}">Overview</button><button data-tab="pp" class="${tab === 'pp' ? 'on' : ''}">Papers (${fmt(new Set(ps.flatMap(p => p.ids).concat(R.land || [])).size)})</button></div>`;
@@ -2548,7 +2562,7 @@ function regionDossier(i, tab = 'ov', push = true) {
   openDossier(body, head, push ? { key: 'r:' + i, label: R.short, open: () => { selectRegion(i); regionDossier(i, 'ov', true); } } : null);
   $('#dFocusBtn').onclick = () => { if (S.form !== 0) setForm(0); selectRegion(i); };
   $('#dStarBtn').onclick = () => { setForm(2); buildConstellation({ t: 'r', i }); };
-  $('#dWheelBtn').onclick = () => openAsData(4, [{ f: 'hasReg', v: R.i, label: R.name }], 'compound');
+  { const host = $('#dhead'); host.insertAdjacentHTML('beforeend', `<div class="hd" style="margin-top:10px">View its papers as</div>${viewAsHTML()}`); bindViewAs(host, [{ f: 'hasReg', v: R.i, label: R.name }], 'compound'); }
   $('#dScrapeBtn').onclick = () => { setView('harvester'); harvForm(R.i, ''); };
   bindDossier(() => regionDossier(i, tab, false));
 }
@@ -2561,7 +2575,7 @@ function compDossier(id, push = true) {
   const shared = Object.values(COMP).filter(o => o.id !== id).map(o => [o, o.paths.filter(w => c.paths.includes(w)).length + o.regs.filter(r => c.regs.includes(r)).length * 0.5]).filter(x => x[1] >= 1.5).sort((a, b) => b[1] - a[1]).slice(0, 6);
   const head = `<span class="hd">Compound · ${esc(c.cls)}</span><h2>${esc(c.name)}</h2><div class="meta">${esc(c.alias || '—')}</div>
   <div class="kv"><div><b>${fmt(c.total)}</b><span>PubMed records</span></div><div><b>${ps.length}</b><span>Body regions</span></div><div><b>Tier ${c.tier}</b><span>Peak evidence</span></div></div>
-  <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm${S.comp === id ? ' on' : ''}" id="dHl">${S.comp === id ? 'Pathways lit' : 'Highlight pathways'}</button><button class="btn sm" id="dConst">Open star-map</button><button class="btn sm" id="dTime">Timeline by region</button><button class="btn sm" id="dAddStack">+ Add to stack</button><button class="btn sm" id="dAI" style="display:none">AI synthesis</button></div>`;
+  <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm${S.comp === id ? ' on' : ''}" id="dHl">${S.comp === id ? 'Pathways lit' : 'Highlight pathways'}</button><button class="btn sm" id="dConst">Open star-map</button><button class="btn sm" id="dAddStack">+ Add to stack</button><button class="btn sm" id="dAI" style="display:none">AI synthesis</button></div>`;
   let body = `<div class="dsec"><span class="hd">Evidence mix · ${fmt(all.length)} linked papers</span><div class="bar" style="height:6px">${[['M', '#fff'], ['R', '#ffd166'], ['C', '#ff6b2b'], ['P', '#7a1222']].map(([k, col]) => `<i style="width:${ty[k] / tot * 100}%;background:${col}"></i>`).join('')}</div><div class="mono cs" style="display:flex;justify-content:space-between;margin-top:5px"><span>MA ${ty.M}</span><span>RCT ${ty.R}</span><span>Clinical ${ty.C}</span><span>Preclin ${ty.P}</span></div></div>
   <div id="aiOut" class="note" style="display:none;white-space:pre-wrap;color:#cfd6e0"></div>
   <div class="dsec"><span class="hd">Mechanisms &amp; pathways</span><div class="chipz">${[...new Set(c.paths.concat(ps.flatMap(p => p.pw)))].map(w => `<button data-pw="${esc(w)}">${esc(w)}</button>`).join('')}</div></div>
@@ -2572,7 +2586,7 @@ function compDossier(id, push = true) {
   openDossier(body, head, push ? { key: 'c:' + id, label: c.name, open: () => { highlightCompound(id); compDossier(id, true); } } : null);
   $('#dHl').onclick = () => { highlightCompound(id, S.comp !== id); compDossier(id, false); };
   $('#dConst').onclick = () => { setForm(2); buildConstellation({ t: 'c', id }); };
-  $('#dTime').onclick = () => openAsData(5, [{ f: 'hasComp', v: id, label: c.name }], 'region');
+  { const host = $('#dhead'); host.insertAdjacentHTML('beforeend', `<div class="hd" style="margin-top:10px">View its papers as</div>${viewAsHTML()}`); bindViewAs(host, [{ f: 'hasComp', v: id, label: c.name }], 'region'); }
   $('#dAddStack').onclick = () => {
     if (!S.synSel.includes(id)) S.synSel = S.synSel.concat(id).slice(-4);
     setView('synergies');
@@ -3047,23 +3061,24 @@ function refilter() {
 let tourAbort = 0;
 async function tour() {
   const myId = ++tourAbort;
+  const tb = (o) => { Object.assign(TB, { color: 'group', size: 'evidence', order: 'count', group2: 'type' }, o); TB.hidden = new Set(); TB.colorUser = false; };
   const steps = [
-    ['Full Body · Natural anatomical view', () => { resetView(); setForm(0); setPal(0); }],
-    ['Muscular System · sculpted fibers & joints', () => { setLayer(1); setAngle('front'); }],
-    ['Posterior view · back & lower musculature', () => { setAngle('back'); }],
-    ['Nervous System · brain, spine & peripheral nerves', () => { setLayer(0); setAngle('side'); }],
-    ['Creatine illuminates every target organ & pathway', () => { setLayer(-1); setAngle('front'); highlightCompound('creatine'); compDossier('creatine'); }],
-    ['Shells · radial evidence wheel by system & study tier', () => { closeDossier(true); setForm(1); }],
-    ['Clusters · 6 physiological systems in 3D space', () => { setForm(3); }],
-    ['Wheel · every particle is a paper, radius is publication year', () => { Object.assign(TB, PRESETS[0].tb); TB.drill = []; TB.hidden = new Set(); setForm(4); }],
-    ['Ribbon · each compound as a stream through time', () => { Object.assign(TB, PRESETS[2].tb); setForm(5); }],
-    ['Helix · human evidence and preclinical strands, meta-analyses bridge both', () => { Object.assign(TB, PRESETS[3].tb); setForm(8); }],
-    ['Back to centered Full Body atlas', () => { setForm(0); resetView(); }]
+    ['13,391 PubMed papers, one particle each, sculpted into a body', () => { resetView(); TB.drill = []; setForm(0); setPal(0); }],
+    ['Muscular system · every fibre is literature on that tissue', () => { setLayer(1); setAngle('front'); }],
+    ['The same particles, re-sorted: a wheel of body systems through time', () => { setLayer(-1); tb({ group: 'system' }); TB.drill = []; setForm(4); }],
+    ['A time spiral · each arm a measured outcome', () => { tb({ group: 'outcome' }); setForm(11); }],
+    ['Compound × study-design matrix', () => { tb({ group: 'compound', group2: 'type' }); setForm(9); }],
+    ['Papers per year, stacked · the field took off after 2015', () => { tb({ group: 'system' }); setForm(10); }],
+    ['Region nebulae · filaments are papers shared between organs', () => { tb({ group: 'region' }); setForm(12); }],
+    ['Drill into Creatine', () => { tb({ group: 'region' }); TB.drill = [{ f: 'hasComp', v: 'creatine', label: 'Creatine' }]; setForm(5); compDossier('creatine'); }],
+    ['…and back to the body: only Creatine research stays lit', () => { closeDossier(true); S._noCarry = true; setForm(0); S._noCarry = false; }],
+    ['Treemap · compound class › study design', () => { TB.drill = []; tb({ group: 'class', group2: 'type' }); setForm(13); }],
+    ['Back to the atlas', () => { TB.drill = []; setForm(0); resetView(); }]
   ];
   for (const [m, f] of steps) {
     if (tourAbort !== myId) return;
     toast(m); f();
-    await new Promise(r => setTimeout(r, 3800));
+    await new Promise(r => setTimeout(r, 4600));
   }
 }
 
@@ -3102,6 +3117,7 @@ function bindInput() {
       return;
     }
     if (/input|select|textarea/i.test(document.activeElement.tagName)) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); setForm((S.form + (e.key === 'ArrowRight' ? 1 : 13)) % 14); return; }
     if (e.key === 'f' || e.key === 'F') focusSel();
     else if (e.key === 'Escape') {
       if ($('#view').classList.contains('open')) { $('#view').classList.remove('open'); $('#bView').classList.remove('on'); syncLayout(); }
@@ -3202,7 +3218,7 @@ function bindInput() {
 
 // ================= DATA FORMS — every particle is a PubMed paper =================
 // Forms 4..8 re-sort the same particle cloud by any facet of the literature, like a table builder.
-const FORM_NAMES = ['Anatomy', 'Shells', 'Constellation', 'Clusters', 'Wheel', 'Ribbon', 'Grid', 'Spheres', 'Helix'];
+const FORM_NAMES = ['Anatomy', 'Shells', 'Constellation', 'Clusters', 'Wheel', 'Ribbon', 'Grid', 'Spheres', 'Helix', 'Matrix', 'Bars', 'Spiral', 'Nebula', 'Treemap'];
 const CATHEX = ['#ff5a4e', '#ff9330', '#ffc845', '#d9e85a', '#86e06a', '#36dca0', '#2ccfd6', '#45a6ff', '#6a7dff', '#9a6bff', '#c95cf0', '#ff5cbf', '#ff8fa8', '#e7ad82', '#b9d79e', '#97cfee', '#c4b6ff', '#f4d6a4', '#7fe0c2', '#ffb08a', '#d0ff8a', '#ffb8e8', '#a9bccf', '#8a8f99'];
 const CAT = new Float32Array(CATHEX.flatMap(hex3));
 const OTHER = 23;
@@ -3217,7 +3233,7 @@ const FACETS = {
   pathway: { n: 'Pathway signal', key: p => { for (let i = 0; i < 14; i++) if (p.w >> i & 1) return D.PW[i]; return 'No pathway signal'; }, next: 'compound' },
   period: { n: 'Publication period', key: p => !p.y ? 'Undated' : p.y < 2000 ? 'Before 2000' : p.y < 2010 ? '2000–2009' : p.y < 2016 ? '2010–2015' : p.y < 2020 ? '2016–2019' : p.y < 2023 ? '2020–2022' : '2023–2026', next: 'type' }
 };
-const TB = { group: 'system', color: 'anatomical', size: 'evidence', order: 'count', hidden: new Set(), drill: [], counts: true, colorUser: false };
+const TB = { group: 'system', color: 'anatomical', size: 'evidence', order: 'count', hidden: new Set(), drill: [], counts: true, colorUser: false, group2: 'type' };
 let PAPL = [], PI = null, PSUB = null, DGROUPS = [], DGIDX = null, DLAB = [], DGUIDE = [], DCAM = null, TMS = 1, TMT = 0, HOVG = -1, HOVP = -1;
 
 function paperFacets() {
@@ -3337,7 +3353,7 @@ function layoutHelix(g) {
   return { anchor, jit: 0.014, G, L, cam: { yaw: 0.35, pitch: 0.1, span: [H + 1.4, 4.2], t: [0, C0[1], 0] } };
 }
 function circle(r, w) { const out = []; let prev = [r, C0[1], 0]; for (let k = 1; k <= 160; k++) { const a = k / 160 * 6.283, q = [Math.cos(a) * r, C0[1] + Math.sin(a) * r, 0]; out.push([prev, q, w]); prev = q; } return { multi: out }; }
-const LAYOUTS = { 4: layoutWheel, 5: layoutRibbon, 6: layoutGrid, 7: layoutSpheres, 8: layoutHelix };
+const LAYOUTS = { 4: (g) => layoutWheel2(g), 5: layoutRibbon, 6: layoutGrid, 7: layoutSpheres, 8: layoutHelix, 9: (g) => layoutMatrix(g), 10: (g) => layoutBars(g), 11: (g) => layoutSpiral(g), 12: (g) => layoutNebula(g), 13: (g) => layoutTreemap(g) };
 
 function buildData(form, keepFrom) {
   const g = groupPapers(), lay = LAYOUTS[form](g), N = CPU.N;
@@ -3366,7 +3382,7 @@ function buildData(form, keepFrom) {
   return lay;
 }
 // smooth data-to-data morph timer, read by frame()
-function dataTm() { if (TMS < 1) { TMS = Math.min(1, (performance.now() - TMT) / 1300); } const t = TMS; return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+function dataTm() { if (TMS < 1) { TMS = Math.min(1, (performance.now() - TMT) / 1800); } const t = TMS; return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 function dataCam() { const c = DCAM || { span: [6, 6], t: C0, yaw: 0, pitch: 0 }; return { yaw: c.yaw, pitch: c.pitch, dist: fitDist(c.span[0], c.span[1]), t: c.t }; }
 function rebuildData() { if (S.form >= 4) buildData(S.form); else { groupPapers(); computeQ(); arrangePanel(); updateCtxBar(); } PERF.lblRev++; }
 // carry the atlas context (selected organ / compound) into paper forms, and keep it when coming back
@@ -3388,6 +3404,8 @@ function pickData(mx, my) {
 }
 function drillInto(gi) {
   const g = DGROUPS[gi]; if (!g || g.other) return;
+  if (TB.group === 'region') { const R = REG.find(r => r.name === g.k); if (R) { S.sel = R.i; regionDossier(R.i); } }
+  else if (TB.group === 'compound') { const c = Object.values(COMP).find(c => c.name === g.k); if (c) { S.comp = c.id; compDossier(c.id); } }
   TB.drill.push({ f: TB.group, v: g.k }); TB.group = FACETS[TB.group].next; TB.hidden.clear(); HOVG = -1; rebuildData(); flyTo(dataCam(), 1.2);
 }
 function drillBack(k) { TB.drill = TB.drill.slice(0, k); TB.hidden.clear(); if (k < (TB._groupStack || []).length) { } rebuildData(); flyTo(dataCam(), 1.1); }
@@ -3398,7 +3416,7 @@ function dataLabels(place, svgPaths) {
   const items = [];
   for (const L of DLAB) {
     const q = proj(L.p); if (!q) continue;
-    if (L.cls === 'tick') { place(q[0], q[1], esc(L.h), 'tick', null); continue; }
+    if (L.cls.startsWith('tick')) { place(q[0], q[1], esc(L.h), L.cls, null); continue; }
     if (L.cls === 'note') { place(q[0], q[1], esc(L.h), 'note', null); continue; }
     items.push({ L, x: q[0], y: q[1], a: L.anchor ? proj(L.anchor) : null });
   }
@@ -3428,6 +3446,7 @@ function arrangePanel() {
   <div class="sec"><span class="hd">Start from</span><div class="presets">${PRESETS.map((p, k) => `<button data-pre="${k}">${esc(p.n)}</button>`).join('')}</div></div>
   <div class="sec"><span class="hd">Axes</span>
     <div class="field"><span>Group by</span><select id="tbG">${opt(TB.group, Object.entries(FACETS).map(([k, f]) => [k, f.n]))}</select></div>
+    <div class="field"><span>Across / rings</span><select id="tbG2">${opt(TB.group2, [['year', 'Publication year']].concat(Object.entries(FACETS).map(([k, f]) => [k, f.n])))}</select></div>
     <div class="field"><span>Order</span><select id="tbO">${opt(TB.order, [['count', 'Count'], ['name', 'Name'], ['evidence', 'Evidence'], ['year', 'Recency']])}</select></div></div>
   <div class="sec"><span class="hd">What shows</span>
     <div class="field"><span>Colour</span><select id="tbC">${opt(TB.color, [['anatomical', 'Anatomical'], ['group', 'Group'], ['system', 'Body system'], ['type', 'Study design'], ['year', 'Year'], ['evidence', 'Evidence score']])}</select></div>
@@ -3441,11 +3460,16 @@ function arrangePanel() {
   el.querySelectorAll('.gi').forEach(r => { r.onmouseenter = () => HOVG = +r.dataset.g; r.onmouseleave = () => HOVG = -1; });
   el.querySelectorAll('[data-pre]').forEach(b => b.onclick = () => { const p = PRESETS[+b.dataset.pre]; Object.assign(TB, p.tb); TB.hidden = new Set(); TB.drill = []; setForm(p.form); });
   const on = (id, k) => { const x = $(id); if (x) x.onchange = () => { TB[k] = x.value; if (k === 'color') TB.colorUser = true; if (k === 'group') TB.hidden.clear(); rebuildData(); if (k === 'group' && S.form >= 4) flyTo(dataCam(), 1.1); }; };
-  on('#tbG', 'group'); on('#tbO', 'order'); on('#tbC', 'color'); on('#tbS', 'size');
+  on('#tbG', 'group'); on('#tbG2', 'group2'); on('#tbO', 'order'); on('#tbC', 'color'); on('#tbS', 'size');
   $('#tbN').onchange = e => { TB.counts = e.target.checked; };
   el.querySelectorAll('#tbForms button').forEach(b => b.onclick = () => setForm(+b.dataset.v));
 }
 const PRESETS = [
+  { n: 'Compound × design matrix', form: 9, tb: { group: 'compound', group2: 'type', color: 'group', size: 'evidence', order: 'count' } },
+  { n: 'Papers per year', form: 10, tb: { group: 'system', color: 'group', size: 'uniform', order: 'count' } },
+  { n: 'Time spiral of outcomes', form: 11, tb: { group: 'outcome', color: 'group', size: 'evidence', order: 'count' } },
+  { n: 'Region nebula', form: 12, tb: { group: 'region', color: 'group', size: 'evidence', order: 'count' } },
+  { n: 'Class › design treemap', form: 13, tb: { group: 'class', group2: 'type', color: 'group', size: 'evidence', order: 'count' } },
   { n: 'Year × body system', form: 4, tb: { group: 'system', color: 'group', size: 'evidence', order: 'count' } },
   { n: 'Region × evidence', form: 6, tb: { group: 'region', color: 'evidence', size: 'design', order: 'evidence' } },
   { n: 'Compound timeline', form: 5, tb: { group: 'compound', color: 'group', size: 'evidence', order: 'count' } },
@@ -3463,7 +3487,10 @@ function paperDossier(p, push = true) {
   ${p.ch.length ? `<div class="dsec"><span class="hd">Indexed substances</span><div class="chipz">${p.ch.map(n => `<span>${esc(n)}</span>`).join('')}</div></div>` : ''}
   ${p.ds.length ? `<div class="dsec"><span class="hd">Doses mentioned in abstract</span><div class="chipz">${p.ds.map(d => `<span class="mono">${esc(d)}</span>`).join('')}</div><div class="note">Reported in the study, research reference only.</div></div>` : ''}
   <div class="dsec"><span class="hd">Abstract</span><div class="paper reader" data-p="${esc(p.pmid)}" data-kw="${esc(comps.map(c => COMP[c].re.source).join('|'))}"></div></div>`;
-  openDossier(body, head, push ? { key: 'p' + p.pmid, label: 'paper', open: () => paperDossier(p, true) } : null);
+  const head2 = head + `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><button class="btn sm" id="pBody">Show on body</button>${comps[0] ? `<button class="btn sm" id="pRel">More ${esc(COMP[comps[0]].name)} papers</button>` : ''}</div>`;
+  openDossier(body, head2, push ? { key: 'p' + p.pmid, label: 'paper', open: () => paperDossier(p, true) } : null);
+  $('#pBody').onclick = () => { S._noCarry = true; setForm(0); S._noCarry = false; setHi([...p.regs].map(r => [r, 1])); if (p.r >= 0) { S.sel = p.r; S.selC = REPS[p.r].c; S.selT = (performance.now() - T0) / 1000; flyTo({ t: REPS[p.r].c, dist: clamp(REPS[p.r].ext * 5.2 + 1.8, 2.2, 6.4), pitch: 0.07 }); } pathwayLines([...p.regs]); S.comp = comps[0] || null; updateCtxBar(); };
+  if ($('#pRel')) $('#pRel').onclick = () => openAsData(S.form >= 4 ? S.form : 4, [{ f: 'hasComp', v: comps[0], label: COMP[comps[0]].name }], 'region');
   const b = $('#dbody');
   b.querySelectorAll('[data-c]').forEach(x => x.onclick = () => { highlightCompound(x.dataset.c); compDossier(x.dataset.c); });
   b.querySelectorAll('[data-rg]').forEach(x => x.onclick = () => { setForm(0); selectRegion(+x.dataset.rg); regionDossier(+x.dataset.rg); });
@@ -3471,6 +3498,114 @@ function paperDossier(p, push = true) {
 }
 // open a data form pre-filtered from an anatomy/compound context
 function openAsData(form, drill, group) { TB.drill = drill; TB.group = group; TB.hidden = new Set(); closeDossier(true); S._noCarry = true; setForm(form); S._noCarry = false; }
+
+// ---- flow: "View as" chips that open any paper form pre-filtered to the current context
+const VIEWAS = [[4, 'Wheel'], [5, 'Ribbon'], [9, 'Matrix'], [10, 'Bars'], [11, 'Spiral'], [12, 'Nebula'], [13, 'Treemap'], [7, 'Spheres'], [8, 'Helix'], [6, 'Grid']];
+function viewAsHTML() { return `<div class="viewas">${VIEWAS.map(([f, n]) => `<button data-va="${f}">${n}</button>`).join('')}</div>`; }
+function bindViewAs(root, drill, group) { root.querySelectorAll('[data-va]').forEach(b => b.onclick = () => { const f = +b.dataset.va; if ((f === 9 || f === 13) && TB.group2 === 'year') TB.group2 = 'type'; openAsData(f, drill, group); }); }
+const FORM_HINTS = { 4: 'Wedges are groups · distance from centre is publication year', 5: 'Each band is a group flowing through time', 6: 'Small multiples · x is year, y is evidence score', 7: 'Sphere volume is the number of papers', 8: 'Human evidence and preclinical strands · meta-analyses bridge them', 9: 'Rows × columns cross-tab · bubble area is papers', 10: 'Papers per year, stacked by group', 11: 'Each arm is a group spiralling from 1990 out to 2026', 12: 'Group nebulae · filaments are papers shared between them', 13: 'Area is papers · nested by the second axis' };
+function showHint(f) { const el = $('#formHint'); if (!el) return; el.textContent = FORM_HINTS[f] ? `${FORM_NAMES[f]} — ${FORM_HINTS[f]} · ← → to switch views` : ''; el.style.opacity = FORM_HINTS[f] ? 1 : 0; clearTimeout(showHint.t); showHint.t = setTimeout(() => el.style.opacity = 0, 5200); }
+// ---- second axis (rings / across) and five more paper forms: Matrix, Bars, Spiral, Nebula, Treemap
+let DG2 = [], DG2IDX = null;
+function groupPapers2() {
+  const f2 = TB.group2 === TB.group ? (TB.group === 'type' ? 'system' : 'type') : TB.group2, F = FACETS[f2], counts = new Map();
+  for (const p of PAPL) if (DGIDX[p.i] >= 0) { const k = F.key(p); counts.set(k, (counts.get(k) || 0) + 1); }
+  let g = [...counts.entries()].map(([k, n]) => ({ k, n })).sort((a, b) => b.n - a.n);
+  if (g.length > 12) { const keep = g.slice(0, 11), rest = g.slice(11); keep.push({ k: `Other (${rest.length})`, n: rest.reduce((s, x) => s + x.n, 0), other: new Set(rest.map(x => x.k)) }); g = keep; }
+  const idx = new Map(); g.forEach((x, i) => { x.i = i; if (x.other) x.other.forEach(k => idx.set(k, i)); else idx.set(x.k, i); });
+  DG2IDX = new Int16Array(PAPL.length).fill(-1); for (const p of PAPL) if (DGIDX[p.i] >= 0) DG2IDX[p.i] = idx.get(F.key(p)) ?? -1;
+  DG2 = g; DG2.facet = f2; return g;
+}
+const short = (s, n = 16) => s.length > n ? s.slice(0, n - 1) + '…' : s;
+function layoutMatrix(g) {
+  const g2 = groupPapers2(), rows = g.filter(x => !x.hidden), m = g2.length, n = rows.length, cw = 0.66, gap = 0.05, ch = Math.min(0.34, 5.6 / Math.max(1, n) - gap);
+  const W = m * (cw + gap), H = n * (ch + gap), cnt = new Map(); let mx = 1;
+  for (const p of PAPL) if (DGIDX[p.i] >= 0) { const k = DGIDX[p.i] * 64 + DG2IDX[p.i]; const v = (cnt.get(k) || 0) + 1; cnt.set(k, v); if (v > mx) mx = v; }
+  const rowY = []; rows.forEach((x, r) => rowY[x.i] = C0[1] + H / 2 - r * (ch + gap) - ch / 2);
+  const anchor = p => { const c = DG2IDX[p.i], k = DGIDX[p.i] * 64 + c, f = Math.sqrt((cnt.get(k) || 1) / mx), cx = -W / 2 + c * (cw + gap) + cw / 2, cy = rowY[DGIDX[p.i]], a = hsh(p.i * 3.1) * 6.283, rr = Math.sqrt(hsh(p.i * 5.7)); return [cx + Math.cos(a) * rr * cw * 0.47 * f, cy + Math.sin(a) * rr * ch * 0.47 * f, (hsh(p.i * 7.3) - 0.5) * 0.04]; };
+  const G = [], L = [];
+  for (let c = 0; c <= m; c++) { const x = -W / 2 + c * (cw + gap) - gap / 2; G.push([[x, C0[1] - H / 2, 0], [x, C0[1] + H / 2, 0], 0.03]); }
+  rows.forEach(x => { const y = rowY[x.i]; G.push([[-W / 2, y - ch / 2 - gap / 2, 0], [W / 2, y - ch / 2 - gap / 2, 0], 0.025]); L.push({ p: [-W / 2 - 0.1, y, 0], h: x.k, n: x.n, gi: x.i, cls: 'grp right-al' }); });
+  g2.forEach((x, c) => L.push({ p: [-W / 2 + c * (cw + gap) + cw / 2, C0[1] + H / 2 + 0.14, 0], h: short(x.k, 14), cls: 'tick col' }));
+  L.push({ p: [0, C0[1] + H / 2 + 0.42, 0], h: `Rows: ${FACETS[TB.group].n} · Columns: ${FACETS[DG2.facet].n} · bubble area = papers`, cls: 'note' });
+  return { anchor, jit: 0.006, G, L, cam: { yaw: 0, pitch: 0, span: [H + 1.1, W + 3.0], t: [-0.8, C0[1] + 0.15, 0] } };
+}
+function layoutBars(g) {
+  const W = 8.2, H = 4.6, bins = Y1 - Y0 + 1, bw = W / bins, by = new Array(bins).fill(0).map(() => []);
+  for (const p of PAPL) if (DGIDX[p.i] >= 0) by[clamp(Math.round(yN(p.y) * (bins - 1)), 0, bins - 1)].push(p.i);
+  const mx = Math.max(1, ...by.map(b => b.length)), rank = new Int32Array(PAPL.length), bin = new Int16Array(PAPL.length);
+  by.forEach((L, b) => { L.sort((a, c) => DGIDX[a] - DGIDX[c] || a - c); L.forEach((pi, r) => { rank[pi] = r; bin[pi] = b; }); });
+  const unit = H / mx, base = C0[1] - H / 2;
+  const anchor = p => { const b = bin[p.i]; return [-W / 2 + (b + 0.5) * bw + (hsh(p.i * 2.7) - 0.5) * bw * 0.72, base + (rank[p.i] + hsh(p.i * 4.1)) * unit, (hsh(p.i * 6.3) - 0.5) * 0.12]; };
+  const G = [[[-W / 2, base, 0], [W / 2, base, 0], 0.08]], L = [];
+  for (const k of [0.25, 0.5, 0.75, 1]) { const y = base + H * k; G.push([[-W / 2, y, 0], [W / 2, y, 0], 0.02]); L.push({ p: [-W / 2 - 0.22, y, 0], h: fmt(Math.round(mx * k)), cls: 'tick' }); }
+  for (const yy of [1990, 1995, 2000, 2005, 2010, 2015, 2020, 2025]) L.push({ p: [-W / 2 + (yy - Y0 + 0.5) * bw, base - 0.2, 0], h: String(yy), cls: 'tick' });
+  L.push({ p: [0, base + H + 0.35, 0], h: `Papers per publication year, stacked by ${FACETS[TB.group].n.toLowerCase()}`, cls: 'note' });
+  return { anchor, jit: 0.004, G, L, cam: { yaw: 0, pitch: 0.02, span: [H + 1.5, W + 1.6], t: [0, C0[1], 0] } };
+}
+function layoutSpiral(g) {
+  const vis = g.filter(x => !x.hidden), n = Math.max(1, vis.length), arm = []; vis.forEach((x, k) => arm[x.i] = k / n * 6.283);
+  const turns = 1.25, R0 = 0.35, R1 = 3.1;
+  const pos = (u, a0) => { const th = a0 + u * turns * 6.283, r = R0 + u * (R1 - R0); return [Math.cos(th) * r, C0[1] + Math.sin(th) * r]; };
+  const anchor = p => { const u = Math.pow(yN(p.y), 0.9), q = pos(u, arm[DGIDX[p.i]]), s = 0.05 + u * 0.2, a = hsh(p.i * 3.3) * 6.283, rr = Math.sqrt(-2 * Math.log(hsh(p.i * 1.9) + 1e-6)) * s * 0.5; return [q[0] + Math.cos(a) * rr, q[1] + Math.sin(a) * rr, (hsh(p.i * 7.7) - 0.5) * 0.12 * (1 - u * 0.5)]; };
+  const G = [], L = [];
+  vis.forEach(x => { let prev = pos(0, arm[x.i]); for (let k = 1; k <= 90; k++) { const q = pos(k / 90, arm[x.i]); G.push([[prev[0], prev[1], 0], [q[0], q[1], 0], 0.035]); prev = q; } const e = pos(1.03, arm[x.i]); L.push({ p: [e[0], e[1], 0], h: x.k, n: x.n, gi: x.i, cls: 'grp' }); });
+  for (const y of [2000, 2010, 2020]) { const r = R0 + Math.pow(yN(y), 0.9) * (R1 - R0); G.push(circle(r, 0.03)); }
+  L.push({ p: [0, C0[1] - R1 - 0.5, 0], h: 'Time spiral: each arm is a group, the core is 1990 and the rim is 2026', cls: 'note' });
+  return { anchor, jit: 0.01, G, L, cam: { yaw: 0, pitch: 0.18, span: [7.6, 8.6], t: [0, C0[1], 0] } };
+}
+function layoutNebula(g) {
+  const vis = g.filter(x => !x.hidden), n = vis.length, mx = Math.max(1, ...vis.map(x => x.n)), C = [];
+  vis.forEach((x, k) => { const y = n > 1 ? 1 - (k + 0.5) / n * 2 : 0, r = Math.sqrt(1 - y * y), a = k * 2.39996, R = 2.5; C[x.i] = { c: [Math.cos(a) * r * R * 1.15, C0[1] + y * R * 0.82, Math.sin(a) * r * R], s: 0.16 + 0.42 * Math.cbrt(x.n / mx), tw: hsh(k * 9.1) * 6.283 }; });
+  const anchor = p => { const q = C[DGIDX[p.i]], u = hsh(p.i * 2.1), arm = Math.floor(hsh(p.i * 3.9) * 3), a = arm * 2.094 + u * 4.2 + q.tw, rr = q.s * (0.15 + Math.pow(u, 0.7)), sp = q.s * 0.22 * Math.sqrt(-2 * Math.log(hsh(p.i * 5.3) + 1e-6)); return [q.c[0] + Math.cos(a) * rr + (hsh(p.i * 6.6) - 0.5) * sp, q.c[1] + Math.sin(a) * rr * 0.55 + (hsh(p.i * 7.1) - 0.5) * sp, q.c[2] + Math.sin(a * 1.3) * rr * 0.6 + (hsh(p.i * 8.9) - 0.5) * sp]; };
+  // filaments: groups that share papers (multi-region / multi-compound membership) or neighbours otherwise
+  const G = [], L = [], link = new Map(), mem = TB.group === 'region' ? (p => [...p.regs].map(r => REG[r].name)) : TB.group === 'compound' ? (p => [...p.cset].map(c => COMP[c].name)) : null;
+  const keyIdx = new Map(vis.map(x => [x.k, x.i]));
+  if (mem) for (const p of PAPL) { if (DGIDX[p.i] < 0) continue; const ks = mem(p).map(k => keyIdx.get(k)).filter(v => v != null); for (let a = 0; a < ks.length; a++) for (let b = a + 1; b < ks.length; b++) { const k = Math.min(ks[a], ks[b]) * 64 + Math.max(ks[a], ks[b]); link.set(k, (link.get(k) || 0) + 1); } }
+  else vis.forEach((x, k) => { const y = vis[(k + 1) % n]; if (y && y !== x) link.set(Math.min(x.i, y.i) * 64 + Math.max(x.i, y.i), 1); });
+  const lmx = Math.max(1, ...link.values());
+  [...link.entries()].sort((a, b) => b[1] - a[1]).slice(0, 60).forEach(([k, v]) => { const A = C[Math.floor(k / 64)], B = C[k % 64]; if (!A || !B) return; const mid = A.c.map((t, j) => (t + B.c[j]) / 2 * 0.55 + (j === 1 ? C0[1] * 0.45 : 0)); let prev = A.c; for (let s = 1; s <= 24; s++) { const t = s / 24, q = [0, 1, 2].map(j => (1 - t) * (1 - t) * A.c[j] + 2 * (1 - t) * t * mid[j] + t * t * B.c[j]); G.push([prev, q, 0.08 + 0.4 * v / lmx]); prev = q; } });
+  vis.forEach(x => { const q = C[x.i]; L.push({ p: [q.c[0], q.c[1] - q.s - 0.12, q.c[2]], h: x.k, n: x.n, gi: x.i, cls: 'grp' }); });
+  return { anchor, jit: 0.012, G, L, cam: { yaw: 0.4, pitch: 0.22, span: [6.8, 7.6], t: [0, C0[1], 0] } };
+}
+function squarify(items, x, y, w, h) { // items [{v,...}] -> rects
+  const out = [], tot = items.reduce((s, i) => s + i.v, 0) || 1; let rest = items.slice(), X = x, Y = y, Wd = w, Ht = h;
+  while (rest.length) {
+    const short = Math.min(Wd, Ht), area = Wd * Ht, rs = rest.reduce((s, i) => s + i.v, 0); let row = [], best = Infinity;
+    for (const it of rest) { const tr = row.concat(it), sum = tr.reduce((s, i) => s + i.v, 0) / rs * area, mxv = Math.max(...tr.map(i => i.v / rs * area)), mnv = Math.min(...tr.map(i => i.v / rs * area)), worst = Math.max(short * short * mxv / (sum * sum), sum * sum / (short * short * mnv)); if (worst > best) break; best = worst; row = tr; }
+    const sum = row.reduce((s, i) => s + i.v, 0) / rs * area, th = sum / short; let off = 0;
+    for (const it of row) { const len = it.v / rs * area / th; if (Wd >= Ht) out.push({ ...it, x: X, y: Y + off, w: th, h: len }); else out.push({ ...it, x: X + off, y: Y, w: len, h: th }); off += len; }
+    if (Wd >= Ht) { X += th; Wd -= th; } else { Y += th; Ht -= th; }
+    rest = rest.slice(row.length);
+  }
+  return out;
+}
+function layoutTreemap(g) {
+  const g2 = groupPapers2(), vis = g.filter(x => !x.hidden), W = 8.6, H = 5.0, pad = 0.05, cell = new Map(), L = [], G = [];
+  const top = squarify(vis.map(x => ({ v: x.n, x0: x })), -W / 2, C0[1] - H / 2, W, H);
+  for (const r of top) {
+    const sub = new Map(); for (const p of PAPL) if (DGIDX[p.i] === r.x0.i) sub.set(DG2IDX[p.i], (sub.get(DG2IDX[p.i]) || 0) + 1);
+    const inner = squarify([...sub.entries()].sort((a, b) => b[1] - a[1]).map(([c, v]) => ({ v, c })), r.x + pad, r.y + pad, Math.max(0.01, r.w - pad * 2), Math.max(0.01, r.h - pad * 2 - 0.12));
+    for (const s of inner) cell.set(r.x0.i * 64 + s.c, s);
+    const P = [[r.x, r.y], [r.x + r.w, r.y], [r.x + r.w, r.y + r.h], [r.x, r.y + r.h], [r.x, r.y]]; for (let k = 0; k < 4; k++) G.push([[P[k][0], P[k][1], 0], [P[k + 1][0], P[k + 1][1], 0], 0.07]);
+    for (const s of inner) { if (s.w * s.h < 0.06) continue; const Q = [[s.x, s.y], [s.x + s.w, s.y], [s.x + s.w, s.y + s.h], [s.x, s.y + s.h], [s.x, s.y]]; for (let k = 0; k < 4; k++) G.push([[Q[k][0], Q[k][1], 0], [Q[k + 1][0], Q[k + 1][1], 0], 0.022]); if (s.w > 0.9 && s.h > 0.35) L.push({ p: [s.x + 0.05, s.y + s.h - 0.06, 0], h: short(DG2[s.c] ? DG2[s.c].k : '', 18), cls: 'tick sub' }); }
+    if (r.w > 0.55 && r.h > 0.3) L.push({ p: [r.x + 0.04, r.y + r.h - 0.04, 0], h: r.x0.k, n: r.x0.n, gi: r.x0.i, cls: 'grp tl2' });
+  }
+  const anchor = p => { const s = cell.get(DGIDX[p.i] * 64 + DG2IDX[p.i]); if (!s) return [0, C0[1], 0]; return [s.x + 0.012 + hsh(p.i * 2.3) * (s.w - 0.024), s.y + 0.012 + hsh(p.i * 4.7) * (s.h - 0.024), (hsh(p.i * 6.1) - 0.5) * 0.03]; };
+  L.push({ p: [0, C0[1] + H / 2 + 0.3, 0], h: `${FACETS[TB.group].n} › ${FACETS[DG2.facet].n} · area = papers`, cls: 'note' });
+  return { anchor, jit: 0.004, G, L, cam: { yaw: 0, pitch: 0, span: [H + 1.2, W + 1.0], t: [0, C0[1], 0] } };
+}
+// wheel with categorical rings when the second axis is not time
+function layoutWheel2(g) {
+  if (TB.group2 === 'year') return layoutWheel(g);
+  const base = layoutWheel(g), g2 = groupPapers2(), R0 = 0.55, R1 = 2.9, m = g2.length, ring = c => R0 + (c + 0.5) / m * (R1 - R0);
+  const old = base.anchor;
+  base.anchor = p => { const a = old(p), ang = Math.atan2(a[1] - C0[1], a[0]), r = ring(Math.max(0, DG2IDX[p.i])) + (hsh(p.i * 3.1) - 0.5) * (R1 - R0) / m * 0.8; return [Math.cos(ang) * r, C0[1] + Math.sin(ang) * r, a[2]]; };
+  base.G = base.G.filter(x => !x.multi); base.L = base.L.filter(l => l.cls !== 'tick');
+  for (let c = 0; c <= m; c++) base.G.push(circle(R0 + c / m * (R1 - R0), 0.05));
+  g2.forEach((x, c) => base.L.push({ p: [0.06, C0[1] + ring(c), 0], h: short(x.k, 18), cls: 'tick' }));
+  return base;
+}
 // ---------- boot ----------
 (async () => {
   try {
