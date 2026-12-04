@@ -3292,7 +3292,7 @@ function buildData(form, keepFrom) {
   const T1 = CPU.T1, Q = CPU.Q, j = lay.jit;
   for (let i = 0; i < N; i++) {
     const pi = i < NB ? PI[i] : -1;
-    if (pi < 0 || !ok[pi]) { T1[i * 3] = CPU.T0[i * 3] * 0.6; T1[i * 3 + 1] = C0[1] + (CPU.T0[i * 3 + 1] - C0[1]) * 0.6; T1[i * 3 + 2] = CPU.T0[i * 3 + 2] * 0.6; Q[i * 4 + 3] = 0; continue; }
+    if (pi < 0 || !ok[pi] || PSUB[i] >= 9) { T1[i * 3] = CPU.T0[i * 3] * 0.6; T1[i * 3 + 1] = C0[1] + (CPU.T0[i * 3 + 1] - C0[1]) * 0.6; T1[i * 3 + 2] = CPU.T0[i * 3 + 2] * 0.6; Q[i * 4 + 3] = 0; continue; }
     const p = PAPL[pi], gx = Math.sqrt(-2 * Math.log(hsh(i * 1.1) + 1e-6)), ga = hsh(i * 2.2) * 6.283, gz = hsh(i * 3.3) - 0.5, sp = j * (1 + PSUB[i] * 0.15);
     T1[i * 3] = anc[pi * 3] + Math.cos(ga) * gx * sp; T1[i * 3 + 1] = anc[pi * 3 + 1] + Math.sin(ga) * gx * sp; T1[i * 3 + 2] = anc[pi * 3 + 2] + gz * sp * 2;
     const [cc, cv] = colourOf(p); Q[i * 4] = cc; Q[i * 4 + 1] = cv; Q[i * 4 + 2] = DGIDX[pi]; Q[i * 4 + 3] = sizeOf(p);
