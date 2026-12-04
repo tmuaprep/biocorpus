@@ -5,7 +5,7 @@
 <meta name="description" content="Interactive 3D anatomical atlas of PubMed-backed compounds across 18 human body regions, 6 physiological systems, and 13,000+ indexed studies.">
 <title>biocorpus — 3D Human Compound Atlas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* biocorpus design tokens: obsidian darkfield instrument, hairline glass chrome, legible contrast */
 :root{
@@ -374,7 +374,74 @@ table.mx tr:hover td{background:rgba(255,255,255,.04);cursor:pointer}
   #dossier.open{transform:none}
   #stream{left:8px;right:8px!important;width:auto;bottom:56px}
 }
-</style></head><body>
+</style><style id="pro">
+/* Typography & colour pass: one neutral sans with tabular figures, monospace only for identifiers and logs,
+   white as the only UI accent so every colour on screen comes from data. */
+:root{--sans:'Geist','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'Geist Mono','JetBrains Mono',ui-monospace,Menlo,monospace;
+  --ink:#ededed;--mu:rgba(237,237,237,.6);--dm:rgba(237,237,237,.38);--ln:rgba(255,255,255,.09);--ln2:rgba(255,255,255,.055);
+  --pn:rgba(9,9,10,.8);--pn2:rgba(13,13,14,.95);--acc:#ededed;--acc2:#5d5d5d}
+html,body{font:12.5px/1.5 var(--sans);letter-spacing:-.005em;font-feature-settings:"tnum" 0}
+.mono{font-family:var(--sans);font-variant-numeric:tabular-nums;letter-spacing:0}
+#slog,.paper .m a,#cmdres small,.typ{font-family:var(--mono)}
+.hd{font-size:10px;letter-spacing:.04em;font-weight:500;color:var(--dm);text-transform:none}
+.pn{border-radius:6px;border-color:var(--ln);box-shadow:0 18px 48px rgba(0,0,0,.42)}
+.btn{border-radius:5px;background:transparent;color:var(--mu);font-weight:450}
+.btn:hover{background:rgba(255,255,255,.05)}
+.btn.on,.seg button.on,.formGrid button.on,#layerBar button.on{background:#ededed;color:#0b0b0c;border-color:#ededed;font-weight:500}
+.pill{background:rgba(12,12,13,.8)}
+#q::after{display:none}
+#q{border-radius:6px}
+#brand h1{font-weight:400;letter-spacing:-.03em;font-size:19px}#brand h1 b{font-weight:600}
+#brand span{font-family:var(--sans);letter-spacing:.02em;text-transform:none;color:var(--dm);font-size:10px}
+#nav button{font-size:12.5px;border-left-width:1px}#nav button.on{border-left-color:#ededed;background:transparent;font-weight:500}
+#nav button small{font-family:var(--sans);color:var(--dm);font-size:10.5px}
+#nav .sub{font-family:var(--sans)}
+.formGrid button{border-radius:5px;font-size:11px}
+#rail{background:rgba(6,6,7,.9)}
+.tb i b{background:#ededed}
+#tstatus{font-family:var(--sans)}
+#stats,#hints,#fps{font-family:var(--sans);font-variant-numeric:tabular-nums;color:var(--dm);letter-spacing:0}
+.tier{border:0!important;padding:0;font:500 10.5px var(--sans);letter-spacing:0;color:var(--mu)}
+.tier.A{color:#e8c27a}.tier.B{color:#a9d5b1}.tier.C{color:var(--mu)}.tier.D{color:var(--dm)}
+.kv b{font-family:var(--sans);font-weight:500;letter-spacing:-.01em}
+.kv span{letter-spacing:.02em;text-transform:none;font-size:10.5px}
+#dossier h2{font-weight:500;letter-spacing:-.015em;font-size:20px}
+#dossier h2.ptitle{font-size:16px;line-height:1.3}
+#tip{border-radius:5px;border-color:rgba(255,255,255,.18);background:rgba(10,10,11,.94)}
+#tip .ts{font-family:var(--sans);letter-spacing:0}
+.lab{font-size:10.5px;border-radius:3px;background:rgba(6,6,7,.62);border-color:rgba(255,255,255,.12)}
+.lab small{font-family:var(--sans);font-variant-numeric:tabular-nums}
+.lab.box{border-color:rgba(255,255,255,.55);background:rgba(4,4,5,.82);color:#f2f2f2;font-size:10.5px;padding:2.5px 7px;display:flex;align-items:center;gap:6px}
+.lab.box i{width:6px;height:6px;border-radius:50%;display:inline-block;flex:none}
+.lab.box span{color:var(--dm);font-variant-numeric:tabular-nums}
+.lab.box.hot{border-color:#fff;background:rgba(20,20,22,.94)}
+.lab.tl{transform:translate(0,-100%)}
+.lab.tick{border:0;background:transparent;color:var(--dm);font-size:9.5px;padding:0;font-variant-numeric:tabular-nums;-webkit-backdrop-filter:none;backdrop-filter:none}
+.lab.note{border:0;background:transparent;color:var(--dm);font-size:10.5px}
+#legend .row{font-size:11.5px}
+/* Arrange (table builder) */
+#arrange{left:calc(var(--rail) + 14px);top:54px;bottom:54px;width:254px;display:none;flex-direction:column;overflow:auto;gap:0;z-index:11}
+#arrange.open{display:flex}
+#arrange .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:11px;color:var(--mu);margin:2px 0 8px}
+#arrange .crumbs button{all:unset;cursor:pointer;color:var(--mu)}#arrange .crumbs button:hover{color:var(--ink)}#arrange .crumbs b{color:var(--ink);font-weight:500}#arrange .crumbs span{color:var(--dm)}
+#arrange .row2{display:flex;justify-content:space-between;align-items:baseline}#arrange .cnt{font-size:10.5px;color:var(--dm);font-variant-numeric:tabular-nums}
+#arrange .glist{max-height:220px;overflow:auto;margin:2px -4px 0;padding:0 4px}
+#arrange .gi{display:grid;grid-template-columns:12px 8px 1fr auto auto;gap:7px;align-items:center;padding:3px 2px;font-size:11.5px;color:var(--ink);cursor:pointer;border-radius:4px}
+#arrange .gi:hover{background:rgba(255,255,255,.04)}#arrange .gi.off{color:var(--dm)}#arrange .gi.off i{opacity:.25}
+#arrange .gi input{margin:0;accent-color:#ededed;width:11px;height:11px}
+#arrange .gi i{width:7px;height:7px;border-radius:50%}
+#arrange .gn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#arrange .gc{color:var(--dm);font-size:10.5px;font-variant-numeric:tabular-nums}
+#arrange .only{all:unset;font-size:10px;color:var(--dm);opacity:0;padding:0 2px}#arrange .gi:hover .only{opacity:1}#arrange .only:hover{color:var(--ink)}
+#arrange .presets{display:flex;flex-wrap:wrap;gap:4px}#arrange .presets button{all:unset;cursor:pointer;font-size:10.5px;color:var(--mu);border:1px solid var(--ln);border-radius:4px;padding:3px 7px}#arrange .presets button:hover{color:var(--ink);border-color:rgba(255,255,255,.25)}
+#arrange .field{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:8px;padding:3px 0;font-size:11.5px;color:var(--mu)}
+#arrange select{width:100%;background:#0d0d0e;border:1px solid var(--ln);border-radius:4px;padding:4px 6px;font-size:11.5px;color:var(--ink)}
+#arrange .foot{font-size:10.5px;color:var(--dm);margin-top:10px;line-height:1.45}
+.formGrid.three{grid-template-columns:repeat(3,1fr)}
+#railForms{grid-template-columns:1fr 1fr 1fr}#railForms button{font-size:10.5px;padding:4px 2px}
+.paper.reader .ab{font-size:12px;line-height:1.6;color:#c9c9c9}
+@media (max-width:860px){#nav button small{display:none}#arrange{left:8px;right:8px;width:auto;top:auto;bottom:8px;max-height:58vh}}
+</style>
+</head><body>
 
 <canvas id="gl" aria-label="3D particle atlas of the human body"></canvas>
 <svg id="lead" aria-hidden="true"></svg>
@@ -388,6 +455,7 @@ table.mx tr:hover td{background:rgba(255,255,255,.04);cursor:pointer}
   </div>
   <div id="nav">
     <button data-v="corpus" class="on"><span>Atlas</span><small>3D</small></button>
+    <button data-v="arrange" id="nArr"><span>Arrange</span><small>9 forms</small></button>
     <button data-v="compounds"><span>Compounds</span><small id="navC">—</small></button>
     <button data-v="synergies"><span>Stack Builder</span><small>4 max</small></button>
     <button data-v="harvester"><span>PubMed Live</span><small>NCBI</small></button>
@@ -400,6 +468,11 @@ table.mx tr:hover td{background:rgba(255,255,255,.04);cursor:pointer}
       <button data-v="1">Shells</button>
       <button data-v="2">Constellation</button>
       <button data-v="3">Clusters</button>
+      <button data-v="4">Wheel</button>
+      <button data-v="5">Ribbon</button>
+      <button data-v="6">Grid</button>
+      <button data-v="7">Spheres</button>
+      <button data-v="8">Helix</button>
     </div>
   </div>
   <canvas id="radar" width="388" height="252" title="Click to reset view" aria-hidden="true"></canvas>
@@ -472,6 +545,11 @@ table.mx tr:hover td{background:rgba(255,255,255,.04);cursor:pointer}
       <button data-v="1">Shells</button>
       <button data-v="2">Constellation</button>
       <button data-v="3">Clusters</button>
+      <button data-v="4">Wheel</button>
+      <button data-v="5">Ribbon</button>
+      <button data-v="6">Grid</button>
+      <button data-v="7">Spheres</button>
+      <button data-v="8">Helix</button>
     </div>
   </div>
   <div class="sec">
@@ -537,6 +615,7 @@ table.mx tr:hover td{background:rgba(255,255,255,.04);cursor:pointer}
   <div id="dbody"></div>
 </aside>
 
+<aside id="arrange" class="panel pn" aria-label="Arrange papers"></aside>
 <section id="vCompounds" class="dock pn" aria-label="Compound evidence matrix"></section>
 <section id="vSynergies" class="dock pn" aria-label="Stack builder"></section>
 <section id="vHarvester" class="dock pn" aria-label="Live PubMed search"></section>
@@ -886,81 +965,82 @@ function buildAnatomy(RIDX, SIDX) {
     fiber(cr([[s * 0.15, -0.45, 0.1], [s * 0.05, -0.2, 0.0], [0.01, -0.1, -0.12]], 5), 'immune', 'gut', 0.5, 34, 0.7, 1, 0.68, 0.003, false, 4);
   }
 
-  // ===== 1. SCULPTED MUSCULAR SYSTEM (Layer 1) + 2. SKELETAL & JOINTS (Layer 2) =====
+  // ===== 1. SCULPTED MUSCULAR SYSTEM (Layer 1) =====
+  // Each muscle is a convex belly laid over a core (bone / torso axis): fibres run origin -> insertion,
+  // cross-section is a half-ellipse facing outward, shaded by a key light; ends taper into pale tendons.
+  const clamp01 = v => Math.max(0, Math.min(1, v)), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const nrmz = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+  const crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const KEY = nrmz([-0.35, 0.55, 0.85]);
+  const torsoCore = p => { const q = prof(p[1]); return [0, p[1], q.z]; };
+  const polyCore = pl => p => { let best = pl[0], bd = 1e9; for (const q of pl) { const d = (q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2 + (q[2] - p[2]) ** 2; if (d < bd) { bd = d; best = q; } } return best; };
+  function sculpt(o) {
+    const path = cr(o.path, 10), core = o.core, L = len(path), nF = o.fibers || 18, t0 = o.t0 ?? 0.1, t1 = o.t1 ?? 0.9;
+    const per = Math.max(8, Math.round(L * (o.dens || 520) * 0.3));
+    for (let k = 0; k < nF; k++) {
+      const u = -1 + 2 * (k + 0.5) / nF + (rnd() - 0.5) * 0.04, guide = k % 6 === 2 ? [] : null;
+      for (let i = 0; i < per; i++) {
+        const t = guide ? i / (per - 1) : rnd(), c = at(path, t), tg = tan(path, t), cc = core(c);
+        let n = [c[0] - cc[0], c[1] - cc[1], c[2] - cc[2]]; const dt = n[0] * tg[0] + n[1] * tg[1] + n[2] * tg[2]; n = nrmz(n.map((v, j) => v - dt * tg[j])); if (o.flipN) n = n.map(v => -v);
+        const side = nrmz(crs(tg, n));
+        const tend = t < t0 ? t / t0 : t > t1 ? (1 - t) / (1 - t1) : 1;           // 0 at tendon tip -> 1 in belly
+        const belly = Math.sin(Math.PI * clamp01((t - t0 * 0.6) / (1 - t0 * 0.6 - (1 - t1) * 0.6))) ** (o.sharp || 0.55);
+        const w = (o.w0 + (o.w1 - o.w0) * t) * (0.25 + 0.75 * Math.min(1, tend * 1.4)), th = o.th * belly * Math.min(1, tend * 1.2);
+        const uu = u + (o.twist || 0) * (t - 0.5), sq = Math.sqrt(Math.max(0, 1 - uu * uu));
+        const p = [0, 1, 2].map(j => c[j] + side[j] * uu * w + n[j] * (th * sq + (o.lift || 0.004)));
+        const sn = nrmz([0, 1, 2].map(j => n[j] * sq + side[j] * uu * 0.9));
+        const shade = 0.38 + 0.62 * Math.max(0, sn[0] * KEY[0] + sn[1] * KEY[1] + sn[2] * KEY[2]);
+        let stri = 0.86 + 0.14 * Math.sin(t * L * 210 + k * 1.7);
+        if (o.bands) for (const bt of o.bands) if (Math.abs(t - bt) < 0.018) stri *= 0.25;
+        const isTendon = tend < 0.55;
+        const g = 0.0022;
+        add(p[0] + gauss() * g, p[1] + gauss() * g, p[2] + gauss() * g, isTendon ? 'joint' : 'muscle', 'musculo', isTendon ? 0.7 : 0.78 + rnd() * 0.22, 0, (isTendon ? 0.9 : 0.5 + 0.5 * shade) * stri, true, 1);
+        if (guide && i % 5 === 0) guide.push(p);
+      }
+      if (guide && guide.length > 2) fibers.push({ p: guide, r: R("muscle"), s: SIDX.musculo, l: 1, w: 0.16 });
+    }
+  }
+  for (const s of [-1, 1]) {
+    const A = arm(s), Lg = leg(s), hum = polyCore(cr(A.slice(0, 3), 8)), fore = polyCore(cr(A.slice(2, 5), 8)), fem = polyCore(cr(Lg.slice(0, 3), 8)), tib = polyCore(cr(Lg.slice(2, 5), 8));
+    const shoulderCore = polyCore([[s * 0.36, 1.6, -0.04], [s * 0.42, 1.58, -0.04], [s * 0.46, 1.4, -0.05]]);
+    const neck = p => [0, p[1], -0.035], spineCore = p => { const q = spAt(clamp(p[1], -0.9, 2.1)); return [0, p[1], q[2] + 0.02]; };
+    const T = (y, a, k = 1.0) => torso(y, s * a, k);
+    // --- neck & shoulder girdle
+    sculpt({ path: [[s * 0.025, 1.64, 0.13], [s * 0.06, 1.84, 0.07], [s * 0.088, 2.06, -0.05]], core: neck, w0: 0.016, w1: 0.02, th: 0.02, fibers: 10, dens: 700 });
+    sculpt({ path: [[s * 0.37, 1.7, -0.02], [s * 0.46, 1.58, -0.035], [s * 0.475, 1.34, -0.04]], core: shoulderCore, w0: 0.1, w1: 0.018, th: 0.042, fibers: 22, dens: 640, t0: 0.04, t1: 0.88 });
+    // --- chest & abdomen
+    for (const [y0, y1, wd] of [[1.56, 1.6, 0.07], [1.42, 1.54, 0.075], [1.3, 1.5, 0.06]]) sculpt({ path: [[s * 0.03, y0, 0.205], [s * 0.2, (y0 + y1) / 2 - 0.02, 0.215], [s * 0.4, y1, 0.04]], core: torsoCore, w0: wd, w1: 0.016, th: 0.026, fibers: 14, dens: 560, t0: 0.02, t1: 0.86 });
+    sculpt({ path: [T(-0.38, 0.1, 1), T(0.3, 0.13, 1.01), T(1.04, 0.15, 1.0)], core: torsoCore, w0: 0.04, w1: 0.05, th: 0.018, fibers: 12, dens: 520, t0: 0.03, t1: 0.97, bands: [0.5, 0.66, 0.82] });
+    sculpt({ path: [T(0.98, 1.2, 1.0), T(0.55, 0.9, 1.01), T(0.08, 0.45, 1.0)], core: torsoCore, w0: 0.1, w1: 0.13, th: 0.016, fibers: 16, dens: 420, t0: 0.05, t1: 0.9, twist: 0.2 });
+    for (let d = 0; d < 5; d++) { const y = 1.36 - d * 0.085; sculpt({ path: [T(y - 0.05, 1.05, 1.0), T(y + 0.02, 1.3, 1.01), T(y + 0.09, 1.52, 1.0)], core: torsoCore, w0: 0.02, w1: 0.016, th: 0.012, fibers: 6, dens: 600, t0: 0.04, t1: 0.92 }); }
+    // --- back
+    sculpt({ path: [[s * 0.02, 2.04, -0.12], [s * 0.18, 1.82, -0.16], [s * 0.37, 1.68, -0.06]], core: neck, w0: 0.06, w1: 0.03, th: 0.022, fibers: 14, dens: 520, t0: 0.03, t1: 0.92 });
+    sculpt({ path: [[s * 0.02, 1.55, -0.24], [s * 0.18, 1.6, -0.21], [s * 0.34, 1.63, -0.1]], core: torsoCore, w0: 0.11, w1: 0.04, th: 0.02, fibers: 14, dens: 480, t0: 0.03, t1: 0.92 });
+    sculpt({ path: [[s * 0.03, 1.0, -0.25], [s * 0.12, 1.28, -0.24], [s * 0.2, 1.52, -0.2]], core: torsoCore, w0: 0.05, w1: 0.04, th: 0.018, fibers: 10, dens: 520, t0: 0.03, t1: 0.95 });
+    sculpt({ path: [[s * 0.13, 1.44, -0.235], [s * 0.27, 1.52, -0.2], [s * 0.4, 1.58, -0.09]], core: torsoCore, w0: 0.075, w1: 0.025, th: 0.022, fibers: 12, dens: 560, t0: 0.03, t1: 0.86 });
+    sculpt({ path: [[s * 0.05, 0.42, -0.22], [s * 0.22, 0.95, -0.2], [s * 0.37, 1.42, -0.07]], core: torsoCore, w0: 0.2, w1: 0.03, th: 0.026, fibers: 22, dens: 440, t0: 0.03, t1: 0.88, twist: -0.25 });
+    sculpt({ path: [[s * 0.05, -0.45, -0.21], [s * 0.05, 0.4, -0.24], [s * 0.045, 1.3, -0.27], [s * 0.04, 1.85, -0.18]], core: spineCore, w0: 0.032, w1: 0.028, th: 0.03, fibers: 10, dens: 560, t0: 0.03, t1: 0.95 });
+    // --- arms
+    sculpt({ path: [[s * 0.43, 1.52, 0.03], [s * 0.48, 1.22, 0.05], [s * 0.505, 0.94, 0.03]], core: hum, w0: 0.028, w1: 0.024, th: 0.04, fibers: 14, dens: 700, t0: 0.12, t1: 0.86, sharp: 0.8 });
+    sculpt({ path: [[s * 0.42, 1.54, -0.09], [s * 0.48, 1.22, -0.1], [s * 0.505, 0.94, -0.08]], core: hum, w0: 0.034, w1: 0.026, th: 0.034, fibers: 14, dens: 640, t0: 0.08, t1: 0.8 });
+    sculpt({ path: [[s * 0.53, 1.04, -0.03], [s * 0.55, 0.78, 0.01], [s * 0.565, 0.34, 0.03]], core: fore, w0: 0.022, w1: 0.012, th: 0.024, fibers: 9, dens: 640, t0: 0.05, t1: 0.62 });
+    sculpt({ path: [[s * 0.5, 0.92, 0.0], [s * 0.53, 0.7, 0.04], [s * 0.55, 0.34, 0.05]], core: fore, w0: 0.028, w1: 0.016, th: 0.022, fibers: 12, dens: 600, t0: 0.06, t1: 0.66 });
+    sculpt({ path: [[s * 0.51, 0.92, -0.08], [s * 0.54, 0.7, -0.07], [s * 0.565, 0.34, -0.02]], core: fore, w0: 0.026, w1: 0.016, th: 0.02, fibers: 11, dens: 600, t0: 0.06, t1: 0.66 });
+    // --- hips & legs
+    sculpt({ path: [[s * 0.03, -0.5, -0.22], [s * 0.15, -0.6, -0.2], [s * 0.25, -0.8, -0.07]], core: p => [s * 0.16, p[1], 0.0], w0: 0.17, w1: 0.04, th: 0.05, fibers: 20, dens: 520, t0: 0.03, t1: 0.88 });
+    sculpt({ path: [[s * 0.2, -0.32, -0.12], [s * 0.26, -0.45, -0.08], [s * 0.27, -0.62, -0.02]], core: p => [s * 0.16, p[1], -0.03], w0: 0.1, w1: 0.03, th: 0.03, fibers: 12, dens: 520, t0: 0.03, t1: 0.86 });
+    sculpt({ path: [[s * 0.185, -0.62, 0.09], [s * 0.215, -1.15, 0.12], [s * 0.205, -1.66, 0.085]], core: fem, w0: 0.036, w1: 0.03, th: 0.042, fibers: 12, dens: 620, t0: 0.1, t1: 0.86, sharp: 0.7 });
+    sculpt({ path: [[s * 0.26, -0.72, 0.03], [s * 0.29, -1.18, 0.04], [s * 0.255, -1.64, 0.05]], core: fem, w0: 0.045, w1: 0.035, th: 0.045, fibers: 14, dens: 580, t0: 0.06, t1: 0.88 });
+    sculpt({ path: [[s * 0.15, -1.08, 0.07], [s * 0.145, -1.42, 0.09], [s * 0.175, -1.68, 0.075]], core: fem, w0: 0.03, w1: 0.04, th: 0.046, fibers: 12, dens: 640, t0: 0.05, t1: 0.86, sharp: 0.45 });
+    sculpt({ path: [[s * 0.28, -0.5, 0.08], [s * 0.2, -1.1, 0.1], [s * 0.13, -1.72, 0.01]], core: fem, w0: 0.013, w1: 0.012, th: 0.012, fibers: 5, dens: 700, t0: 0.04, t1: 0.94 });
+    sculpt({ path: [[s * 0.06, -0.66, 0.03], [s * 0.1, -1.0, 0.02], [s * 0.15, -1.42, -0.0]], core: fem, w0: 0.055, w1: 0.03, th: 0.034, fibers: 12, dens: 520, t0: 0.04, t1: 0.9 });
+    sculpt({ path: [[s * 0.22, -0.74, -0.1], [s * 0.24, -1.2, -0.11], [s * 0.22, -1.68, -0.07]], core: fem, w0: 0.036, w1: 0.03, th: 0.04, fibers: 12, dens: 560, t0: 0.08, t1: 0.82 });
+    sculpt({ path: [[s * 0.15, -0.74, -0.1], [s * 0.15, -1.2, -0.11], [s * 0.165, -1.68, -0.07]], core: fem, w0: 0.032, w1: 0.026, th: 0.038, fibers: 12, dens: 560, t0: 0.08, t1: 0.82 });
+    for (const dx of [-0.025, 0.028]) sculpt({ path: [[s * (0.2 + dx), -1.8, -0.075], [s * (0.2 + dx * 1.1), -2.08, -0.105], [s * (0.195 + dx * 0.3), -2.45, -0.075], [s * 0.19, -2.86, -0.07]], core: tib, w0: 0.026, w1: 0.012, th: 0.045, fibers: 10, dens: 640, t0: 0.05, t1: 0.6 });
+    sculpt({ path: [[s * 0.225, -1.86, 0.045], [s * 0.21, -2.3, 0.05], [s * 0.19, -2.76, 0.07]], core: tib, w0: 0.018, w1: 0.01, th: 0.022, fibers: 7, dens: 640, t0: 0.05, t1: 0.7 });
+  }
   for (const s of [-1, 1]) {
     const A = arm(s), Lg = leg(s);
-    // Sternocleidomastoid (neck anterior V)
-    const scm = cr([[s * 0.02, 1.65, 0.12], [s * 0.065, 1.84, 0.05], [s * 0.095, 2.08, -0.05]], 6);
-    muscleBelly(scm, 0.018, 0.022, 0.016, 0.018, 9, 28, 0.66, true);
-    // Upper & Mid Trapezius (posterior neck -> shoulder -> mid spine)
-    for (let f = 0; f < 14; f++) {
-      const u = f / 13;
-      const start = [s * 0.025, 2.06 - u * 1.12, -0.14 - Math.sin(u * 3.14) * 0.09];
-      const mid = [s * (0.16 + 0.06 * (1 - u)), 1.76 - u * 0.42, -0.17 - 0.03 * Math.sin(u * 3.14)];
-      const end = [s * (0.37 - u * 0.16), 1.65 - u * 0.28, -0.09 - u * 0.08];
-      const pl = cr([start, mid, end], 5);
-      if (f % 3 === 0) fibers.push({ p: pl, r: R('muscle'), s: SIDX.musculo, l: 1, w: 0.42 });
-      for (let i = 0; i < 32; i++) { const q = at(pl, rnd()); add(q[0] + gauss() * 0.006, q[1] + gauss() * 0.006, q[2] + gauss() * 0.006, 'muscle', 'musculo', 0.78, 0, 0.64, true, 1); }
-    }
-    // Latissimus dorsi (V-taper back fan)
-    for (let f = 0; f < 14; f++) {
-      const u = f / 13;
-      const pl = cr([[s * 0.03, 0.92 - u * 0.92, -0.21 + u * 0.06], [s * (0.24 - u * 0.06), 1.15 - u * 0.55, -0.16], [s * 0.38, 1.44, -0.06]], 5);
-      if (f % 3 === 0) fibers.push({ p: pl, r: R('muscle'), s: SIDX.musculo, l: 1, w: 0.4 });
-      for (let i = 0; i < 34; i++) { const q = at(pl, rnd()); add(q[0] + gauss() * 0.006, q[1] + gauss() * 0.006, q[2] + gauss() * 0.006, 'muscle', 'musculo', 0.78, 0, 0.62, true, 1); }
-    }
-    // Pectoralis major (striated anterior chest fan)
-    for (let f = 0; f < 20; f++) {
-      const u = f / 19, y0 = 1.60 - u * 0.34;
-      const pl = cr([[s * 0.02, y0, 0.195 - Math.abs(u - 0.4) * 0.02], [s * 0.19, 1.48 - u * 0.14, 0.215 - u * 0.02], [s * 0.39, 1.54 - u * 0.04, 0.05]], 6);
-      if (f % 3 === 0) fibers.push({ p: pl, r: R('muscle'), s: SIDX.musculo, l: 1, w: 0.45 });
-      for (let i = 0; i < 34; i++) { const q = at(pl, rnd()); add(q[0], q[1] + gauss() * 0.005, q[2] + gauss() * 0.006, 'muscle', 'musculo', 0.8, 0, 0.68, true, 1); }
-    }
-    // Deltoid (anterior, lateral, posterior heads)
-    for (let f = 0; f < 18; f++) {
-      const a = (f / 17 - 0.5) * 2.6;
-      const p0 = [s * (0.37 + Math.cos(a) * 0.04), 1.66, -0.03 + Math.sin(a) * 0.07];
-      const p1 = [s * (0.47 + Math.cos(a) * 0.05), 1.52, -0.04 + Math.sin(a) * 0.085];
-      const p2 = [s * 0.46, 1.32, -0.055];
-      const pl = cr([p0, p1, p2], 5);
-      if (f % 3 === 0) fibers.push({ p: pl, r: R('muscle'), s: SIDX.musculo, l: 1, w: 0.44 });
-      for (let i = 0; i < 28; i++) { const q = at(pl, rnd()); add(q[0] + gauss() * 0.005, q[1] + gauss() * 0.005, q[2] + gauss() * 0.005, 'muscle', 'musculo', 0.8, 0, 0.68, true, 1); }
-    }
-    // Rectus abdominis (6-pack segmented bands) + External obliques + Serratus
-    for (let f = 0; f < 8; f++) {
-      for (let i = 0; i < 72; i++) {
-        const y = 1.06 - rnd() * 1.16, q = torso(y, s * (0.06 + f * 0.03), 1.01);
-        const seg = ((1.06 - y) / 0.24) % 1;
-        if (seg < 0.09 || seg > 0.94) continue; // tendinous intersections
-        add(q[0], q[1], q[2] + 0.008 * Math.sin(seg * Math.PI), 'muscle', 'musculo', 0.76, 0, 0.60, true, 1);
-      }
-    }
-    for (let f = 0; f < 10; f++) {
-      const y0 = 1.02 - f * 0.09;
-      const pl = cr([torso(y0, s * 0.85, 1.01), torso(y0 - 0.16, s * 0.56, 1.01), torso(y0 - 0.28, s * 0.34, 1.01)], 4);
-      if (f % 2 === 0) fibers.push({ p: pl, r: R('muscle'), s: SIDX.musculo, l: 1, w: 0.35 });
-      for (let i = 0; i < 26; i++) { const q = at(pl, rnd()); add(q[0] + gauss() * 0.005, q[1] + gauss() * 0.005, q[2] + gauss() * 0.005, 'muscle', 'musculo', 0.74, 0, 0.56, true, 1); }
-    }
-    // Upper arm (Biceps front + Triceps back) & Forearms
-    const upperArmFront = cr(A.slice(0, 3).map((p, k) => [p[0], p[1], p[2] + (k === 1 ? 0.025 : 0.01)]), 6);
-    const upperArmBack = cr(A.slice(0, 3).map((p, k) => [p[0], p[1], p[2] - (k === 1 ? 0.025 : 0.01)]), 6);
-    muscleBelly(upperArmFront, 0.044, 0.036, 0.042, 0.034, 14, 24, 0.66, true);
-    muscleBelly(upperArmBack, 0.046, 0.034, 0.044, 0.032, 14, 24, 0.62, true);
-    muscleBelly(cr(A.slice(2, 5), 6), 0.056, 0.032, 0.048, 0.028, 16, 26, 0.60, true);
-
-    // Gluteus maximus & medius (posterior pelvis)
-    blob([s * 0.165, -0.56, -0.14], [0.13, 0.17, 0.105], 820, 'muscle', 'musculo', 0.82, 0, 0.64, 0.88, true, 1, p => p[2] < -0.06);
-
-    // Quadriceps (front thigh) & Hamstrings (back thigh) & Calves (gastrocnemius + soleus)
-    const quadPl = cr([[s * 0.19, -0.60, 0.045], [s * 0.215, -1.16, 0.075], [s * 0.20, -1.68, 0.045]], 7);
-    const hamPl = cr([[s * 0.175, -0.64, -0.055], [s * 0.20, -1.18, -0.045], [s * 0.195, -1.68, -0.02]], 7);
-    const calfPl = cr([[s * 0.198, -1.78, -0.025], [s * 0.198, -2.14, -0.05], [s * 0.188, -2.74, -0.035]], 7);
-    const shinPl = cr([[s * 0.205, -1.80, 0.025], [s * 0.20, -2.22, 0.015], [s * 0.188, -2.74, 0.0]], 6);
-    muscleBelly(quadPl, 0.088, 0.056, 0.072, 0.048, 22, 30, 0.68, true);
-    muscleBelly(hamPl, 0.074, 0.048, 0.062, 0.042, 16, 26, 0.60, true);
-    muscleBelly(calfPl, 0.064, 0.034, 0.058, 0.030, 18, 26, 0.64, true);
-    muscleBelly(shinPl, 0.038, 0.026, 0.034, 0.024, 10, 20, 0.54, false);
-
     // Long bones (Layer 2 — Humerus, Radius/Ulna, Femur, Tibia/Fibula)
     for (const [L, rad] of [[A.slice(0, 3), 0.014], [A.slice(2, 5), 0.011], [Lg.slice(0, 3), 0.020], [Lg.slice(2, 5), 0.016]]) {
       const pl = cr(L, 6);
@@ -1085,7 +1165,10 @@ layout(location=3) in vec4 aM; // reg, size, phase, kind
 layout(location=4) in vec4 aX; // br, sys, shellReg, layer
 layout(location=5) in vec2 aD; // constGrp, spawnTime
 layout(location=6) in vec3 aC; // clusters pos
-uniform mat4 uPV; uniform vec4 uW;
+layout(location=7) in vec3 aT0; // data layout (from)
+layout(location=8) in vec3 aT1; // data layout (to)
+layout(location=9) in vec4 aQ;  // data: colourCat, colourVal, group, sizeMul
+uniform mat4 uPV; uniform vec4 uW; uniform float uWd, uTm, uDataCol, uHoverG, uSelG, uCatN; uniform vec3 uCat[24];
 uniform float uT, uSize, uH, uHover, uSel, uHiOn, uSysIso, uCores, uHalo, uSpin, uSelT, uDim, uLayer;
 uniform float uHi[18]; uniform vec3 uSelC;
 out vec3 vC; out float vA;
@@ -1100,8 +1183,9 @@ void main(){
     vec2 q = k.xy - vec2(0., 1.);
     k.xy = vec2(0., 1.) + mat2(cos(a), sin(a), -sin(a), cos(a)) * q;
   }
-  vec3 p = aA * uW.x + aS * uW.y + k * uW.z + aC * uW.w;
-  float maxW = max(max(uW.x, uW.y), max(uW.z, uW.w));
+  vec3 dpos = mix(aT0, aT1, uTm);
+  vec3 p = aA * uW.x + aS * uW.y + k * uW.z + aC * uW.w + dpos * uWd;
+  float maxW = max(max(max(uW.x, uW.y), max(uW.z, uW.w)), uWd);
   float mid = 1. - maxW;
   p += (vec3(h1(ph*91.), h1(ph*57.+3.), h1(ph*13.+7.)) - .5) * mid * 2.0;
 
@@ -1111,7 +1195,7 @@ void main(){
     else { float s = smoothstep(0., 1.6, age); p = mix(p + normalize(p - vec3(0.,1.,0.) + .001) * 2.4, p, s); }
   }
   float isAnat = step(0.5, uW.x);
-  float rs = uW.x >= max(uW.y, max(uW.z, uW.w)) ? reg : (uW.y >= max(uW.z, uW.w) ? aX.z : (uW.w >= uW.z ? aX.z : aD.x));
+  float rs = uWd > .5 ? -1. : uW.x >= max(uW.y, max(uW.z, uW.w)) ? reg : (uW.y >= max(uW.z, uW.w) ? aX.z : (uW.w >= uW.z ? aX.z : aD.x));
   float sysEff = (uW.y > 0.5 || uW.w > 0.5) && aX.z >= 0. ? uRegSys[int(clamp(aX.z + .5, 0., 17.))] : aX.y;
 
   vec4 cp = uPV * vec4(p, 1.); gl_Position = cp;
@@ -1119,7 +1203,17 @@ void main(){
   float br = mix(aX.x, 0.58 + 0.42 * aX.x, max(uW.y, uW.w));
   float tw = .82 + .18 * sin(uT * 1.6 + ph * 6.283);
   vec3 col = palette(rs, sysEff, layer, br, ph, isAnat);
+  // subtle per-particle chroma jitter: keeps dense regions from reading as flat fills
+  col *= vec3(1.) + (vec3(h1(ph*311.), h1(ph*173.+1.), h1(ph*97.+2.)) - .5) * .22;
   float a = br * tw;
+  float dataMode = step(.5, uWd);
+  if(uWd > .01){
+    vec3 dc;
+    if(uDataCol < .5){ int ci = int(clamp(aQ.x + .5, 0., 23.)); dc = uCat[ci]; dc *= .82 + .36 * h1(ph*41.); }
+    else { float v = clamp(aQ.y, 0., 1.); dc = mix(mix(vec3(.16,.22,.62), vec3(.18,.78,.86), smoothstep(0.,.45,v)), mix(vec3(1.,.72,.22), vec3(1.,.22,.16), smoothstep(.65,1.,v)), smoothstep(.4,.7,v)); }
+    col = mix(col, dc, smoothstep(.3, .9, uWd));
+    a = mix(a, (.95 + .35 * tw) * 1.15, uWd);
+  }
 
   // Anatomical Layer balancing & isolation
   if(uW.x > 0.5){
@@ -1150,20 +1244,29 @@ void main(){
     a *= 1. + w * 2.2;
   }
   float dim = 1.;
+  if(dataMode > .5){
+    if(uHoverG >= 0.){ if(abs(aQ.z - uHoverG) > .5) dim *= .3; else a *= 1.6; }
+    if(uSelG >= 0. && abs(aQ.z - uSelG) < .5) a *= 1.5;
+  }
   if(uHover >= 0. && abs(rs - uHover) > .5) dim *= .38;
   else if(uHover >= 0.) a *= 1.75;
-  if(uHiOn > .5){
+  if(uHiOn > .5 && dataMode < .5){
     float hv = rs >= 0. ? uHi[int(clamp(rs+.5, 0., 17.))] : 0.;
     if(hv > 0.){ a *= 1. + hv * 1.45; col = mix(col, vec3(1.), hv * .22); }
     else dim *= .24;
   }
-  if(uSysIso >= 0. && abs(sysEff - uSysIso) > .5) dim *= .10;
+  if(uSysIso >= 0. && dataMode < .5 && abs(sysEff - uSysIso) > .5) dim *= .10;
   if(kind < .5 && uW.x > .5 && layer >= 3.5 && layer < 4.5) a *= mix(.25, 1., uCores);
   float ev = rs >= 0. ? uRegE[int(clamp(rs+.5, 0., 17.))] : .1;
   float sz = aM.y * uSize * (1. + uHalo * ev * .85) * (kind > 3.5 ? .78 : 1.);
   if(kind > 2.5 && kind < 3.5){ sz *= 1. + 2.4 * exp(-age * 1.5); a *= 1. + 3.6 * exp(-age); }
+  float dvis = mix(1., step(.01, aQ.w), uWd);
+  sz *= mix(1., aQ.w * 1.45, uWd);
+  // depth cue: far particles recede instead of piling up
+  float depth = smoothstep(16., 4., cp.w);
+  float spark = pow(max(0., sin(uT * .9 + ph * 61.)), 60.) * 2.5;
   gl_PointSize = clamp(sz * uH / max(cp.w, 0.2), 1., 44.);
-  vA = a * dim * vis * uDim * (1. + uHalo * ev * .55);
+  vA = a * dim * vis * dvis * uDim * (1. + uHalo * ev * .55) * (.55 + .45 * depth) * (1. + spark);
   vC = col;
 }`;
 
@@ -1173,8 +1276,8 @@ void main(){
   vec2 q = gl_PointCoord * 2. - 1.;
   float d = dot(q, q);
   if(d > 1.) discard;
-  float g = exp(-d * 4.5) + .11 * exp(-d * 1.2);
-  o = vec4(vC * g * vA * .40, 1.);
+  float g = exp(-d * 7.5) + .07 * exp(-d * 1.4);
+  o = vec4(vC * g * vA * .46, 1.);
 }`;
 
 const VS_LN = `#version 300 es
@@ -1294,6 +1397,7 @@ function Engine(canvas) {
     bufs.A = attr(0, 3, o.A, true); bufs.S = attr(1, 3, o.S, true); bufs.K = attr(2, 3, o.K, true);
     bufs.M = attr(3, 4, o.M, true); bufs.X = attr(4, 4, o.X, true); bufs.D = attr(5, 2, o.D, true);
     bufs.C = attr(6, 3, o.C, true);
+    bufs.T0 = attr(7, 3, o.T0, true); bufs.T1 = attr(8, 3, o.T1, true); bufs.Q = attr(9, 4, o.Q, true);
   }
   function update(name, data, offset) {
     gl.bindBuffer(gl.ARRAY_BUFFER, bufs[name]);
@@ -1356,7 +1460,7 @@ function Engine(canvas) {
     }
     // Points
     gl.useProgram(PP.p); const V = PP.U; gl.uniformMatrix4fv(V.uPV, false, st.pv); setPal(V, st);
-    gl.uniform4fv(V.uW, st.w); gl.uniform1f(V.uT, st.t); gl.uniform1f(V.uSize, st.size); gl.uniform1f(V.uH, H * st.focal);
+    gl.uniform4fv(V.uW, st.w.slice(0, 4)); gl.uniform1f(V.uWd, st.w[4] || 0); gl.uniform1f(V.uTm, st.tm ?? 1); gl.uniform1f(V.uDataCol, st.dataCol || 0); gl.uniform1f(V.uHoverG, st.hoverG ?? -1); gl.uniform1f(V.uSelG, st.selG ?? -1); if (st.cat) gl.uniform3fv(V.uCat, st.cat); gl.uniform1f(V.uT, st.t); gl.uniform1f(V.uSize, st.size); gl.uniform1f(V.uH, H * st.focal);
     gl.uniform1f(V.uHover, st.hover); gl.uniform1f(V.uSel, st.sel); gl.uniform1f(V.uHiOn, st.hiOn);
     gl.uniform1f(V.uSysIso, st.sysIso); gl.uniform1f(V.uCores, st.cores); gl.uniform1f(V.uHalo, st.halo);
     gl.uniform1f(V.uSpin, st.spin); gl.uniform1f(V.uSelT, st.selT); gl.uniform3fv(V.uSelC, st.selC);
@@ -1414,7 +1518,7 @@ const LAYER_REGS = {
   4: new Set(['liver', 'thyroid', 'adrenal', 'kidney', 'gut', 'immune', 'heart', 'lung'])
 };
 const PALS = [
-  { n: 'Natural', a: '#3ce69c', b: '#0f6c43' },
+  { n: 'Natural', a: '#ededed', b: '#6a6a6a' },
   { n: 'Phosphor', a: '#2dff88', b: '#0d6e3a' },
   { n: 'Semantic', a: '#7ec8ff', b: '#1e507a' },
   { n: 'Heatmap', a: '#ff8a2a', b: '#7a0014' },
@@ -1434,7 +1538,7 @@ const hex3 = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 
 const S = {
   pal: 0, form: 0, layer: -1, angle: 'front',
-  w: [1, 0, 0, 0], fil: true, pul: true, lab: false, halo: false, cores: true, rot: true,
+  w: [1, 0, 0, 0, 0], fil: true, pul: true, lab: false, halo: false, cores: true, rot: true,
   orb: 0.75, bloom: 0.95, den: 1,
   hover: -1, sel: -1, selT: -10, selC: [0, 0, 0], comp: null, pathName: null,
   hi: new Float32Array(18), hiOn: 0, sysIso: -1, sysPrev: -1,
@@ -1568,7 +1672,8 @@ function buildParticles() {
     Mx[i * 4] = -1; Mx[i * 4 + 1] = 1.1; Mx[i * 4 + 2] = Math.random(); Mx[i * 4 + 3] = 3;
     Dd[i * 2 + 1] = -1; Dd[i * 2] = -1; X[i * 4] = 0.95; X[i * 4 + 3] = 0;
   }
-  CPU = { A, S: Sx, K, C: Cc, M: Mx, X, D: Dd, N };
+  CPU = { A, S: Sx, K, C: Cc, M: Mx, X, D: Dd, N, T0: new Float32Array(N * 3), T1: new Float32Array(N * 3), Q: new Float32Array(N * 4) };
+  CPU.T0.set(A); CPU.T1.set(A); CPU.T0init = 1;
   REGP = REG.map(() => []); const pk = REG.map(() => []);
   for (let i = 0; i < NB; i++) { const r = Mx[i * 4]; if (r >= 0) { REGP[r].push(i); if (AN.pick[i]) pk[r].push(i); } }
   REPS = REG.map((r, ri) => {
@@ -1818,11 +1923,12 @@ function fitDist(spanY, spanX) {
   const availH = Math.max(300, innerHeight - 104);
   const dV = (spanY * 0.5) / (TAN_HF * (availH / innerHeight));
   const dH = (spanX * 0.5) / (TAN_HF * (availW / innerHeight));
-  return clamp(Math.max(dV, dH), 4.5, 16.5);
+  return clamp(Math.max(dV, dH), 4.5, 21);
 }
 const CAM = { yaw: 0.14, pitch: 0.04, dist: 9.8, t: [0, 0.22, 0] };
 let TW = null;
 function CAMDEF(keepYaw = false) {
+  if (S.form >= 4) return dataCam();
   if (S.form === 0) return { yaw: keepYaw ? CAM.yaw : (S.angle === 'back' ? Math.PI : S.angle === 'side' ? Math.PI * 0.5 : 0.14), pitch: 0.04, dist: fitDist(6.35, 2.3), t: [0, 0.22, 0] };
   if (S.form === 1) return { yaw: 0, pitch: 0.08, dist: fitDist(6.2, 6.4), t: [0, 1.0, 0] };
   if (S.form === 2) return { yaw: 0, pitch: 0.28, dist: fitDist(7.2, 7.2), t: [0, 1.0, 0] };
@@ -1845,6 +1951,7 @@ function syncLayout(instant = false) {
   let occL = rail, occR = 0;
   if (desktop) {
     if (dockEl) occL = rail + Math.min(660, Math.max(320, innerWidth - rail - 340)) + 20;
+    else if ($('#arrange') && $('#arrange').classList.contains('open')) occL = rail + 268;
     if (S.dossier) occR = Math.min(428, innerWidth);
     else if (viewOpen || inspOpen) occR = 268 + 20;
   }
@@ -1903,6 +2010,7 @@ function proj(p) {
 // ---------- picking (layer-aware!) ----------
 const PICKW = { skin: 1.85, muscle: 1.12, vasc: 1.32, bone: 1.18, spine: 1.0, immune: 1.0 };
 function pick(mx, my) {
+  if (S.w[4] > 0.5) return pickData(mx, my);
   const form = S.w[0] > 0.5 ? 0 : S.w[1] > 0.5 ? 1 : S.w[2] > 0.5 ? 2 : 3;
   if (form === 2) {
     let best = null, bd = 26;
@@ -1941,7 +2049,7 @@ function pick(mx, my) {
 // ---------- render loop ----------
 let T0 = performance.now(), last = T0, fpsA = 0, fpsN = 0, fpsT = T0, dimIn = 0, frameN = 0;
 let mouse = { x: -1, y: -1, in: false }, HN = null, HC = null, drag = null;
-const wGoal = () => [S.form === 0 ? 1 : 0, S.form === 1 ? 1 : 0, S.form === 2 ? 1 : 0, S.form === 3 ? 1 : 0];
+const wGoal = () => [S.form === 0 ? 1 : 0, S.form === 1 ? 1 : 0, S.form === 2 ? 1 : 0, S.form === 3 ? 1 : 0, S.form >= 4 ? 1 : 0];
 
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now; const t = (now - T0) / 1000;
@@ -1951,7 +2059,7 @@ function frame(now) {
   S.occL += (S.occLg - S.occL) * Math.min(1, k * 1.6);
   S.occR += (S.occRg - S.occR) * Math.min(1, k * 1.6);
   dimIn = Math.min(1, dimIn + dt * 0.9);
-  if (S.rot && !drag && !TW) CAM.yaw += dt * 0.065 * S.orb * (S.form === 0 ? 1 : S.form === 3 ? 0.5 : 0.25);
+  if (S.rot && !drag && !TW) CAM.yaw += dt * 0.065 * S.orb * (S.form === 0 ? 1 : S.form === 3 ? 0.5 : S.form === 7 ? 0.35 : S.form === 8 ? 0.8 : S.form >= 4 ? 0 : 0.25);
 
   const dpr = Math.min(devicePixelRatio || 1, 1.6);
   const W = Math.round(innerWidth * dpr), H = Math.round(innerHeight * dpr);
@@ -1967,12 +2075,14 @@ function frame(now) {
     pal: S.pal, sysCol: SYSCOL, regE: REGE, regSys: REGSYS, layer: S.layer,
     drawN: Math.round(NB * S.den), poolStart: NB, poolN: POOLc,
     bloom: S.bloom * 0.86, pulse: S.pul ? 1 : 0, speed: 0.6 + S.orb * 0.4,
+    tm: dataTm(), dataCol: dataColMode(), hoverG: HOVG, selG: -1, cat: CAT,
     lineSets: [
       ['anat', S.fil ? Math.max(0, (S.w[0] - 0.12) / 0.88) * dimIn : 0, 0],
       ['path', (S.comp || S.pathName || S.synSel.length) ? Math.max(0, (S.w[0] - 0.12) / 0.88) * 0.85 : 0, 0],
       ['shell', Math.max(0, (S.w[1] - 0.12) / 0.88), S.sel >= 0 ? 0 : 1],
       ['const', Math.max(0, (S.w[2] - 0.12) / 0.88) * 0.9, 1],
-      ['clust', Math.max(0, (S.w[3] - 0.12) / 0.88) * 0.55, 1]
+      ['clust', Math.max(0, (S.w[3] - 0.12) / 0.88) * 0.55, 1],
+      ['data', Math.max(0, (S.w[4] - 0.12) / 0.88) * 0.8 * TMS, 1]
     ]
   });
   if (frameN++ % 2 === 0) { labels(); radar(t); }
@@ -2009,7 +2119,7 @@ function relaxY(list, minGap, yMin, yMax) {
 
 let hoverLeader = '';
 function labels() {
-  const form = S.w[0] > 0.65 ? 0 : S.w[1] > 0.65 ? 1 : S.w[2] > 0.65 ? 2 : S.w[3] > 0.65 ? 3 : -1;
+  const form = S.w[0] > 0.65 ? 0 : S.w[1] > 0.65 ? 1 : S.w[2] > 0.65 ? 2 : S.w[3] > 0.65 ? 3 : S.w[4] > 0.65 ? 4 : -1;
   const svgPaths = [];
   let k = 0;
   const place = (x, y, html, cls, act) => {
@@ -2118,6 +2228,7 @@ function labels() {
       });
     });
   }
+  if (form === 4) dataLabels(place, svgPaths);
   for (; k < LBL.length; k++) LBL[k].style.display = 'none';
   $('#lead').innerHTML = svgPaths.join('') + hoverLeader;
 }
@@ -2129,9 +2240,13 @@ function hoverAt(x, y) {
   HC = h && h.cluster ? h.cluster : null;
   S.hover = r;
   $('#gl').style.cursor = h ? 'pointer' : 'grab';
-  if (!h) { tip.style.display = 'none'; hoverLeader = ''; return; }
+  if (!h) { tip.style.display = 'none'; hoverLeader = ''; HOVP = -1; return; }
   let title = '', sub = '', anchor = null;
-  if (HN) {
+  if (h.paper) {
+    const p = h.paper; title = p.t.length > 96 ? p.t.slice(0, 94) + '…' : p.t;
+    const g = DGROUPS[DGIDX[p.i]]; sub = `${p.y || 'n.d.'} · ${TYPEN[p.ty] || ''} · ${g ? g.k : ''} · PMID ${p.pmid}`;
+    anchor = proj([CPU.ANC[p.i * 3], CPU.ANC[p.i * 3 + 1], CPU.ANC[p.i * 3 + 2]]); HOVP = p.i;
+  } else if (HN) {
     title = HN.kind === 'pap' ? `PMID ${HN.ref.id}` : (HN.full || HN.label);
     sub = HN.kind === 'pap' ? `${HN.pp.y || ''} · ${TYN[HN.pp.ty] || ''}` : (HN.sub || HN.kind);
     anchor = proj(HN.p);
@@ -2305,6 +2420,8 @@ function setForm(f) {
   if (f === 1) shellLines(S.sel);
   if (f === 2) buildConstellation(S.comp ? { t: 'c', id: S.comp } : S.sel >= 0 ? { t: 'r', i: S.sel } : null);
   if (f === 3) clusterLines();
+  if (f >= 4) { buildData(f); if (innerWidth > 860) { $('#arrange').classList.add('open'); $('#nArr') && $('#nArr').classList.add('on'); syncLayout(); } }
+  else if ($('#tbForms')) $$('#tbForms button').forEach(b => b.classList.toggle('on', +b.dataset.v === f));
   flyTo(f === 0 && S.sel >= 0 ? { t: REPS[S.sel].c, dist: clamp(REPS[S.sel].ext * 5.2 + 1.65, 2.1, 6.2), pitch: 0.07 } : CAMDEF(), 1.15);
 }
 
@@ -2365,6 +2482,7 @@ function regionDossier(i, tab = 'ov', push = true) {
   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
     <button class="btn sm" id="dFocusBtn">Focus organ</button>
     <button class="btn sm" id="dStarBtn">Open star-map</button>
+    <button class="btn sm" id="dWheelBtn">Papers as wheel</button>
     <button class="btn sm" id="dScrapeBtn">Search live PubMed</button>
   </div>
   <div class="tabs"><button data-tab="ov" class="${tab === 'ov' ? 'on' : ''}">Overview</button><button data-tab="pp" class="${tab === 'pp' ? 'on' : ''}">Papers (${fmt(new Set(ps.flatMap(p => p.ids).concat(R.land || [])).size)})</button></div>`;
@@ -2386,6 +2504,7 @@ function regionDossier(i, tab = 'ov', push = true) {
   openDossier(body, head, push ? { key: 'r:' + i, label: R.short, open: () => { selectRegion(i); regionDossier(i, 'ov', true); } } : null);
   $('#dFocusBtn').onclick = () => { if (S.form !== 0) setForm(0); selectRegion(i); };
   $('#dStarBtn').onclick = () => { setForm(2); buildConstellation({ t: 'r', i }); };
+  $('#dWheelBtn').onclick = () => openAsData(4, [{ f: 'hasReg', v: R.i, label: R.name }], 'compound');
   $('#dScrapeBtn').onclick = () => { setView('harvester'); harvForm(R.i, ''); };
   bindDossier(() => regionDossier(i, tab, false));
 }
@@ -2398,7 +2517,7 @@ function compDossier(id, push = true) {
   const shared = Object.values(COMP).filter(o => o.id !== id).map(o => [o, o.paths.filter(w => c.paths.includes(w)).length + o.regs.filter(r => c.regs.includes(r)).length * 0.5]).filter(x => x[1] >= 1.5).sort((a, b) => b[1] - a[1]).slice(0, 6);
   const head = `<span class="hd">Compound · ${esc(c.cls)}</span><h2>${esc(c.name)}</h2><div class="meta">${esc(c.alias || '—')}</div>
   <div class="kv"><div><b>${fmt(c.total)}</b><span>PubMed records</span></div><div><b>${ps.length}</b><span>Body regions</span></div><div><b>Tier ${c.tier}</b><span>Peak evidence</span></div></div>
-  <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm${S.comp === id ? ' on' : ''}" id="dHl">${S.comp === id ? 'Pathways lit' : 'Highlight pathways'}</button><button class="btn sm" id="dConst">Open star-map</button><button class="btn sm" id="dAddStack">+ Add to stack</button><button class="btn sm" id="dAI" style="display:none">AI synthesis</button></div>`;
+  <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm${S.comp === id ? ' on' : ''}" id="dHl">${S.comp === id ? 'Pathways lit' : 'Highlight pathways'}</button><button class="btn sm" id="dConst">Open star-map</button><button class="btn sm" id="dTime">Timeline by region</button><button class="btn sm" id="dAddStack">+ Add to stack</button><button class="btn sm" id="dAI" style="display:none">AI synthesis</button></div>`;
   let body = `<div class="dsec"><span class="hd">Evidence mix · ${fmt(all.length)} linked papers</span><div class="bar" style="height:6px">${[['M', '#fff'], ['R', '#ffd166'], ['C', '#ff6b2b'], ['P', '#7a1222']].map(([k, col]) => `<i style="width:${ty[k] / tot * 100}%;background:${col}"></i>`).join('')}</div><div class="mono cs" style="display:flex;justify-content:space-between;margin-top:5px"><span>MA ${ty.M}</span><span>RCT ${ty.R}</span><span>Clinical ${ty.C}</span><span>Preclin ${ty.P}</span></div></div>
   <div id="aiOut" class="note" style="display:none;white-space:pre-wrap;color:#cfd6e0"></div>
   <div class="dsec"><span class="hd">Mechanisms &amp; pathways</span><div class="chipz">${[...new Set(c.paths.concat(ps.flatMap(p => p.pw)))].map(w => `<button data-pw="${esc(w)}">${esc(w)}</button>`).join('')}</div></div>
@@ -2409,6 +2528,7 @@ function compDossier(id, push = true) {
   openDossier(body, head, push ? { key: 'c:' + id, label: c.name, open: () => { highlightCompound(id); compDossier(id, true); } } : null);
   $('#dHl').onclick = () => { highlightCompound(id, S.comp !== id); compDossier(id, false); };
   $('#dConst').onclick = () => { setForm(2); buildConstellation({ t: 'c', id }); };
+  $('#dTime').onclick = () => openAsData(5, [{ f: 'hasComp', v: id, label: c.name }], 'region');
   $('#dAddStack').onclick = () => {
     if (!S.synSel.includes(id)) S.synSel = S.synSel.concat(id).slice(-4);
     setView('synergies');
@@ -2630,6 +2750,7 @@ function setView(v) {
   S.view = v;
   $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
   $$('.dock').forEach(d => d.classList.remove('open'));
+  if (v !== 'corpus') { $('#arrange').classList.remove('open'); }
   const map = { compounds: '#vCompounds', synergies: '#vSynergies', harvester: '#vHarvester' };
   if (map[v]) {
     $(map[v]).classList.add('open');
@@ -2766,6 +2887,8 @@ let CMDI = [], CMDR = [], CMDsel = 0;
 function cmdIndex() {
   const pws = [...new Set(Object.values(COMP).flatMap(c => c.paths.concat(c.pairs.flatMap(p => p.pw))))];
   const layers = [
+    ...FORM_NAMES.map((n, k) => ({ k: 'Form', n: n + ' view', s: k >= 4 ? 'papers as particles' : 'atlas', go: () => { closeCmd(); setForm(k); } })),
+    ...PRESETS.map(p => ({ k: 'Arrange', n: p.n, s: FORM_NAMES[p.form], go: () => { closeCmd(); Object.assign(TB, p.tb); TB.hidden = new Set(); TB.drill = []; setForm(p.form); } })),
     { k: 'Layer', n: 'Muscles View', s: 'Isolate skeletal musculature', go: () => { closeCmd(); setLayer(1); } },
     { k: 'Layer', n: 'Nervous System View', s: 'Brain, spine & peripheral nerves', go: () => { closeCmd(); setLayer(0); } },
     { k: 'Layer', n: 'Skeleton & Joints View', s: 'Bones, ribcage & synovial joints', go: () => { closeCmd(); setLayer(2); } },
@@ -2819,6 +2942,7 @@ function clickAt(x, y) {
     if (S.form === 0 && S.sel >= 0) { closeDossier(); }
     return;
   }
+  if (h.paper) { paperDossier(h.paper); return; }
   if (h.node) { handleNodeClick(h.node); return; }
   if (h.cluster) {
     const cl = h.cluster;
@@ -2886,6 +3010,9 @@ async function tour() {
     ['Creatine illuminates every target organ & pathway', () => { setLayer(-1); setAngle('front'); highlightCompound('creatine'); compDossier('creatine'); }],
     ['Shells · radial evidence wheel by system & study tier', () => { closeDossier(true); setForm(1); }],
     ['Clusters · 6 physiological systems in 3D space', () => { setForm(3); }],
+    ['Wheel · every particle is a paper, radius is publication year', () => { Object.assign(TB, PRESETS[0].tb); TB.drill = []; TB.hidden = new Set(); setForm(4); }],
+    ['Ribbon · each compound as a stream through time', () => { Object.assign(TB, PRESETS[2].tb); setForm(5); }],
+    ['Helix · human evidence and preclinical strands, meta-analyses bridge both', () => { Object.assign(TB, PRESETS[3].tb); setForm(8); }],
     ['Back to centered Full Body atlas', () => { setForm(0); resetView(); }]
   ];
   for (const [m, f] of steps) {
@@ -2947,7 +3074,7 @@ function bindInput() {
   $('#cmd').onclick = e => { if (e.target.id === 'cmd') closeCmd(); };
   $('#q').onclick = openCmd; $('#q').onkeydown = e => { if (e.key === 'Enter') openCmd(); };
   $('#radar').onclick = resetView;
-  $$('#nav button').forEach(b => b.onclick = () => setView(b.dataset.v === S.view && b.dataset.v !== 'corpus' ? 'corpus' : b.dataset.v));
+  $$('#nav button').forEach(b => b.onclick = () => { if (b.dataset.v === 'arrange') { const el = $('#arrange'), op = !el.classList.contains('open'); el.classList.toggle('open', op); b.classList.toggle('on', op); if (op) { $$('.dock').forEach(d => d.classList.remove('open')); arrangePanel(); if (S.form < 4) setForm(4); } syncLayout(); return; } setView(b.dataset.v === S.view && b.dataset.v !== 'corpus' ? 'corpus' : b.dataset.v); });
   $$('#layerBar button[data-l]').forEach(b => b.onclick = () => setLayer(+b.dataset.l));
   $$('#layerBar .ang').forEach(b => b.onclick = () => setAngle(b.dataset.ang));
   $('#ctxClr').onclick = clearContext;
@@ -2958,6 +3085,7 @@ function bindInput() {
     if (c) {
       const id = c.dataset.close; $('#' + id).classList.remove('open');
       if (id === 'view') $('#bView').classList.remove('on');
+      if (id === 'arrange') { $('#nArr').classList.remove('on'); syncLayout(); }
       if (id === 'insp') $('#bFilter').classList.remove('on');
       syncLayout();
     }
@@ -3027,6 +3155,258 @@ function bindInput() {
   });
 }
 
+// ================= DATA FORMS — every particle is a PubMed paper =================
+// Forms 4..8 re-sort the same particle cloud by any facet of the literature, like a table builder.
+const FORM_NAMES = ['Anatomy', 'Shells', 'Constellation', 'Clusters', 'Wheel', 'Ribbon', 'Grid', 'Spheres', 'Helix'];
+const CATHEX = ['#ff5a4e', '#ff9330', '#ffc845', '#d9e85a', '#86e06a', '#36dca0', '#2ccfd6', '#45a6ff', '#6a7dff', '#9a6bff', '#c95cf0', '#ff5cbf', '#ff8fa8', '#e7ad82', '#b9d79e', '#97cfee', '#c4b6ff', '#f4d6a4', '#7fe0c2', '#ffb08a', '#d0ff8a', '#ffb8e8', '#a9bccf', '#8a8f99'];
+const CAT = new Float32Array(CATHEX.flatMap(hex3));
+const OTHER = 23;
+const TYPEN = { M: 'Meta-analysis', R: 'Randomised trial', C: 'Clinical study', O: 'Clinical study', H: 'Clinical study', V: 'Review', P: 'Preclinical' };
+const FACETS = {
+  system: { n: 'Body system', key: p => p.sys >= 0 ? SYS[p.sys].name : 'Unassigned', next: 'region' },
+  region: { n: 'Body region', key: p => p.r >= 0 ? REG[p.r].name : 'Unassigned', next: 'compound' },
+  class: { n: 'Compound class', key: p => p.c ? COMP[p.c].cls : 'Unlinked', next: 'compound' },
+  compound: { n: 'Compound', key: p => p.c ? COMP[p.c].name : 'Unlinked', next: 'type' },
+  type: { n: 'Study design', key: p => TYPEN[p.ty] || 'Other', next: 'system' },
+  outcome: { n: 'Outcome measured', key: p => { for (let i = 0; i < 10; i++) if (p.o >> i & 1) return D.OUT[i]; return 'Mechanistic only'; }, next: 'compound' },
+  pathway: { n: 'Pathway signal', key: p => { for (let i = 0; i < 14; i++) if (p.w >> i & 1) return D.PW[i]; return 'No pathway signal'; }, next: 'compound' },
+  period: { n: 'Publication period', key: p => !p.y ? 'Undated' : p.y < 2000 ? 'Before 2000' : p.y < 2010 ? '2000–2009' : p.y < 2016 ? '2010–2015' : p.y < 2020 ? '2016–2019' : p.y < 2023 ? '2020–2022' : '2023–2026', next: 'type' }
+};
+const TB = { group: 'system', color: 'group', size: 'evidence', order: 'count', hidden: new Set(), drill: [], counts: true };
+let PAPL = [], PI = null, PSUB = null, DGROUPS = [], DGIDX = null, DLAB = [], DGUIDE = [], DCAM = null, TMS = 1, TMT = 0, HOVG = -1, HOVP = -1;
+
+function paperFacets() {
+  PAPL = Object.values(PAPERS); PAPL.forEach((p, i) => { p.i = i; p.r = -1; p.sys = -1; p.c = null; p.score = 0; p.regs = new Set(); p.cset = new Set(); });
+  for (const P of PAIRS) for (const id of P.ids.concat(P.live)) { const p = PAPERS[id]; if (!p) continue; p.regs.add(P.r); p.cset.add(P.c); if (P.score >= p.score) { p.score = P.score; p.c = P.c; p.r = P.r; } }
+  for (const R of REG) for (const id of (R.land || [])) { const p = PAPERS[id]; if (p) { p.regs.add(R.i); if (p.r < 0) p.r = R.i; } }
+  for (const p of PAPL) p.sys = p.r >= 0 ? REG[p.r].si : -1;
+}
+// bind every anatomy particle to a paper of its own region, then hand surplus particles to uncovered papers
+function assignPapers() {
+  const N = CPU.N, M = CPU.M, X = CPU.X; PI = new Int32Array(N).fill(-1); PSUB = new Float32Array(N);
+  const byReg = REG.map(() => []), bySys = SYS.map(() => []);
+  PAPL.forEach(p => { for (const r of p.regs) byReg[r].push(p.i); if (p.sys >= 0) bySys[p.sys].push(p.i); });
+  const rr = RNG(91); byReg.forEach(L => { for (let i = L.length - 1; i > 0; i--) { const j = (rr() * (i + 1)) | 0;[L[i], L[j]] = [L[j], L[i]]; } });
+  const cur = REG.map(() => 0), cover = new Int32Array(PAPL.length);
+  for (let i = 0; i < NB; i++) {
+    let r = M[i * 4]; if (r < 0) { const sys = Math.round(X[i * 4 + 1]); const rs = REG.filter(R => R.si === sys); r = rs.length ? rs[Math.floor(hsh(i) * rs.length)].i : 0; }
+    const L = byReg[r]; if (!L.length) continue; const pi = L[cur[r]++ % L.length]; PI[i] = pi; cover[pi]++;
+  }
+  const missing = PAPL.filter(p => !cover[p.i]).map(p => p.i); let mi = 0;
+  for (let i = 0; i < NB && mi < missing.length; i++) { const pi = PI[i]; if (pi >= 0 && cover[pi] > 3) { cover[pi]--; PI[i] = missing[mi]; cover[missing[mi++]]++; } }
+  const seen = new Int32Array(PAPL.length); for (let i = 0; i < NB; i++) if (PI[i] >= 0) PSUB[i] = seen[PI[i]]++;
+  return { covered: PAPL.length - (missing.length - mi), total: PAPL.length };
+}
+const drillPass = p => TB.drill.every(d => d.f === 'hasComp' ? p.cset.has(d.v) : d.f === 'hasReg' ? p.regs.has(d.v) : FACETS[d.f].key(p) === d.v);
+function groupPapers() {
+  const F = FACETS[TB.group], counts = new Map(), ev = new Map(), yr = new Map();
+  const vis = PAPL.filter(p => paperPass(p) && drillPass(p));
+  for (const p of vis) { const k = F.key(p); counts.set(k, (counts.get(k) || 0) + 1); ev.set(k, (ev.get(k) || 0) + p.score); yr.set(k, (yr.get(k) || 0) + (p.y || 2000)); }
+  let g = [...counts.keys()].map(k => ({ k, n: counts.get(k), ev: ev.get(k) / counts.get(k), y: yr.get(k) / counts.get(k) }));
+  const ord = { count: (a, b) => b.n - a.n, name: (a, b) => a.k.localeCompare(b.k), evidence: (a, b) => b.ev - a.ev, year: (a, b) => b.y - a.y }[TB.order];
+  g.sort(ord);
+  if (g.length > 23) { const keep = g.slice(0, 22), rest = g.slice(22); keep.push({ k: `Other (${rest.length})`, n: rest.reduce((s, x) => s + x.n, 0), ev: 0, y: 0, other: new Set(rest.map(x => x.k)) }); g = keep; }
+  g.forEach((x, i) => { x.i = i; x.hidden = TB.hidden.has(x.k); });
+  const idx = new Map(); g.forEach(x => { if (x.other) x.other.forEach(k => idx.set(k, x.i)); else idx.set(x.k, x.i); });
+  DGIDX = new Int16Array(PAPL.length).fill(-1);
+  for (const p of vis) { const gi = idx.get(F.key(p)); if (gi != null && !g[gi].hidden) DGIDX[p.i] = gi; }
+  DGROUPS = g; return g;
+}
+function colourOf(p) {
+  const c = TB.color;
+  if (c === 'group') return [Math.max(0, DGIDX[p.i]), 0];
+  if (c === 'system') return [p.sys >= 0 ? [0, 7, 3, 2, 11, 5][p.sys] : OTHER, 0];
+  if (c === 'type') return [{ M: 2, R: 5, C: 7, O: 7, H: 7, V: 10, P: 0 }[p.ty] ?? OTHER, 0];
+  if (c === 'year') return [0, p.y ? clamp((p.y - 1995) / 31, 0, 1) : 0];
+  return [0, p.score / 100];
+}
+const dataColMode = () => (TB.color === 'year' || TB.color === 'evidence') ? 1 : 0;
+const sizeOf = p => TB.size === 'evidence' ? 0.55 + p.score / 100 * 1.1 : TB.size === 'recency' ? 0.5 + clamp(((p.y || 1990) - 1990) / 36, 0, 1) * 1.1 : TB.size === 'design' ? ({ M: 1.7, R: 1.35, C: 1, O: 1, H: 1, V: 0.8, P: 0.6 }[p.ty] || 1) : 1;
+
+// ---- layouts: each returns per-paper anchor, jitter, guides, labels, camera
+const Y0 = 1990, Y1 = 2026, yN = y => clamp(((y || Y0) - Y0) / (Y1 - Y0), 0, 1);
+const C0 = [0, 1.0, 0];
+function layoutWheel(g) {
+  const tot = g.reduce((s, x) => s + (x.hidden ? 0 : x.n), 0) || 1, gap = 0.028, R0 = 0.55, R1 = 2.9; let a = Math.PI / 2;
+  const sec = g.map(x => { const share = x.hidden ? 0 : Math.max(x.n, tot * 0.012) / (tot * 1.0 + g.length * tot * 0.012 * 0.3); const span = share * (Math.PI * 2 - gap * g.length); const s = { a0: a, a1: a - span }; a -= span + gap; return s; });
+  const norm = (Math.PI * 2 - gap * g.length) / Math.max(1e-6, sec.reduce((s, x) => s + (x.a0 - x.a1), 0)); a = Math.PI / 2;
+  sec.forEach(s => { const span = (s.a0 - s.a1) * norm; s.a0 = a; s.a1 = a - span; a -= span + gap; });
+  const anchor = p => { const s = sec[DGIDX[p.i]], u = hsh(p.i * 1.7), ang = s.a0 + (s.a1 - s.a0) * u, r = R0 + Math.pow(yN(p.y), 0.85) * (R1 - R0) + (hsh(p.i * 3.1) - 0.5) * 0.05; return [Math.cos(ang) * r, C0[1] + Math.sin(ang) * r, (hsh(p.i * 5.3) - 0.5) * 0.06]; };
+  const G = [], L = [];
+  for (const y of [1995, 2000, 2005, 2010, 2015, 2020, 2025]) { const r = R0 + Math.pow(yN(y), 0.85) * (R1 - R0); G.push(circle(r, 0.07)); L.push({ p: [0.06, C0[1] + r, 0], h: String(y), cls: 'tick' }); }
+  sec.forEach((s, i) => { if (g[i].hidden) return; for (const aa of [s.a0, s.a1]) G.push([[Math.cos(aa) * R0, C0[1] + Math.sin(aa) * R0, 0], [Math.cos(aa) * (R1 + 0.05), C0[1] + Math.sin(aa) * (R1 + 0.05), 0], 0.06]); const m = (s.a0 + s.a1) / 2; L.push({ p: [Math.cos(m) * (R1 + 0.12), C0[1] + Math.sin(m) * (R1 + 0.12), 0], anchor: [Math.cos(m) * R1, C0[1] + Math.sin(m) * R1, 0], h: g[i].k, n: g[i].n, gi: i, cls: 'grp', side: Math.cos(m) >= 0 ? 1 : -1 }); });
+  return { anchor, jit: 0.012, G, L, cam: { yaw: 0, pitch: 0.0, span: [7.6, 9.2], t: [0, C0[1], 0] } };
+}
+function layoutRibbon(g) {
+  const vis = g.filter(x => !x.hidden), W = 7.6, H = 4.4, gap = 0.07, wts = vis.map(x => Math.pow(x.n, 0.62)), tw = wts.reduce((a, b) => a + b, 0) || 1;
+  let y = C0[1] + H / 2; const band = []; vis.forEach((x, k) => { const h = wts[k] / tw * (H - gap * vis.length); band[x.i] = { y0: y, y1: y - h }; y -= h + gap; });
+  const anchor = p => { const b = band[DGIDX[p.i]], u = hsh(p.i * 2.3), v = hsh(p.i * 7.1), x = -W / 2 + yN(p.y) * W + (u - 0.5) * 0.07; const t = 0.5 + (v - 0.5) * 0.92 * (0.75 + 0.25 * Math.sin(x * 1.3 + DGIDX[p.i])); return [x, b.y1 + (b.y0 - b.y1) * t, Math.sin(x * 0.7 + DGIDX[p.i] * 0.9) * 0.22 + (hsh(p.i * 9.7) - 0.5) * 0.05]; };
+  const G = [], L = [];
+  for (const yy of [1990, 1995, 2000, 2005, 2010, 2015, 2020, 2025]) { const x = -W / 2 + yN(yy) * W; G.push([[x, C0[1] - H / 2 - 0.12, 0], [x, C0[1] + H / 2 + 0.05, 0], 0.045]); L.push({ p: [x, C0[1] - H / 2 - 0.28, 0], h: String(yy), cls: 'tick' }); }
+  vis.forEach(x => { const b = band[x.i]; L.push({ p: [-W / 2 - 0.18, (b.y0 + b.y1) / 2, 0], h: x.k, n: x.n, gi: x.i, cls: 'grp right-al' }); G.push([[-W / 2, b.y1 - gap / 2, 0], [W / 2, b.y1 - gap / 2, 0], 0.035]); });
+  return { anchor, jit: 0.01, G, L, cam: { yaw: 0, pitch: 0.04, span: [H + 1.4, W + 3.4], t: [-0.85, C0[1] - 0.1, 0] } };
+}
+function layoutGrid(g) {
+  const vis = g.filter(x => !x.hidden), n = Math.max(1, vis.length), cols = Math.ceil(Math.sqrt(n * 1.7)), rows = Math.ceil(n / cols), pw = 1.7, ph = 1.05, gx = 0.22, gy = 0.42;
+  const W = cols * pw + (cols - 1) * gx, H = rows * ph + (rows - 1) * gy, cell = [];
+  vis.forEach((x, k) => { const c = k % cols, r = Math.floor(k / cols); cell[x.i] = [-W / 2 + c * (pw + gx), C0[1] + H / 2 - r * (ph + gy)]; });
+  const anchor = p => { const c = cell[DGIDX[p.i]]; return [c[0] + (0.03 + yN(p.y) * 0.94) * pw + (hsh(p.i * 3.3) - 0.5) * 0.05, c[1] - ph + (0.04 + 0.92 * clamp(p.score / 100 * 0.85 + hsh(p.i * 1.9) * 0.15, 0, 1)) * ph, (hsh(p.i * 4.7) - 0.5) * 0.05]; };
+  const G = [], L = [];
+  vis.forEach(x => { const [x0, y0] = cell[x.i]; const P = [[x0, y0], [x0 + pw, y0], [x0 + pw, y0 - ph], [x0, y0 - ph], [x0, y0]]; for (let k = 0; k < 4; k++) G.push([[P[k][0], P[k][1], 0], [P[k + 1][0], P[k + 1][1], 0], 0.05]); L.push({ p: [x0, y0 + 0.12, 0], h: x.k, n: x.n, gi: x.i, cls: 'grp left-al' }); });
+  return { anchor, jit: 0.008, G, L, cam: { yaw: 0, pitch: 0, span: [H + 1.3, W + 2.4], t: [0, C0[1], 0] } };
+}
+function layoutSpheres(g) {
+  const vis = g.filter(x => !x.hidden), mx = Math.max(1, ...vis.map(x => x.n)), placed = [];
+  vis.forEach((x, k) => {
+    const R = 0.2 + 1.15 * Math.cbrt(x.n / mx); let pos = [0, 0];
+    if (k) { for (let s = 0; s < 4000; s++) { const a = s * 0.37, rr = 0.12 * Math.sqrt(s) * 1.6, c = [Math.cos(a) * rr * 1.25, Math.sin(a) * rr * 0.8]; if (placed.every(q => Math.hypot(c[0] - q.c[0], c[1] - q.c[1]) > q.R + R + 0.14)) { pos = c; break; } } }
+    placed.push({ i: x.i, c: pos, R });
+  });
+  const by = []; placed.forEach(q => by[q.i] = q);
+  const minx = Math.min(...placed.map(q => q.c[0] - q.R)), maxx = Math.max(...placed.map(q => q.c[0] + q.R)), miny = Math.min(...placed.map(q => q.c[1] - q.R)), maxy = Math.max(...placed.map(q => q.c[1] + q.R)), cx = (minx + maxx) / 2, cy = (miny + maxy) / 2;
+  placed.forEach(q => { q.c = [q.c[0] - cx, q.c[1] - cy + C0[1]]; });
+  const anchor = p => { const q = by[DGIDX[p.i]], z = hsh(p.i * 2.1) * 2 - 1, a = hsh(p.i * 3.7) * 6.283, s = Math.sqrt(1 - z * z), k = 0.55 + 0.45 * Math.cbrt(hsh(p.i * 5.9)); return [q.c[0] + Math.cos(a) * s * q.R * k, q.c[1] + Math.sin(a) * s * q.R * k, z * q.R * k]; };
+  const L = placed.map(q => ({ p: [q.c[0], q.c[1] - q.R - 0.14, 0], h: g[q.i].k, n: g[q.i].n, gi: q.i, cls: 'grp' }));
+  return { anchor, jit: 0.006, G: [], L, cam: { yaw: 0.12, pitch: 0.08, span: [maxy - miny + 1.0, maxx - minx + 1.0], t: [0, C0[1], 0] } };
+}
+function layoutHelix(g) {
+  const H = 6.4, R = 0.95, turns = 3.2, yb = C0[1] - H / 2, hum = t => t === 'M' || t === 'R' || t === 'C' || t === 'O' || t === 'H';
+  const strand = (u, s) => { const th = u * turns * 6.283 + s * Math.PI; return [Math.cos(th) * R, yb + u * H, Math.sin(th) * R]; };
+  const anchor = p => { const u = clamp(yN(p.y) + (hsh(p.i * 1.3) - 0.5) * 0.012, 0, 1); if (p.ty === 'M') { const a = strand(u, 0), b = strand(u, 1), s = hsh(p.i * 6.1); return [a[0] + (b[0] - a[0]) * s, a[1], a[2] + (b[2] - a[2]) * s]; } const q = strand(u, hum(p.ty) ? 0 : 1), j = 0.07; return [q[0] + (hsh(p.i * 2.9) - 0.5) * j * 2, q[1] + (hsh(p.i * 4.3) - 0.5) * j, q[2] + (hsh(p.i * 7.7) - 0.5) * j * 2]; };
+  const G = [], L = [];
+  for (const s of [0, 1]) { let prev = strand(0, s); for (let k = 1; k <= 240; k++) { const q = strand(k / 240, s); G.push([prev, q, 0.1]); prev = q; } }
+  for (let k = 0; k <= 46; k++) { const u = k / 46; G.push([strand(u, 0), strand(u, 1), 0.035]); }
+  for (const y of [1995, 2000, 2005, 2010, 2015, 2020, 2025]) L.push({ p: [R + 0.55, yb + yN(y) * H, 0], h: String(y), cls: 'tick' });
+  L.push({ p: [0, yb + H + 0.32, 0], h: 'Human evidence strand · preclinical & review strand · meta-analyses bridge both', cls: 'note' });
+  return { anchor, jit: 0.014, G, L, cam: { yaw: 0.35, pitch: 0.1, span: [H + 1.4, 4.2], t: [0, C0[1], 0] } };
+}
+function circle(r, w) { const out = []; let prev = [r, C0[1], 0]; for (let k = 1; k <= 160; k++) { const a = k / 160 * 6.283, q = [Math.cos(a) * r, C0[1] + Math.sin(a) * r, 0]; out.push([prev, q, w]); prev = q; } return { multi: out }; }
+const LAYOUTS = { 4: layoutWheel, 5: layoutRibbon, 6: layoutGrid, 7: layoutSpheres, 8: layoutHelix };
+
+function buildData(form, keepFrom) {
+  const g = groupPapers(), lay = LAYOUTS[form](g), N = CPU.N;
+  // morph from wherever the data particles are right now
+  if (CPU.T1 && keepFrom !== false) { const m = TMS; for (let i = 0; i < N * 3; i++) CPU.T0[i] = CPU.T0[i] + (CPU.T1[i] - CPU.T0[i]) * m; }
+  const anc = new Float32Array(PAPL.length * 3), ok = new Uint8Array(PAPL.length);
+  for (const p of PAPL) if (DGIDX[p.i] >= 0) { const a = lay.anchor(p); anc[p.i * 3] = a[0]; anc[p.i * 3 + 1] = a[1]; anc[p.i * 3 + 2] = a[2]; ok[p.i] = 1; }
+  const T1 = CPU.T1, Q = CPU.Q, j = lay.jit;
+  for (let i = 0; i < N; i++) {
+    const pi = i < NB ? PI[i] : -1;
+    if (pi < 0 || !ok[pi]) { T1[i * 3] = CPU.T0[i * 3] * 0.6; T1[i * 3 + 1] = C0[1] + (CPU.T0[i * 3 + 1] - C0[1]) * 0.6; T1[i * 3 + 2] = CPU.T0[i * 3 + 2] * 0.6; Q[i * 4 + 3] = 0; continue; }
+    const p = PAPL[pi], gx = Math.sqrt(-2 * Math.log(hsh(i * 1.1) + 1e-6)), ga = hsh(i * 2.2) * 6.283, gz = hsh(i * 3.3) - 0.5, sp = j * (1 + PSUB[i] * 0.15);
+    T1[i * 3] = anc[pi * 3] + Math.cos(ga) * gx * sp; T1[i * 3 + 1] = anc[pi * 3 + 1] + Math.sin(ga) * gx * sp; T1[i * 3 + 2] = anc[pi * 3 + 2] + gz * sp * 2;
+    const [cc, cv] = colourOf(p); Q[i * 4] = cc; Q[i * 4 + 1] = cv; Q[i * 4 + 2] = DGIDX[pi]; Q[i * 4 + 3] = sizeOf(p);
+  }
+  CPU.ANC = anc; CPU.ANCOK = ok;
+  if (!CPU.T0init) { CPU.T0.set(CPU.A); CPU.T0init = 1; }
+  ENG.update('T0', CPU.T0); ENG.update('T1', T1); ENG.update('Q', Q);
+  TMS = 0; TMT = performance.now();
+  // guides -> line set
+  const P = [], Mt = [], SL = [];
+  const seg = (a, b, w) => { P.push(...a, ...b); const l = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]); Mt.push(-1, 0, hsh(P.length), w, -1, l, hsh(P.length), w); SL.push(0, 0, 0, 0); };
+  for (const x of lay.G) { if (x.multi) x.multi.forEach(s => seg(s[0], s[1], s[2])); else seg(x[0], x[1], x[2]); }
+  ENG.setLines('data', new Float32Array(P), new Float32Array(Mt), new Float32Array(SL));
+  DLAB = lay.L; DCAM = lay.cam;
+  arrangePanel();
+  return lay;
+}
+// smooth data-to-data morph timer, read by frame()
+function dataTm() { if (TMS < 1) { TMS = Math.min(1, (performance.now() - TMT) / 1300); } const t = TMS; return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+function dataCam() { const c = DCAM || { span: [6, 6], t: C0, yaw: 0, pitch: 0 }; return { yaw: c.yaw, pitch: c.pitch, dist: fitDist(c.span[0], c.span[1]), t: c.t }; }
+function rebuildData() { if (S.form >= 4) buildData(S.form); else arrangePanel(); }
+
+// ---- picking in data forms: nearest paper anchor, or a group label
+function pickData(mx, my) {
+  if (!CPU.ANC) return null; let best = -1, bd = 9;
+  const step = PAPL.length > 9000 ? 1 : 1;
+  for (let pi = 0; pi < PAPL.length; pi += step) { if (!CPU.ANCOK[pi]) continue; const q = proj([CPU.ANC[pi * 3], CPU.ANC[pi * 3 + 1], CPU.ANC[pi * 3 + 2]]); if (!q) continue; const d = Math.hypot(q[0] - mx, q[1] - my); if (d < bd) { bd = d; best = pi; } }
+  return best >= 0 ? { paper: PAPL[best], r: -1 } : null;
+}
+function drillInto(gi) {
+  const g = DGROUPS[gi]; if (!g || g.other) return;
+  TB.drill.push({ f: TB.group, v: g.k }); TB.group = FACETS[TB.group].next; TB.hidden.clear(); HOVG = -1; rebuildData(); flyTo(dataCam(), 1.2);
+}
+function drillBack(k) { TB.drill = TB.drill.slice(0, k); TB.hidden.clear(); if (k < (TB._groupStack || []).length) { } rebuildData(); flyTo(dataCam(), 1.1); }
+
+// ---- labels for data forms (called from labels())
+function dataLabels(place, svgPaths) {
+  const tm = TMS; if (tm < 0.35) return;
+  const items = [];
+  for (const L of DLAB) {
+    const q = proj(L.p); if (!q) continue;
+    if (L.cls === 'tick') { place(q[0], q[1], esc(L.h), 'tick', null); continue; }
+    if (L.cls === 'note') { place(q[0], q[1], esc(L.h), 'note', null); continue; }
+    items.push({ L, x: q[0], y: q[1], a: L.anchor ? proj(L.anchor) : null });
+  }
+  if (S.form === 4) {
+    // wheel: split into two vertical label columns with elbow leaders (MindCorpus style)
+    const cx = S.occL + (innerWidth - S.occL - S.occR) / 2, left = items.filter(i => i.L.side < 0), right = items.filter(i => i.L.side >= 0);
+    relaxY(left, 24, 70, innerHeight - 60); relaxY(right, 24, 70, innerHeight - 60);
+    const lx = Math.max(S.occL + 120, Math.min(...left.map(i => i.x), cx) - 26), rx = Math.min(innerWidth - S.occR - 120, Math.max(...right.map(i => i.x), cx) + 26);
+    for (const it of left.concat(right)) { const x = it.L.side < 0 ? lx : rx; if (it.a) svgPaths.push(`<path d="M${it.a[0].toFixed(1)},${it.a[1].toFixed(1)} L${(x + (it.L.side < 0 ? 14 : -14)).toFixed(1)},${it.y.toFixed(1)} L${x.toFixed(1)},${it.y.toFixed(1)}" stroke="rgba(255,255,255,.3)" fill="none"/>`); place(x, it.y, grpHTML(it.L), 'box click ' + (it.L.side < 0 ? 'left' : 'right') + (it.L.gi === HOVG ? ' hot' : ''), () => drillInto(it.L.gi), it.L.gi); }
+    return;
+  }
+  if (S.form === 5) { const lead = items.map(it => ({ ...it, y0: it.y })); relaxY(lead, 22, 70, innerHeight - 60); lead.forEach(it => { if (Math.abs(it.y - it.y0) > 2) svgPaths.push(`<path d="M${(it.x + 4).toFixed(1)},${it.y0.toFixed(1)} L${(it.x - 2).toFixed(1)},${it.y.toFixed(1)}" stroke="rgba(255,255,255,.25)" fill="none"/>`); }); items.splice(0, items.length, ...lead); }
+  for (const it of items) place(it.x, it.y, grpHTML(it.L), 'box click ' + (it.L.cls.includes('right-al') ? 'left' : it.L.cls.includes('left-al') ? 'tl' : '') + (it.L.gi === HOVG ? ' hot' : ''), () => drillInto(it.L.gi), it.L.gi);
+}
+const grpHTML = L => `<i style="background:${TB.color === 'group' ? CATHEX[L.gi] : 'rgba(255,255,255,.7)'}"></i>${esc(L.h)}${TB.counts ? ` <span>${fmt(L.n)}</span>` : ''}`;
+
+// ---- Arrange panel (table builder)
+function arrangePanel() {
+  const el = $('#arrange'); if (!el) return;
+  const g = DGROUPS.length ? DGROUPS : groupPapers();
+  const opt = (sel, list) => list.map(([v, n]) => `<option value="${v}"${sel === v ? ' selected' : ''}>${n}</option>`).join('');
+  const tot = PAPL.filter(p => paperPass(p) && drillPass(p)).length;
+  el.innerHTML = `<div class="top"><span class="hd">Arrange</span><button class="x" data-close="arrange" aria-label="Close">×</button></div>
+  <div class="crumbs">${['All papers'].concat(TB.drill.map(d => d.label || d.v)).map((c, k) => k === TB.drill.length ? `<b>${esc(c)}</b>` : `<button data-crumb="${k}">${esc(c)}</button>`).join('<span>/</span>')}</div>
+  <div class="sec"><div class="row2"><span class="hd">Show or hide</span><span class="cnt">${fmt(tot)} papers</span></div>
+    <div class="glist">${g.map(x => `<label class="gi${x.hidden ? ' off' : ''}" data-g="${x.i}"><input type="checkbox" ${x.hidden ? '' : 'checked'} data-k="${esc(x.k)}"><i style="background:${CATHEX[x.i]}"></i><span class="gn">${esc(x.k)}</span><span class="gc">${fmt(x.n)}</span><button class="only" data-only="${esc(x.k)}">Only</button></label>`).join('')}</div></div>
+  <div class="sec"><span class="hd">Start from</span><div class="presets">${PRESETS.map((p, k) => `<button data-pre="${k}">${esc(p.n)}</button>`).join('')}</div></div>
+  <div class="sec"><span class="hd">Axes</span>
+    <div class="field"><span>Group by</span><select id="tbG">${opt(TB.group, Object.entries(FACETS).map(([k, f]) => [k, f.n]))}</select></div>
+    <div class="field"><span>Order</span><select id="tbO">${opt(TB.order, [['count', 'Count'], ['name', 'Name'], ['evidence', 'Evidence'], ['year', 'Recency']])}</select></div></div>
+  <div class="sec"><span class="hd">What shows</span>
+    <div class="field"><span>Colour</span><select id="tbC">${opt(TB.color, [['group', 'Group'], ['system', 'Body system'], ['type', 'Study design'], ['year', 'Year'], ['evidence', 'Evidence score']])}</select></div>
+    <div class="field"><span>Size</span><select id="tbS">${opt(TB.size, [['uniform', 'Uniform'], ['evidence', 'Evidence score'], ['design', 'Study design'], ['recency', 'Recency']])}</select></div>
+    <label class="tg">Counts on labels<input type="checkbox" id="tbN" ${TB.counts ? 'checked' : ''}></label></div>
+  <div class="sec"><span class="hd">Form</span><div class="formGrid three" id="tbForms">${FORM_NAMES.map((n, k) => `<button data-v="${k}" class="${S.form === k ? 'on' : ''}">${n}</button>`).join('')}</div></div>
+  <div class="foot">Each particle is one indexed PubMed paper. Click a label to drill in.</div>`;
+  el.querySelectorAll('[data-crumb]').forEach(b => b.onclick = () => { const k = +b.dataset.crumb; const back = TB.drill.slice(k); TB.drill = TB.drill.slice(0, k); if (back.length) TB.group = back[0].f; TB.hidden.clear(); rebuildData(); flyTo(dataCam(), 1.1); });
+  el.querySelectorAll('.glist input').forEach(c => c.onchange = () => { c.checked ? TB.hidden.delete(c.dataset.k) : TB.hidden.add(c.dataset.k); rebuildData(); });
+  el.querySelectorAll('[data-only]').forEach(b => b.onclick = e => { e.preventDefault(); TB.hidden = new Set(g.map(x => x.k).filter(k => k !== b.dataset.only)); rebuildData(); });
+  el.querySelectorAll('.gi').forEach(r => { r.onmouseenter = () => HOVG = +r.dataset.g; r.onmouseleave = () => HOVG = -1; });
+  el.querySelectorAll('[data-pre]').forEach(b => b.onclick = () => { const p = PRESETS[+b.dataset.pre]; Object.assign(TB, p.tb); TB.hidden = new Set(); TB.drill = []; setForm(p.form); });
+  const on = (id, k) => { const x = $(id); if (x) x.onchange = () => { TB[k] = x.value; if (k === 'group') TB.hidden.clear(); rebuildData(); if (k === 'group' && S.form >= 4) flyTo(dataCam(), 1.1); }; };
+  on('#tbG', 'group'); on('#tbO', 'order'); on('#tbC', 'color'); on('#tbS', 'size');
+  $('#tbN').onchange = e => { TB.counts = e.target.checked; };
+  el.querySelectorAll('#tbForms button').forEach(b => b.onclick = () => setForm(+b.dataset.v));
+}
+const PRESETS = [
+  { n: 'Year × body system', form: 4, tb: { group: 'system', color: 'group', size: 'evidence', order: 'count' } },
+  { n: 'Region × evidence', form: 6, tb: { group: 'region', color: 'evidence', size: 'design', order: 'evidence' } },
+  { n: 'Compound timeline', form: 5, tb: { group: 'compound', color: 'group', size: 'evidence', order: 'count' } },
+  { n: 'Study design helix', form: 8, tb: { group: 'class', color: 'type', size: 'design', order: 'count' } },
+  { n: 'Outcomes as spheres', form: 7, tb: { group: 'outcome', color: 'group', size: 'evidence', order: 'count' } },
+  { n: 'Pathways × year', form: 4, tb: { group: 'pathway', color: 'year', size: 'uniform', order: 'count' } }
+];
+// paper reader
+function paperDossier(p, push = true) {
+  const comps = [...new Set(PAIRS.filter(P => P.ids.includes(p.pmid) || P.live.includes(p.pmid)).map(P => P.c))];
+  const regs = [...p.regs].map(r => REG[r]);
+  const head = `<span class="hd">Paper · ${esc(TYN[p.ty] || p.ty)}</span><h2 class="ptitle">${esc(p.t)}</h2><div class="meta">${esc(p.j)} · ${p.y || 'n.d.'} · <a href="https://pubmed.ncbi.nlm.nih.gov/${esc(p.pmid)}/" target="_blank" rel="noopener">PMID ${esc(p.pmid)}</a>${p.doi && /^10\./.test(p.doi) ? ` · <a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">DOI</a>` : ''}</div>`;
+  const body = `<div class="dsec"><span class="hd">Linked compounds</span><div class="chipz">${comps.map(c => `<button data-c="${esc(c)}">${esc(COMP[c].name)}</button>`).join('') || '<span>None linked</span>'}</div></div>
+  <div class="dsec"><span class="hd">Body regions</span><div class="chipz">${regs.map(r => `<button data-rg="${r.i}">${esc(r.name)}</button>`).join('')}</div></div>
+  ${p.ch.length ? `<div class="dsec"><span class="hd">Indexed substances</span><div class="chipz">${p.ch.map(n => `<span>${esc(n)}</span>`).join('')}</div></div>` : ''}
+  ${p.ds.length ? `<div class="dsec"><span class="hd">Doses mentioned in abstract</span><div class="chipz">${p.ds.map(d => `<span class="mono">${esc(d)}</span>`).join('')}</div><div class="note">Reported in the study, research reference only.</div></div>` : ''}
+  <div class="dsec"><span class="hd">Abstract</span><div class="paper reader" data-p="${esc(p.pmid)}" data-kw="${esc(comps.map(c => COMP[c].re.source).join('|'))}"></div></div>`;
+  openDossier(body, head, push ? { key: 'p' + p.pmid, label: 'paper', open: () => paperDossier(p, true) } : null);
+  const b = $('#dbody');
+  b.querySelectorAll('[data-c]').forEach(x => x.onclick = () => { highlightCompound(x.dataset.c); compDossier(x.dataset.c); });
+  b.querySelectorAll('[data-rg]').forEach(x => x.onclick = () => { setForm(0); selectRegion(+x.dataset.rg); regionDossier(+x.dataset.rg); });
+  toggleAbstract(b.querySelector('.paper'));
+}
+// open a data form pre-filtered from an anatomy/compound context
+function openAsData(form, drill, group) { TB.drill = drill; TB.group = group; TB.hidden = new Set(); closeDossier(true); setForm(form); }
 // ---------- boot ----------
 (async () => {
   try {
@@ -3040,7 +3420,7 @@ function bindInput() {
     await new Promise(r => setTimeout(r, 20));
     model(); loadLive(); rescore();
     buildParticles();
-    ENG.setParticles({ n: CPU.N, A: CPU.A, S: CPU.S, K: CPU.K, C: CPU.C, M: CPU.M, X: CPU.X, D: CPU.D });
+    ENG.setParticles({ n: CPU.N, A: CPU.A, S: CPU.S, K: CPU.K, C: CPU.C, M: CPU.M, X: CPU.X, D: CPU.D, T0: CPU.T0, T1: CPU.T1, Q: CPU.Q }); paperFacets(); const cov = assignPapers(); groupPapers(); arrangePanel(); window.__cov = cov;
     anatLines(); shellLines(-1); clusterLines(); buildConstellation(null);
     uniformsFromData(); legend(); telemetry(); sparkline(); bindInput(); setPal(0); CMDI = cmdIndex();
     syncLayout(true);
@@ -3067,3 +3447,4 @@ function bindInput() {
 })();
 </script>
 </body></html>
+
