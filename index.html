@@ -567,7 +567,7 @@ html,body{font:12.5px/1.5 var(--sans);letter-spacing:-.005em;font-feature-settin
     <label class="tg">Anatomical labels<input type="checkbox" id="cLab"></label>
     <label class="tg">Evidence halo<input type="checkbox" id="cHalo"></label>
     <label class="tg">Organ cores<input type="checkbox" id="cCore" checked></label>
-    <label class="tg">Solid particles<input type="checkbox" id="cSolid" checked></label>
+    <label class="tg">Solid particles<input type="checkbox" id="cSolid"></label>
   </div>
   <div class="sec">
     <span class="hd">Motion &amp; Optics</span>
@@ -1278,13 +1278,10 @@ void main(){
   if(uDataAll > .5 && uWd < .5 && aQ.z < -.5) dim *= .07;
   sz *= mix(1., aQ.w * 1.45, uWd);
   // depth cue: far particles recede instead of piling up
-  float depth = smoothstep(18., 5., cp.w);
-  float spark = pow(max(0., sin(uT * .9 + ph * 61.)), 60.) * 1.6;
-  float ps = sz * uH / max(cp.w, 0.2);
-  // sub-pixel points keep their energy instead of vanishing
-  float sub = ps < 1.6 ? ps / 1.6 : 1.;
-  gl_PointSize = clamp(ps, 1.6, 18.);
-  vA = a * dim * vis * dvis * uDim * (1. + uHalo * ev * .55) * (.78 + .22 * depth) * (1. + spark) * sub;
+  float depth = smoothstep(16., 4., cp.w);
+  float spark = pow(max(0., sin(uT * .9 + ph * 61.)), 60.) * 2.5;
+  gl_PointSize = clamp(sz * uH / max(cp.w, 0.2), 1., uSolid > .5 ? 18. : 44.);
+  vA = a * dim * vis * dvis * uDim * (1. + uHalo * ev * .55) * (.55 + .45 * depth) * (1. + spark);
   vC = col;
 }`;
 
@@ -1296,10 +1293,8 @@ void main(){
   if(d > 1.) discard;
   float r = sqrt(d);
   if(uSolid > .5){ if(r > .62 || vA < .1) discard; o = vec4(vC * min(1.4, .55 + vA * .9) * (1. - .35 * r), 1.); return; }
-  // crisp disc core + tight glow: reads as a bright, distinct dot rather than haze
-  float core = 1. - smoothstep(.22, .48, r);
-  float glow = exp(-d * 6.) * .28;
-  o = vec4(vC * (core + glow) * vA * .82, 1.);
+  float g = exp(-d * 7.5) + .07 * exp(-d * 1.4);
+  o = vec4(vC * g * vA * .46, 1.);
 }`;
 
 const VS_LN = `#version 300 es
@@ -1354,7 +1349,7 @@ const VS_Q = `#version 300 es
 layout(location=0) in vec2 p; out vec2 uv; void main(){ uv = p * .5 + .5; gl_Position = vec4(p, 0., 1.); }`;
 const FS_BRIGHT = `#version 300 es
 precision highp float; in vec2 uv; uniform sampler2D t; uniform vec2 px; out vec4 o;
-void main(){ vec3 c = vec3(0.); for(int i=-1;i<=1;i+=2) for(int j=-1;j<=1;j+=2) c += texture(t, uv + vec2(i,j)*px).rgb; c *= .25; float l = max(c.r, max(c.g, c.b)); o = vec4(c * smoothstep(.34, 1.1, l), 1.); }`;
+void main(){ vec3 c = vec3(0.); for(int i=-1;i<=1;i+=2) for(int j=-1;j<=1;j+=2) c += texture(t, uv + vec2(i,j)*px).rgb; c *= .25; float l = max(c.r, max(c.g, c.b)); o = vec4(c * smoothstep(.14, .72, l), 1.); }`;
 const FS_BLUR = `#version 300 es
 precision highp float; in vec2 uv; uniform sampler2D t; uniform vec2 dir; out vec4 o;
 void main(){ vec3 c = texture(t, uv).rgb * .227; c += (texture(t, uv + dir*1.384).rgb + texture(t, uv - dir*1.384).rgb) * .316; c += (texture(t, uv + dir*3.23).rgb + texture(t, uv - dir*3.23).rgb) * .07; o = vec4(c, 1.); }`;
@@ -1362,9 +1357,9 @@ const FS_COMP = `#version 300 es
 precision highp float; in vec2 uv; uniform sampler2D s, b1, b2, b3; uniform float k; out vec4 o;
 void main(){
   vec3 c = texture(s, uv).rgb + (texture(b1, uv).rgb * .55 + texture(b2, uv).rgb * .75 + texture(b3, uv).rgb * .95) * k;
-  c = 1. - exp(-c * 1.45);
+  c = 1. - exp(-c * 1.24);
   vec2 q = uv - .5;
-  c *= 1. - dot(q, q) * .28;
+  c *= 1. - dot(q, q) * .48;
   o = vec4(pow(max(c, 0.), vec3(.96)), 1.);
 }`;
 
@@ -1572,7 +1567,7 @@ const hex3 = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 
 const S = {
   pal: 0, form: 0, layer: -1, angle: 'front',
-  w: [1, 0, 0, 0, 0], solid: true, fil: true, pul: true, lab: false, halo: false, cores: true, rot: true,
+  w: [1, 0, 0, 0, 0], solid: false, fil: true, pul: true, lab: false, halo: false, cores: true, rot: true,
   orb: 0.75, bloom: 0.95, den: 1,
   hover: -1, sel: -1, selT: -10, selC: [0, 0, 0], comp: null, pathName: null,
   hi: new Float32Array(18), hiOn: 0, sysIso: -1, sysPrev: -1,
@@ -2111,7 +2106,7 @@ function frame(now) {
     spin: S.orb * (S.rot ? 1 : 0.2), selT: S.selT, selC: S.selC, dim: dimIn * dimIn,
     pal: S.pal, sysCol: SYSCOL, regE: REGE, regSys: REGSYS, layer: S.layer,
     drawN: Math.round(NB * S.den), poolStart: NB, poolN: POOLc,
-    bloom: S.bloom * (S.solid ? 0.35 : 0.5), pulse: S.pul ? 1 : 0, speed: 0.6 + S.orb * 0.4, solid: S.solid,
+    bloom: S.bloom * (S.solid ? 0.35 : 0.86), pulse: S.pul ? 1 : 0, speed: 0.6 + S.orb * 0.4, solid: S.solid,
     dataAll: (TB.drill.length || TB.hidden.size) ? 1 : 0, dataTint: S.form < 4 && TB.color !== 'anatomical' ? 1 : 0,
     tm: dataTm(), dataCol: dataColMode(), hoverG: HOVG, selG: -1, cat: CAT,
     lineSets: [
