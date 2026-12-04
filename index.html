@@ -451,6 +451,76 @@ html,body{font:12.5px/1.5 var(--sans);letter-spacing:-.005em;font-feature-settin
 #formBar .sep{width:1px;height:16px;background:var(--ln);margin:0 4px}
 #railForm,#view .sec:has(#sForm),#arrange .sec:has(#tbForms){display:none}
 @media (max-width:860px){#formBar .fg{display:none}#nav button small{display:none}#arrange{left:8px;right:8px;width:auto;top:auto;bottom:8px;max-height:58vh}}
+/* ---- Scale & typography v2 ---- */
+:root{--ink:#ededed;--mu:#a0a0a0;--dm:#6b6b6b;--ln:rgba(255,255,255,.085);--ln2:rgba(255,255,255,.05);--pn:rgba(11,11,12,.86);--pn2:rgba(14,14,15,.96);--z:1}
+html,body{font-size:13px}
+#rail,.panel,#dossier,.dock,#stageTop,#legend,#tools,#stats,#hints,#spark,#cmdbox,#toast,#formHint,#fps,#ifilter,#stream,#vpick{zoom:var(--z)}
+#dossier{width:min(428px,calc(100vw / var(--z)))}
+.hd,#legend .hd,#arrange .hd,.dsec>.hd,.sec .hd{font-size:11.5px;letter-spacing:0;text-transform:none;font-weight:500;color:var(--dm)}
+.mono,.lab small,#tip .ts,#cmdres small,.tier,.kv b,#stats,#fps{font-family:var(--sans)!important;font-variant-numeric:tabular-nums}
+#slog{font-family:var(--mono)}
+#nav button{font-size:13px;padding:6px 9px}#nav button small{font-size:11px}
+#q{font-size:12.5px;padding:7px 9px}
+#legend{font-size:12px}#legend .row{display:grid;grid-template-columns:10px 1fr 64px 34px;gap:8px;color:var(--mu)}#legend .row .mono{text-align:right;color:var(--dm)}#legend .row.on,#legend .row:hover{color:var(--ink)}#legend .h{display:grid;grid-template-columns:1fr 64px 34px;gap:8px}#legend .h .hd:not(:first-child){text-align:right}
+#legend .row i{width:6px;height:6px}
+.tb{font-size:11.5px;color:var(--mu);grid-template-columns:0 1fr auto}
+.tier{display:inline-flex;align-items:center;gap:6px;font-size:11.5px!important;color:var(--mu)!important;white-space:nowrap}
+.tier b{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:4px;background:rgba(255,255,255,.08);color:var(--ink);font-weight:600;font-size:10.5px}
+.tier.A b{background:#ededed;color:#0b0b0c}.tier.B b{background:rgba(255,255,255,.28);color:#fff}
+.cn{font-size:13px}.cs{font-size:11.5px;color:var(--dm)}
+#dossier .meta{font-size:12.5px;color:var(--mu)}#dossier .tabs button{font-size:12.5px}
+.paper .t{font-size:12.5px;line-height:1.4}.paper .m{font-size:11px;font-family:var(--sans)}
+.kv span{font-size:11px;color:var(--dm)}.kv b{font-size:18px}
+.btn,.btn.sm{font-size:12px}.chipz span,.chipz button{font-size:11.5px}
+.lab{font-size:11.5px}.lab.box{font-size:11.5px;padding:3px 8px}.lab.tick{font-size:10.5px}.lab.note{font-size:11.5px}
+#tip .tn{font-size:12.5px;letter-spacing:0}#tip .ts{font-size:11px;color:var(--mu)}
+#stats,#hints{font-size:11px}
+#arrange .gi{font-size:12.5px}#arrange .field{font-size:12.5px}#arrange select{font-size:12.5px}#arrange .presets button{font-size:11.5px}
+#layerBar button{font-size:12px}
+@media (max-width:860px){:root{--z:1}}
+/* ---- view picker ---- */
+#formBar{padding:3px;gap:2px;overflow:visible}
+#formBar .vpa{all:unset;padding:0;cursor:pointer;display:grid;place-items:center;width:28px;height:28px;border-radius:5px;color:var(--mu)}
+#formBar .vpa:hover{background:rgba(255,255,255,.07);color:var(--ink)}
+#formBar #vpCur{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;height:28px;padding:0 10px;border-radius:5px;color:var(--ink);font-size:13px;font-weight:500;min-width:150px}
+#formBar #vpCur:hover{background:rgba(255,255,255,.06)}#vpCur .ic{display:grid;color:var(--mu)}#vpGrp{margin-left:auto;font-size:11.5px;color:var(--dm);font-weight:400;font-variant-numeric:tabular-nums}#vpCur svg:last-child{color:var(--dm)}
+#vpPop{position:absolute;top:calc(100% + 8px);left:50%;transform:translate(-50%,-4px);width:620px;max-width:calc(100vw - 24px);padding:14px;border:1px solid var(--ln);border-radius:10px;background:var(--pn2);box-shadow:0 18px 50px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .14s,transform .14s;z-index:40}
+#vpPop.open{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.vph{font-size:12px;color:var(--mu);margin:2px 2px 8px;font-weight:500}.vph span{color:var(--dm);font-weight:400;margin-left:6px}
+.vpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:6px;margin-bottom:14px}
+.vpg button{all:unset;cursor:pointer;display:grid;grid-template-columns:22px 1fr;column-gap:8px;align-items:center;padding:8px 9px;border-radius:7px;border:1px solid transparent;background:rgba(255,255,255,.025)}
+.vpg button:hover{background:rgba(255,255,255,.06);border-color:var(--ln)}
+.vpg button.on{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.07)}
+.vpg .ic{grid-row:span 2;color:var(--mu)}.vpg button.on .ic,.vpg button:hover .ic{color:var(--ink)}
+.vpg b{font-size:12.5px;font-weight:500;color:var(--ink)}.vpg small{font-size:10.5px;color:var(--dm);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vpf{display:flex;justify-content:space-between;font-size:11px;color:var(--dm);border-top:1px solid var(--ln2);padding-top:10px}
+kbd{font-family:var(--sans);font-size:10.5px;padding:1px 5px;border:1px solid var(--ln);border-radius:4px;margin-right:3px;color:var(--mu)}
+/* ---- insights ---- */
+#vInsights{width:min(760px,calc(100vw / var(--z) - var(--rail) - 120px))}
+.inhd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.inhd .cs{color:var(--mu);margin-top:2px}
+.incr{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.incr.hint{font-size:12px;color:var(--dm)}
+.incr button{all:unset;cursor:pointer;font-size:12px;color:var(--mu);padding:4px 9px;border-radius:6px;background:rgba(255,255,255,.06);border:1px solid var(--ln)}.incr button b{color:var(--ink);font-weight:500}.incr button span{margin-left:7px;color:var(--dm)}.incr button:hover{border-color:rgba(255,255,255,.25)}.incr .clr{background:none;border-color:transparent}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.kpi{padding:12px 13px;border:1px solid var(--ln);border-radius:8px;background:rgba(255,255,255,.02);display:flex;flex-direction:column;gap:2px}
+.kpi b{font-size:22px;font-weight:500;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}.kpi span{font-size:12px;color:var(--mu)}.kpi small{font-size:11px;color:var(--dm)}
+.incard{border:1px solid var(--ln);border-radius:8px;padding:13px 14px 12px;margin-bottom:12px;background:rgba(255,255,255,.015);min-width:0}
+.incard header{margin-bottom:10px}.incard h4{margin:0;font-size:13.5px;font-weight:500;color:var(--ink)}.incard p{margin:2px 0 0;font-size:11.5px;color:var(--dm)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.two .incard{margin-bottom:12px}
+.ch{display:block;overflow:visible;font-family:var(--sans)}
+.ch .gl{stroke:rgba(255,255,255,.06);stroke-width:1}.ch .ax{fill:#6b6b6b;font-size:10.5px;font-variant-numeric:tabular-nums}.ch .ax2{fill:#8a8a8a;font-size:10.5px}
+.ch .lb{fill:#a0a0a0;font-size:11.5px}.ch .vl{fill:#ededed;font-size:11.5px;font-variant-numeric:tabular-nums}
+.ch .xh{stroke:rgba(255,255,255,.35);stroke-width:1;pointer-events:none}.ch .hit{cursor:crosshair}
+.ch .brushed{fill:rgba(255,255,255,.05)}.ch .brushing{fill:rgba(255,255,255,.09);pointer-events:none}
+.hb g.row{cursor:pointer}.hb g.row:hover .lb,.hb g.row.on .lb{fill:#ededed}.hb g.row.on text.lb{font-weight:600}
+.hb:has(g.row.on) g.row:not(.on) path,.hb:has(g.row.on) g.row:not(.on) rect:not(.hit){opacity:.35}
+.hm .cell{cursor:pointer}.hm .cell:hover{stroke:#ededed;stroke-width:1.5}
+.inleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11.5px;color:var(--mu);margin:-2px 0 10px}.inleg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}.inleg em{font-style:normal;color:var(--dm);margin-left:5px;font-variant-numeric:tabular-nums}
+.seqleg{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--dm);margin-top:8px;justify-content:flex-end}.seqleg i{width:120px;height:6px;border-radius:3px}
+.inempty{font-size:12px;color:var(--dm);padding:18px 0}
+#ctip{position:fixed;left:0;top:0;z-index:90;pointer-events:none;opacity:0;transition:opacity .1s;background:rgba(16,16,18,.97);border:1px solid rgba(255,255,255,.12);border-radius:7px;padding:8px 10px;min-width:150px;font-size:12px;color:#ededed;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#ctip .th{font-weight:500;display:flex;justify-content:space-between;gap:14px;margin-bottom:4px}#ctip .th span{color:#a0a0a0;font-weight:400}
+#ctip .tsub{color:#8a8a8a;font-size:11.5px}#ctip .tr{display:grid;grid-template-columns:10px 1fr auto;gap:6px;align-items:center;color:#a0a0a0;font-size:11.5px;line-height:1.6}#ctip .tr i{width:7px;height:7px;border-radius:2px}#ctip .tr b{color:#ededed;font-weight:500;font-variant-numeric:tabular-nums}
+@media (max-width:860px){.kpis{grid-template-columns:1fr 1fr}#vpPop{width:calc(100vw - 16px)}#vpCur{min-width:0}}
 </style>
 </head><body>
 
@@ -466,7 +536,8 @@ html,body{font:12.5px/1.5 var(--sans);letter-spacing:-.005em;font-feature-settin
   </div>
   <div id="nav">
     <button data-v="corpus" class="on"><span>Atlas</span><small>3D</small></button>
-    <button data-v="arrange" id="nArr"><span>Arrange</span><small>9 forms</small></button>
+    <button data-v="arrange" id="nArr"><span>Arrange</span><small>group</small></button>
+    <button data-v="insights"><span>Insights</span><small>charts</small></button>
     <button data-v="compounds"><span>Compounds</span><small id="navC">—</small></button>
     <button data-v="synergies"><span>Stack Builder</span><small>4 max</small></button>
     <button data-v="harvester"><span>PubMed Live</span><small>NCBI</small></button>
@@ -488,9 +559,9 @@ html,body{font:12.5px/1.5 var(--sans);letter-spacing:-.005em;font-feature-settin
   </div>
   <canvas id="radar" width="388" height="252" title="Click to reset view" aria-hidden="true"></canvas>
   <div id="tele">
-    <div class="tb"><span>◇</span><i><b id="t1"></b></i><span class="mono" id="t1v">—</span></div>
-    <div class="tb"><span>▫</span><i><b id="t2"></b></i><span class="mono" id="t2v">—</span></div>
-    <div class="tb"><span>○</span><i><b id="t3"></b></i><span class="mono" id="t3v">—</span></div>
+    <div class="tb"><span></span><i><b id="t1"></b></i><span class="mono" id="t1v">—</span></div>
+    <div class="tb"><span></span><i><b id="t2"></b></i><span class="mono" id="t2v">—</span></div>
+    <div class="tb"><span></span><i><b id="t3"></b></i><span class="mono" id="t3v">—</span></div>
     <div id="tstatus"><span id="t4">PubMed seed · ready</span><span id="spin" aria-hidden="true"></span></div>
   </div>
 </nav>
@@ -519,7 +590,7 @@ html,body{font:12.5px/1.5 var(--sans);letter-spacing:-.005em;font-feature-settin
 
 <div id="fps" class="mono">— fps</div>
 <div id="legend">
-  <div class="h"><span class="hd">Body Systems</span><span class="hd">Studies · Comp.</span></div>
+  <div class="h"><span class="hd">Body system</span><span class="hd">Studies</span><span class="hd">Cpds</span></div>
   <div id="lrows"></div>
 </div>
 <div id="stats" class="mono">loading…</div>
@@ -629,6 +700,7 @@ html,body{font:12.5px/1.5 var(--sans);letter-spacing:-.005em;font-feature-settin
 </aside>
 
 <aside id="arrange" class="panel pn" aria-label="Arrange papers"></aside>
+<section id="vInsights" class="dock pn" aria-label="Insights charts"></section>
 <section id="vCompounds" class="dock pn" aria-label="Compound evidence matrix"></section>
 <section id="vSynergies" class="dock pn" aria-label="Stack builder"></section>
 <section id="vHarvester" class="dock pn" aria-label="Live PubMed search"></section>
@@ -1567,7 +1639,7 @@ const PALS = [
   { n: 'Starlight', a: '#e8eef8', b: '#59606b' }
 ];
 const TYN = { M: 'Meta-analysis / SR', R: 'Human RCT', C: 'Clinical trial', O: 'Observational', H: 'Human study', V: 'Review', P: 'Preclinical' };
-const TYG = t => t === 'M' ? 'M' : t === 'R' ? 'R' : (t === 'C' || t === 'O' || t === 'H') ? 'C' : 'P';
+const TYG = t => t === 'M' ? 'M' : t === 'R' ? 'R' : (t === 'C' || t === 'O' || t === 'H' || t === 'J') ? 'C' : 'P';
 const GOALS = { Performance: [0, 1], Cognition: [2, 3], Recovery: [5, 6, 9], Longevity: [4, 8, 9], Protection: [4, 7, 9] };
 const PRESET_STACKS = [
   { name: 'Strength & Muscle', ids: ['creatine', 'betaala', 'caffeine'] },
@@ -1986,20 +2058,23 @@ const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
 function syncLayout(instant = false) {
   const desktop = innerWidth > 860;
-  const rail = desktop ? 222 : 0;
+  const Z = innerWidth > 1700 ? 1.18 : innerWidth > 1250 ? 1.12 : innerWidth > 860 ? 1.04 : 1;
+  document.documentElement.style.setProperty('--z', Z); S.Z = Z;
+  const rail = desktop ? 222 * Z : 0;
   const dockEl = $$('.dock.open')[0];
   const viewOpen = $('#view').classList.contains('open');
   const inspOpen = $('#insp').classList.contains('open');
   let occL = rail, occR = 0;
   if (desktop) {
-    if (dockEl) occL = rail + Math.min(660, Math.max(320, innerWidth - rail - 340)) + 20;
-    else if ($('#arrange') && $('#arrange').classList.contains('open')) occL = rail + 268;
-    if (S.dossier) occR = Math.min(428, innerWidth);
-    else if (viewOpen || inspOpen) occR = 268 + 20;
+    if (dockEl) occL = dockEl.getBoundingClientRect().right + 16;
+    else if ($('#arrange') && $('#arrange').classList.contains('open')) occL = rail + 268 * Z;
+    if (S.dossier) occR = Math.min(428 * Z, innerWidth);
+    else if (viewOpen || inspOpen) occR = 288 * Z;
   }
   S.occLg = occL; S.occRg = occR;
   if (instant) { S.occL = occL; S.occR = occR; }
   const availW = Math.max(240, innerWidth - occL - occR);
+  const lb = $('#layerBar'); if (lb) lb.style.display = desktop && availW / Z < 640 ? 'none' : '';
   // Center the top layer bar over the visible unoccluded canvas; drop cleanly to row 2 when #tools would overlap
   const topBar = $('#stageTop');
   if (topBar) {
@@ -2007,7 +2082,7 @@ function syncLayout(instant = false) {
       const needRow2 = availW < 1080 || !!dockEl || S.dossier;
       topBar.classList.toggle('row2', needRow2);
       const cx = occL + availW * 0.5;
-      topBar.style.left = `${Math.round(cx)}px`;
+      topBar.style.left = `${Math.round(cx / Z)}px`;
       topBar.style.maxWidth = `${Math.max(220, availW - 24)}px`;
     } else {
       topBar.classList.remove('row2');
@@ -2377,7 +2452,7 @@ function legend() {
     const st = rs.reduce((a, r) => a + r.studies, 0);
     const cs = new Set(rs.flatMap(r => r.pairs.map(p => p.c))).size;
     const dotCol = S.pal === 0 ? s.nat : S.pal === 2 ? s.col : S.pal === 1 ? '#2dff88' : PALS[S.pal].a;
-    return `<div class="row${S.sysIso === i ? ' on' : ''}" data-s="${i}"><i style="background:${dotCol}"></i><span>${esc(s.name)}</span><span class="mono">${fmt(st)} · ${cs}</span></div>`;
+    return `<div class="row${S.sysIso === i ? ' on' : ''}" data-s="${i}"><i style="background:${dotCol}"></i><span>${esc(s.name)}</span><span class="mono">${fmt(st)}</span><span class="mono lc">${cs}</span></div>`;
   }).join('');
 }
 
@@ -2472,7 +2547,7 @@ function highlightCompound(id, on = true) {
 function setForm(f) {
   const prev = S.form; S.form = f;
   if (!S._noCarry) carryContext(prev, f);
-  $$('#sForm button,#railForms button,#formBar button').forEach(b => b.classList.toggle('on', +b.dataset.v === f));
+  $$('#sForm button,#railForms button').forEach(b => b.classList.toggle('on', +b.dataset.v === f)); if (typeof vpSync === 'function') vpSync();
   $('#layerBar').classList.toggle('hidden', f !== 0);
   if (f === 1) shellLines(S.sel);
   if (f === 2) buildConstellation(S.comp ? { t: 'c', id: S.comp } : S.sel >= 0 ? { t: 'r', i: S.sel } : null);
@@ -2526,9 +2601,9 @@ function closeDossier(keepZoom = false) {
   updateCtxBar();
 }
 
-const tierBadge = p => `<span class="tier ${p.tier}">TIER ${p.tier} · ${fmt(p.R)} RCT${p.R === 1 ? '' : 's'}</span>`;
+const tierBadge = p => `<span class="tier ${p.tier}"><b>${p.tier}</b>${fmt(p.R)} RCT${p.R === 1 ? '' : 's'}</span>`;
 function specBar(p) {
-  const seg = [[p.M, '#ffffff'], [Math.max(0, p.R), '#ffd166'], [Math.max(0, p.H - p.R - p.M), '#ff6b2b'], [Math.max(0, p.T - p.H), '#7a1222']];
+  const seg = [[p.M, 'rgba(255,255,255,.92)'], [Math.max(0, p.R), 'rgba(255,255,255,.62)'], [Math.max(0, p.H - p.R - p.M), 'rgba(255,255,255,.36)'], [Math.max(0, p.T - p.H), 'rgba(255,255,255,.18)']];
   const tot = seg.reduce((s, x) => s + Math.log1p(x[0]), 0) || 1;
   return `<div class="bar" title="Log-weighted evidence: meta-analyses · RCTs · other human · preclinical">${seg.map(([n, c]) => `<i style="width:${Math.log1p(n) / tot * p.score}%;background:${c}"></i>`).join('')}<i style="flex:1;background:rgba(255,255,255,.06)"></i></div>`;
 }
@@ -2809,10 +2884,10 @@ function setView(v) {
   $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
   $$('.dock').forEach(d => d.classList.remove('open'));
   if (v !== 'corpus') { $('#arrange').classList.remove('open'); }
-  const map = { compounds: '#vCompounds', synergies: '#vSynergies', harvester: '#vHarvester' };
+  const map = { compounds: '#vCompounds', synergies: '#vSynergies', harvester: '#vHarvester', insights: '#vInsights' };
   if (map[v]) {
     $(map[v]).classList.add('open');
-    ({ compounds: viewMatrix, synergies: viewSyn, harvester: viewHarv })[v]();
+    ({ compounds: viewMatrix, synergies: viewSyn, harvester: viewHarv, insights: viewInsights })[v]();
   }
   syncLayout();
   if (S.form === 0 && S.sel < 0) flyTo(CAMDEF(true), 0.75);
@@ -2929,7 +3004,7 @@ function harvStatus() {
     checking: 'Checking direct connection to NCBI PubMed E-utilities…',
     direct: 'Connected directly to NCBI PubMed E-utilities (3 req/s, or 10 req/s with a free NCBI key). Fetched studies automatically parse substances, link to body regions, and spawn new particles on the 3D atlas.',
     ready: 'Connected to PubMed. New searches link compounds to body regions and spawn particles live.',
-    none: 'Offline mode: direct NCBI PubMed requests are unavailable right now. The full 13,391-paper seed atlas remains completely searchable and interactive.'
+    none: `Offline mode: direct NCBI PubMed requests are unavailable right now. The full ${fmt(PAPL.length)}-paper seed atlas remains completely searchable and interactive.`
   }[CONN] || '';
   if (h) h.textContent = msg;
   $('#t4').textContent = CONN === 'direct' ? 'NCBI PubMed · live' : CONN === 'ready' ? 'PubMed · live' : 'PubMed seed · ready';
@@ -3056,6 +3131,7 @@ function refilter() {
   if (S.dossier) { if (S.comp) compDossier(S.comp, false); else if (S.sel >= 0) regionDossier(S.sel, 'ov', false); }
   if (S.form === 2) buildConstellation(S.cfocus);
   updateCtxBar();
+  if (S.view === 'insights') viewInsights();
 }
 
 let tourAbort = 0;
@@ -3063,7 +3139,7 @@ async function tour() {
   const myId = ++tourAbort;
   const tb = (o) => { Object.assign(TB, { color: 'group', size: 'evidence', order: 'count', group2: 'type' }, o); TB.hidden = new Set(); TB.colorUser = false; };
   const steps = [
-    ['13,391 PubMed papers, one particle each, sculpted into a body', () => { resetView(); TB.drill = []; setForm(0); setPal(0); }],
+    [`${fmt(PAPL.length)} PubMed papers, sculpted into a body`, () => { resetView(); TB.drill = []; setForm(0); setPal(0); }],
     ['Muscular system · every fibre is literature on that tissue', () => { setLayer(1); setAngle('front'); }],
     ['The same particles, re-sorted: a wheel of body systems through time', () => { setLayer(-1); tb({ group: 'system' }); TB.drill = []; setForm(4); }],
     ['A time spiral · each arm a measured outcome', () => { tb({ group: 'outcome' }); setForm(11); }],
@@ -3176,7 +3252,7 @@ function bindInput() {
   $('#spark').onkeydown = e => { if (e.key === 'Enter') $('#stream').classList.toggle('open'); };
 
   $$('#sPal button').forEach(b => b.onclick = () => setPal(+b.dataset.v));
-  $$('#sForm button,#railForms button,#formBar button').forEach(b => b.onclick = () => setForm(+b.dataset.v));
+  $$('#sForm button,#railForms button').forEach(b => b.onclick = () => setForm(+b.dataset.v)); vpInit();
   const tg = (id, k) => { $(id).onchange = e => { S[k] = e.target.checked; }; };
   tg('#cFil', 'fil'); tg('#cPul', 'pul'); tg('#cLab', 'lab'); tg('#cHalo', 'halo'); tg('#cCore', 'cores'); tg('#cRot', 'rot'); tg('#cSolid', 'solid');
   const sl = (id, v, k) => { $(id).oninput = e => { S[k] = +e.target.value / 100; $(v).textContent = e.target.value + '%'; }; };
@@ -3222,7 +3298,7 @@ const FORM_NAMES = ['Anatomy', 'Shells', 'Constellation', 'Clusters', 'Wheel', '
 const CATHEX = ['#ff5a4e', '#ff9330', '#ffc845', '#d9e85a', '#86e06a', '#36dca0', '#2ccfd6', '#45a6ff', '#6a7dff', '#9a6bff', '#c95cf0', '#ff5cbf', '#ff8fa8', '#e7ad82', '#b9d79e', '#97cfee', '#c4b6ff', '#f4d6a4', '#7fe0c2', '#ffb08a', '#d0ff8a', '#ffb8e8', '#a9bccf', '#8a8f99'];
 const CAT = new Float32Array(CATHEX.flatMap(hex3));
 const OTHER = 23;
-const TYPEN = { M: 'Meta-analysis', R: 'Randomised trial', C: 'Clinical study', O: 'Clinical study', H: 'Clinical study', V: 'Review', P: 'Preclinical' };
+const TYPEN = { M: 'Meta-analysis', R: 'Randomised trial', C: 'Clinical study', O: 'Clinical study', H: 'Clinical study', V: 'Review', P: 'Preclinical', J: 'Other article' };
 const FACETS = {
   system: { n: 'Body system', key: p => p.sys >= 0 ? SYS[p.sys].name : 'Unassigned', next: 'region' },
   region: { n: 'Body region', key: p => p.r >= 0 ? REG[p.r].name : 'Unassigned', next: 'compound' },
@@ -3258,7 +3334,7 @@ function assignPapers() {
   const seen = new Int32Array(PAPL.length); for (let i = 0; i < NB; i++) if (PI[i] >= 0) PSUB[i] = seen[PI[i]]++;
   return { covered: PAPL.length - (missing.length - mi), total: PAPL.length };
 }
-const drillPass = p => TB.drill.every(d => d.f === 'hasComp' ? p.cset.has(d.v) : d.f === 'hasReg' ? p.regs.has(d.v) : FACETS[d.f].key(p) === d.v);
+const drillPass = p => TB.drill.every(d => d.f === 'hasComp' ? p.cset.has(d.v) : d.f === 'hasReg' ? p.regs.has(d.v) : d.f === 'outcome' && D.OUT.includes(d.v) ? (p.o >> D.OUT.indexOf(d.v) & 1) === 1 : FACETS[d.f].key(p) === d.v);
 function groupPapers() {
   const F = FACETS[TB.group], counts = new Map(), ev = new Map(), yr = new Map();
   const vis = PAPL.filter(p => paperPass(p) && drillPass(p));
@@ -3384,7 +3460,7 @@ function buildData(form, keepFrom) {
 // smooth data-to-data morph timer, read by frame()
 function dataTm() { if (TMS < 1) { TMS = Math.min(1, (performance.now() - TMT) / 1800); } const t = TMS; return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 function dataCam() { const c = DCAM || { span: [6, 6], t: C0, yaw: 0, pitch: 0 }; return { yaw: c.yaw, pitch: c.pitch, dist: fitDist(c.span[0], c.span[1]), t: c.t }; }
-function rebuildData() { if (S.form >= 4) buildData(S.form); else { groupPapers(); computeQ(); arrangePanel(); updateCtxBar(); } PERF.lblRev++; }
+function rebuildData() { if (S.form >= 4) buildData(S.form); else { groupPapers(); computeQ(); arrangePanel(); updateCtxBar(); } PERF.lblRev++; if (S.view === 'insights' && !rebuildData.busy) { rebuildData.busy = 1; try { viewInsights(); } finally { rebuildData.busy = 0; } } }
 // carry the atlas context (selected organ / compound) into paper forms, and keep it when coming back
 function carryContext(prevForm, f) {
   if (f < 4 || prevForm >= 4) return;
@@ -3606,6 +3682,239 @@ function layoutWheel2(g) {
   g2.forEach((x, c) => base.L.push({ p: [0.06, C0[1] + ring(c), 0], h: short(x.k, 18), cls: 'tick' }));
   return base;
 }
+
+// ================= View picker (replaces the flat list of views) =================
+const FORM_ICON = [
+  '<circle cx="8" cy="3" r="1.6"/><path d="M8 5v5M5 6.5h6M8 10l-2 4M8 10l2 4"/>',
+  '<circle cx="8" cy="8" r="2"/><circle cx="8" cy="8" r="4.3"/><circle cx="8" cy="8" r="6.4"/>',
+  '<circle cx="3" cy="4" r="1.2"/><circle cx="12" cy="3.5" r="1.2"/><circle cx="8" cy="9" r="1.2"/><circle cx="4" cy="13" r="1.2"/><circle cx="13" cy="12" r="1.2"/><path d="M3 4l5 5 4-5.5M8 9l-4 4M8 9l5 3"/>',
+  '<circle cx="5" cy="5.5" r="3"/><circle cx="11.3" cy="6" r="2.2"/><circle cx="7.6" cy="11.6" r="2.6"/>',
+  '<path d="M8 8V1.6A6.4 6.4 0 0 1 14.2 9.6Z"/><path d="M8 8l6.2 1.6A6.4 6.4 0 0 1 3.4 12.4Z"/><path d="M8 8L3.4 12.4A6.4 6.4 0 0 1 8 1.6Z"/>',
+  '<path d="M1 5c3 0 4 3 7 3s4-3 7-3M1 9c3 0 4 3 7 3s4-3 7-3"/>',
+  '<rect x="1.5" y="1.5" width="5" height="5" rx="1"/><rect x="9.5" y="1.5" width="5" height="5" rx="1"/><rect x="1.5" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/>',
+  '<circle cx="5.4" cy="10" r="4"/><circle cx="12" cy="5" r="2.6"/><circle cx="12.6" cy="12.4" r="1.6"/>',
+  '<path d="M4 1c0 3.5 8 3.5 8 7s-8 3.5-8 7M12 1c0 3.5-8 3.5-8 7s8 3.5 8 7"/>',
+  '<circle cx="3" cy="3" r=".9"/><circle cx="8" cy="3" r="1.6"/><circle cx="13" cy="3" r="1.1"/><circle cx="3" cy="8" r="1.8"/><circle cx="8" cy="8" r="1"/><circle cx="13" cy="8" r="2"/><circle cx="3" cy="13" r="1.2"/><circle cx="8" cy="13" r="2.1"/><circle cx="13" cy="13" r=".9"/>',
+  '<path d="M3 14V8M6.3 14V4M9.6 14V6.5M13 14V2"/>',
+  '<path d="M8 8.2c.8 0 1.2-.8.9-1.4-.5-1-2-1-2.7 0-1 1.4 0 3.4 1.8 3.6 2.4.3 4-1.8 3.6-4.1C11 3.4 8 2 5.4 3.2 2.3 4.6 1.6 8.5 3.4 11.2c2 3 6.4 3.5 9.3 1.4"/>',
+  '<circle cx="4" cy="5" r=".8"/><circle cx="6" cy="3.6" r=".8"/><circle cx="5" cy="7" r=".8"/><circle cx="3" cy="8" r=".8"/><circle cx="11" cy="10" r=".8"/><circle cx="12.6" cy="12" r=".8"/><circle cx="10" cy="12.6" r=".8"/><circle cx="12.4" cy="9" r=".8"/><path d="M5 6.2l6 4.6" opacity=".55"/>',
+  '<rect x="1.5" y="1.5" width="7.5" height="13" rx="1"/><rect x="10.5" y="1.5" width="4" height="6.5" rx="1"/><rect x="10.5" y="9.5" width="4" height="5" rx="1"/>'
+];
+const FORM_DESC = ['The body, one particle per paper', 'Systems as concentric shells', 'Compounds linked by shared papers', 'Systems pulled into clusters'];
+function vpIcon(f, s = 16) { return `<svg viewBox="0 0 16 16" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">${FORM_ICON[f]}</svg>`; }
+function vpInit() {
+  const bar = $('#formBar'); if (!bar) return;
+  bar.innerHTML = `<button class="vpa" id="vpPrev" aria-label="Previous view">${'<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M10 3L5 8l5 5"/></svg>'}</button>
+    <button id="vpCur" aria-haspopup="true"><span class="ic"></span><span id="vpName"></span><span id="vpGrp"></span><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 6l4 4 4-4"/></svg></button>
+    <button class="vpa" id="vpNext" aria-label="Next view"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M6 3l5 5-5 5"/></svg></button>`;
+  const pop = document.createElement('div'); pop.id = 'vpPop'; pop.className = 'pn';
+  const tile = f => `<button data-v="${f}"><span class="ic">${vpIcon(f, 20)}</span><b>${FORM_NAMES[f]}</b><small>${f < 4 ? FORM_DESC[f] : FORM_HINTS[f].split(' · ')[0]}</small></button>`;
+  pop.innerHTML = `<div class="vph">Body atlas</div><div class="vpg">${[0, 1, 2, 3].map(tile).join('')}</div><div class="vph">Literature views <span>every particle is one paper</span></div><div class="vpg">${[4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map(tile).join('')}</div><div class="vpf"><span><kbd>←</kbd><kbd>→</kbd> step through views</span><span><kbd>⌘K</kbd> search</span></div>`;
+  $('#stageTop').appendChild(pop);
+  $('#vpPrev').onclick = () => setForm((S.form + 13) % 14);
+  $('#vpNext').onclick = () => setForm((S.form + 1) % 14);
+  $('#vpCur').onclick = e => { e.stopPropagation(); pop.classList.toggle('open'); };
+  pop.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { pop.classList.remove('open'); setForm(+b.dataset.v); });
+  addEventListener('pointerdown', e => { if (!pop.contains(e.target) && !$('#vpCur').contains(e.target)) pop.classList.remove('open'); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') pop.classList.remove('open'); });
+  vpSync();
+}
+function vpSync() {
+  const f = S.form | 0; if (!$('#vpName')) return;
+  $('#vpCur .ic').innerHTML = vpIcon(f, 15); $('#vpName').textContent = FORM_NAMES[f];
+  $('#vpGrp').textContent = `${f + 1} / 14`;
+  $$('#vpPop [data-v]').forEach(b => b.classList.toggle('on', +b.dataset.v === f));
+}
+
+// ================= Insights: linked charts over the same filters & drill-down =================
+// palette: validated dark-mode categorical slots (dataviz reference, OKLab ΔE checked vs #0c0c0d)
+const IN_DESIGN = [['M', 'Meta-analysis', '#338ced'], ['R', 'Randomised trial', '#e76624'], ['C', 'Clinical study', '#00a888'], ['V', 'Review', '#d28e05'], ['P', 'Preclinical', '#e24d8b'], ['J', 'Other article', '#0aac23']];
+const IN_SEQ = ['#0e3d7e', '#0f4a96', '#1757ac', '#1b64be', '#2370cd', '#257de0', '#338ced', '#519ced', '#6aabf1', '#84b9f3', '#9dc8f7'];
+const inDes = t => t === 'M' ? 0 : t === 'R' ? 1 : (t === 'C' || t === 'O' || t === 'H') ? 2 : t === 'V' ? 3 : t === 'J' ? 5 : 4;
+const IN = { y0: 1990, brush: null };
+function inPapers() { return PAPL.filter(p => paperPass(p) && drillPass(p)); }
+function inTip(html, e) {
+  let t = $('#ctip'); if (!t) { t = document.createElement('div'); t.id = 'ctip'; document.body.appendChild(t); }
+  if (!html) { t.style.opacity = 0; return; }
+  t.innerHTML = html; t.style.opacity = 1;
+  const w = t.offsetWidth, h = t.offsetHeight; let x = e.clientX + 14, y = e.clientY + 14;
+  if (x + w > innerWidth - 8) x = e.clientX - w - 14; if (y + h > innerHeight - 8) y = e.clientY - h - 14;
+  t.style.transform = `translate(${x}px,${y}px)`;
+}
+const tipRow = (c, n, v) => `<div class="tr">${c ? `<i style="background:${c}"></i>` : ''}<span>${esc(n)}</span><b>${fmt(v)}</b></div>`;
+
+function inDrill(f, v) {
+  if (TB.drill.some(d => d.f === f && d.v === v)) TB.drill = TB.drill.filter(d => !(d.f === f && d.v === v));
+  else { TB.drill = TB.drill.filter(d => d.f !== f); TB.drill.push({ f, v }); }
+  TB.hidden.clear(); if (S.form >= 4) rebuildData(); else { groupPapers(); computeQ(); }
+  updateCtxBar(); viewInsights();
+}
+
+function viewInsights() {
+  const el = $('#vInsights'); if (!el || !el.classList.contains('open')) return;
+  if (!el.dataset.init) {
+    el.dataset.init = 1;
+    el.innerHTML = `<div class="inhd"><div><h3>Insights</h3><div class="cs" id="inSub"></div></div><div style="display:flex;gap:6px;align-items:center"><button class="btn sm" id="in3d">Open in 3D</button><button class="x" data-close-view aria-label="Close">×</button></div></div>
+      <div id="inCrumb"></div><div class="scrollbox" id="inBody"></div>`;
+    el.querySelector('[data-close-view]').onclick = () => setView('corpus');
+    $('#in3d').onclick = () => { const f = S.form >= 4 ? S.form : 4; if (TB.group === 'system' && TB.drill.some(d => d.f === 'system')) TB.group = 'region'; setView('corpus'); S._noCarry = true; setForm(f); S._noCarry = false; };
+    new ResizeObserver(() => { clearTimeout(IN.rt); IN.rt = setTimeout(renderInsights, 80); }).observe(el);
+  }
+  renderInsights();
+}
+
+function renderInsights() {
+  const body = $('#inBody'); if (!body) return;
+  const P = inPapers(), W = Math.max(280, body.clientWidth - 32);
+  const fy = S.f.y0 > 1990 || S.f.y1 < 2026;
+  $('#inSub').textContent = `${fmt(P.length)} of ${fmt(PAPL.length)} papers in view${fy ? ` · ${S.f.y0}–${S.f.y1}` : ''}`;
+  const cr = TB.drill.map((d, k) => `<button data-k="${k}">${esc(FACETS[d.f] ? FACETS[d.f].n : d.f === 'hasComp' ? 'Compound' : 'Region')}: <b>${esc(d.f === 'hasComp' ? (COMP[d.v] || {}).name || d.v : d.f === 'hasReg' ? (REG[d.v] || {}).name || d.v : d.v)}</b><span>×</span></button>`).join('');
+  $('#inCrumb').innerHTML = cr ? `<div class="incr">${cr}<button class="clr" data-k="all">Clear all</button></div>` : `<div class="incr hint">Click any bar or cell to filter every chart — and the 3D views — to it.</div>`;
+  $$('#inCrumb [data-k]').forEach(b => b.onclick = () => { if (b.dataset.k === 'all') TB.drill = []; else TB.drill.splice(+b.dataset.k, 1); TB.hidden.clear(); if (S.form >= 4) rebuildData(); updateCtxBar(); viewInsights(); });
+
+  // ---- aggregates
+  const hum = P.filter(p => p.ty === 'M' || p.ty === 'R').length;
+  const comps = new Set(); P.forEach(p => p.cset.forEach(c => comps.add(c)));
+  const ys = P.map(p => p.y).filter(Boolean).sort((a, b) => a - b), med = ys.length ? ys[ys.length >> 1] : 0;
+  const recent = ys.filter(y => y >= 2021).length;
+  const kpi = (v, l, s) => `<div class="kpi"><b>${v}</b><span>${l}</span>${s ? `<small>${s}</small>` : ''}</div>`;
+  let h = `<div class="kpis">${kpi(fmt(P.length), 'Papers', `${(P.length / Math.max(1, PAPL.length) * 100).toFixed(0)}% of corpus`)}${kpi(fmt(hum), 'Meta-analyses & RCTs', `${(hum / Math.max(1, P.length) * 100).toFixed(1)}% of papers`)}${kpi(fmt(comps.size), 'Compounds', 'linked to these papers')}${kpi(med || '—', 'Median year', `${(recent / Math.max(1, ys.length) * 100).toFixed(0)}% since 2021`)}</div>`;
+
+  // legend shared by the two design-stacked charts
+  const dTot = IN_DESIGN.map(() => 0); P.forEach(p => dTot[inDes(p.ty)]++);
+  const legend = `<div class="inleg">${IN_DESIGN.map(([, n, c], i) => `<span><i style="background:${c}"></i>${n}<em>${fmt(dTot[i])}</em></span>`).join('')}</div>`;
+
+  // ---- 1. papers per year, stacked by design (columns, brushable)
+  const Y0 = IN.y0, Y1 = 2026, NY = Y1 - Y0 + 1, yr = Array.from({ length: NY }, () => [0, 0, 0, 0, 0, 0]);
+  P.forEach(p => { if (p.y >= Y0 && p.y <= Y1) yr[p.y - Y0][inDes(p.ty)]++; });
+  const yMax = Math.max(1, ...yr.map(a => a.reduce((s, x) => s + x, 0)));
+  const ch = 180, pl = 38, pr = 6, pt = 8, pb = 22, cw = (W - pl - pr) / NY, bw = Math.max(2, cw - 2);
+  const nice = niceTicks(yMax, 4);
+  let svg = `<svg class="ch" id="inYear" width="${W}" height="${ch}" viewBox="0 0 ${W} ${ch}">`;
+  for (const t of nice) { const y = pt + (ch - pt - pb) * (1 - t / nice[nice.length - 1]); svg += `<line x1="${pl}" x2="${W - pr}" y1="${y}" y2="${y}" class="gl"/><text x="${pl - 6}" y="${y + 3.5}" class="ax" text-anchor="end">${fmtK(t)}</text>`; }
+  const ymaxT = nice[nice.length - 1];
+  if (fy) { const a = Math.max(Y0, S.f.y0), b = Math.min(Y1, S.f.y1); svg += `<rect x="${pl + (a - Y0) * cw}" y="${pt}" width="${(b - a + 1) * cw}" height="${ch - pt - pb}" class="brushed"/>`; }
+  yr.forEach((a, i) => {
+    let y = ch - pb; const x = pl + i * cw + (cw - bw) / 2;
+    const tot = a.reduce((s, v) => s + v, 0); if (!tot) return;
+    const segs = a.map((v, k) => [v, k]).filter(s => s[0]);
+    segs.forEach(([v, k], j) => {
+      const hh = (ch - pt - pb) * v / ymaxT, top = j === segs.length - 1;
+      const gap = j ? 1 : 0;
+      svg += top && hh > 3 ? `<path d="${roundTop(x, y - hh, bw, hh - gap, Math.min(2, bw / 2))}" fill="${IN_DESIGN[k][2]}"/>` : `<rect x="${x}" y="${y - hh}" width="${bw}" height="${Math.max(0, hh - gap)}" fill="${IN_DESIGN[k][2]}"/>`;
+      y -= hh;
+    });
+  });
+  for (let yy = Y0; yy <= Y1; yy++) if ((yy % 5 === 0 && Y1 - yy > 2) || yy === Y1) svg += `<text x="${pl + (yy - Y0 + .5) * cw}" y="${ch - 6}" class="ax" text-anchor="middle">${yy === Y1 ? "'" + String(yy).slice(2) : yy}</text>`;
+  svg += `<rect class="hit" x="${pl}" y="${pt}" width="${W - pl - pr}" height="${ch - pt - pb}" fill="transparent"/><line id="inXh" x1="0" x2="0" y1="${pt}" y2="${ch - pb}" class="xh" style="opacity:0"/></svg>`;
+  h += card('Papers per year', 'Stacked by study design · drag to set the year range, double-click to reset', legend + svg);
+
+  // ---- 2. body systems, stacked horizontal bars
+  const sysA = SYS.map(() => [0, 0, 0, 0, 0, 0]); P.forEach(p => { if (p.sys >= 0) sysA[p.sys][inDes(p.ty)]++; });
+  const sysRows = SYS.map((s, i) => ({ k: s.name, a: sysA[i], t: sysA[i].reduce((x, y) => x + y, 0) })).filter(r => r.t).sort((a, b) => b.t - a.t);
+  h += card('Body systems', 'Papers per system, split by study design · click to filter', hbars(sysRows, W, 'system', true));
+
+  // ---- 3. compounds (single series) & 4. outcomes
+  const cc = new Map(); P.forEach(p => p.cset.forEach(c => cc.set(c, (cc.get(c) || 0) + 1)));
+  const topC = [...cc].sort((a, b) => b[1] - a[1]).slice(0, 14).map(([c, t]) => ({ k: COMP[c] ? COMP[c].name : c, id: c, t, sub: COMP[c] ? COMP[c].cls : '' }));
+  const oc = D.OUT.map(() => 0); let anyO = 0; P.forEach(p => { if (p.o) anyO++; for (let i = 0; i < D.OUT.length; i++) if (p.o >> i & 1) oc[i]++; });
+  const outRows = D.OUT.map((n, i) => ({ k: n, t: oc[i] })).filter(r => r.t).sort((a, b) => b.t - a.t);
+  const half = W >= 600, hw = half ? (W - 14 - 30) / 2 : W;
+  h += `<div class="${half ? 'two' : ''}">${card('Most-studied compounds', 'Papers mentioning each · click to filter', hbars(topC, hw, 'hasComp', false))}${card('Outcomes measured', `${fmt(anyO)} papers report a functional outcome`, hbars(outRows, hw, 'outcome', false, '#6a7a8c'))}</div>`;
+
+  // ---- 5. heatmap compound × system
+  const hc = topC.slice(0, 12), hs = SYS.map((s, i) => i).filter(i => sysA[i].some(Boolean));
+  const grid = hc.map(c => hs.map(si => 0));
+  P.forEach(p => { if (p.sys < 0) return; const sj = hs.indexOf(p.sys); if (sj < 0) return; hc.forEach((c, ci) => { if (p.cset.has(c.id)) grid[ci][sj]++; }); });
+  h += card('Compound × body system', 'Paper counts · darker to brighter is more papers · click a cell to filter both', heat(hc, hs, grid, W));
+
+  body.innerHTML = h;
+  bindInsights(yr, ymaxT, { pl, pr, pt, pb, cw, ch, W, Y0, Y1 });
+}
+
+function card(t, s, inner) { return `<section class="incard"><header><h4>${t}</h4><p>${s}</p></header>${inner}</section>`; }
+function niceTicks(max, n) { const raw = max / n, mag = 10 ** Math.floor(Math.log10(raw)), st = [1, 2, 2.5, 5, 10].map(x => x * mag).find(x => x >= raw) || mag * 10; const out = []; for (let v = 0; v <= max + st * .999; v += st) out.push(Math.round(v)); if (out[out.length - 1] < max) out.push(out[out.length - 1] + st); return out; }
+const fmtK = v => v >= 10000 ? (v / 1000).toFixed(0) + 'k' : v >= 1000 ? (v / 1000).toFixed(1).replace('.0', '') + 'k' : v;
+function roundTop(x, y, w, h, r) { return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`; }
+function roundRight(x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); return `M${x},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h - r}Q${x + w},${y + h} ${x + w - r},${y + h}H${x}Z`; }
+
+function hbars(rows, W, facet, stacked, col) {
+  if (!rows.length) return `<div class="inempty">No papers in this slice</div>`;
+  const lw = Math.min(150, W * .36), vw = 52, bh = 16, gap = 8, max = Math.max(...rows.map(r => r.t)), bwMax = W - lw - vw - 8;
+  const H = rows.length * (bh + gap);
+  let s = `<svg class="ch hb" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`;
+  rows.forEach((r, i) => {
+    const y = i * (bh + gap), on = TB.drill.some(d => d.f === facet && (d.v === r.k || d.v === r.id));
+    s += `<g class="row${on ? ' on' : ''}" data-f="${facet}" data-v="${esc(r.id || r.k)}" data-i="${i}"><rect class="hit" x="0" y="${y - gap / 2}" width="${W}" height="${bh + gap}" fill="transparent"/>`;
+    s += `<text x="${lw - 10}" y="${y + bh / 2 + 4}" class="lb" text-anchor="end">${esc(short(r.k, Math.floor(lw / 6.6)))}</text>`;
+    let x = lw; const tw = bwMax * r.t / max;
+    if (stacked) {
+      const segs = r.a.map((v, k) => [v, k]).filter(z => z[0]);
+      segs.forEach(([v, k], j) => { const w = tw * v / r.t, last = j === segs.length - 1, ww = Math.max(0, w - (last ? 0 : 2)); s += last ? `<path d="${roundRight(x, y, Math.max(ww, .5), bh, 3)}" fill="${IN_DESIGN[k][2]}"/>` : `<rect x="${x}" y="${y}" width="${ww}" height="${bh}" fill="${IN_DESIGN[k][2]}"/>`; x += w; });
+    } else s += `<path d="${roundRight(x, y, Math.max(tw, 1), bh, 3)}" fill="${col || '#338ced'}"/>`;
+    s += `<text x="${lw + tw + 8}" y="${y + bh / 2 + 4}" class="vl">${fmt(r.t)}</text></g>`;
+  });
+  s += '</svg>';
+  return `<div class="hbw" data-rows='${esc(JSON.stringify(rows.map(r => ({ k: r.k, t: r.t, a: r.a, sub: r.sub }))))}'>${s}</div>`;
+}
+
+function heat(cs, ss, grid, W) {
+  if (!cs.length || !ss.length) return `<div class="inempty">No papers in this slice</div>`;
+  const lw = Math.min(140, W * .3), th = 74, cw = Math.max(14, (W - lw) / ss.length), rh = 22, H = th + cs.length * rh, max = Math.max(1, ...grid.flat());
+  let s = `<svg class="ch hm" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`;
+  ss.forEach((si, j) => { const x = lw + j * cw + cw / 2; s += `<text transform="translate(${x + 3},${th - 6}) rotate(-50)" class="ax2">${esc(short(SYS[si].name, 18))}</text>`; });
+  cs.forEach((c, i) => {
+    const y = th + i * rh; s += `<text x="${lw - 10}" y="${y + rh / 2 + 4}" class="lb" text-anchor="end">${esc(short(c.k, Math.floor(lw / 6.6)))}</text>`;
+    ss.forEach((si, j) => {
+      const v = grid[i][j], x = lw + j * cw;
+      const fill = v ? IN_SEQ[Math.min(IN_SEQ.length - 1, Math.floor(Math.sqrt(v / max) * (IN_SEQ.length - 1) + .001))] : 'rgba(255,255,255,.035)';
+      s += `<rect class="cell" data-c="${esc(c.id)}" data-s="${esc(SYS[si].name)}" data-n="${v}" data-cn="${esc(c.k)}" x="${x + 1}" y="${y + 1}" width="${cw - 2}" height="${rh - 2}" rx="2" fill="${fill}"/>`;
+    });
+  });
+  s += '</svg>';
+  const leg = `<div class="seqleg"><span>0</span><i style="background:linear-gradient(90deg,${IN_SEQ.join(',')})"></i><span>${fmt(max)}</span></div>`;
+  return s + leg;
+}
+
+function bindInsights(yr, ymaxT, g) {
+  const tip = inTip;
+  // year chart: crosshair + tooltip + brush
+  const svg = $('#inYear'); if (svg) {
+    const hit = svg.querySelector('.hit'), xh = $('#inXh');
+    const yAt = e => { const r = svg.getBoundingClientRect(); const x = (e.clientX - r.left) * g.W / r.width; return Math.max(g.Y0, Math.min(g.Y1, g.Y0 + Math.floor((x - g.pl) / g.cw))); };
+    let b0 = null;
+    hit.onpointermove = e => {
+      const y = yAt(e), a = yr[y - g.Y0], t = a.reduce((s, v) => s + v, 0);
+      xh.setAttribute('x1', g.pl + (y - g.Y0 + .5) * g.cw); xh.setAttribute('x2', g.pl + (y - g.Y0 + .5) * g.cw); xh.style.opacity = 1;
+      if (b0 != null) { const lo = Math.min(b0, y), hi = Math.max(b0, y); let br = svg.querySelector('.brushing'); if (!br) { br = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); br.setAttribute('class', 'brushing'); svg.insertBefore(br, hit); } br.setAttribute('x', g.pl + (lo - g.Y0) * g.cw); br.setAttribute('width', (hi - lo + 1) * g.cw); br.setAttribute('y', g.pt); br.setAttribute('height', g.ch - g.pt - g.pb); }
+      tip(`<div class="th">${y}<span>${fmt(t)} papers</span></div>${IN_DESIGN.map(([, n, c], k) => a[k] ? tipRow(c, n, a[k]) : '').join('')}`, e);
+    };
+    hit.onpointerleave = () => { xh.style.opacity = 0; tip(null); };
+    hit.onpointerdown = e => { b0 = yAt(e); hit.setPointerCapture(e.pointerId); };
+    hit.onpointerup = e => { if (b0 == null) return; const y = yAt(e), lo = Math.min(b0, y), hi = Math.max(b0, y); b0 = null; if (lo === hi && S.f.y0 === lo && S.f.y1 === hi) return setYears(1970, 2026); setYears(lo === hi && lo === g.Y0 ? 1970 : lo, hi); };
+    hit.ondblclick = () => setYears(1970, 2026);
+  }
+  // bars
+  $$('#inBody .hbw').forEach(w => {
+    const rows = JSON.parse(w.dataset.rows);
+    w.querySelectorAll('g.row').forEach(gr => {
+      const r = rows[+gr.dataset.i];
+      gr.onpointermove = e => tip(`<div class="th">${esc(r.k)}<span>${fmt(r.t)} papers</span></div>${r.sub ? `<div class="tsub">${esc(r.sub)}</div>` : ''}${r.a ? IN_DESIGN.map(([, n, c], k) => r.a[k] ? tipRow(c, n, r.a[k]) : '').join('') : ''}`, e);
+      gr.onpointerleave = () => tip(null);
+      gr.onclick = () => { tip(null); inDrill(gr.dataset.f, gr.dataset.v); };
+    });
+  });
+  // heat cells
+  $$('#inBody rect.cell').forEach(c => {
+    c.onpointermove = e => tip(`<div class="th">${esc(c.dataset.cn)}<span>${fmt(+c.dataset.n)} papers</span></div><div class="tsub">in ${esc(c.dataset.s)}</div>`, e);
+    c.onpointerleave = () => tip(null);
+    c.onclick = () => { tip(null); TB.drill = TB.drill.filter(d => d.f !== 'hasComp' && d.f !== 'system'); TB.drill.push({ f: 'system', v: c.dataset.s }, { f: 'hasComp', v: c.dataset.c }); TB.hidden.clear(); if (S.form >= 4) rebuildData(); updateCtxBar(); viewInsights(); };
+  });
+}
+function setYears(a, b) {
+  S.f.y0 = a; S.f.y1 = b; const i0 = $('#fY0'), i1 = $('#fY1'); if (i0) { i0.value = a; i1.value = b; $('#vY0').textContent = a; $('#vY1').textContent = b; }
+  inTip(null); refilter(); if (S.form >= 4) rebuildData();
+}
 // ---------- boot ----------
 (async () => {
   try {
@@ -3635,7 +3944,7 @@ function layoutWheel2(g) {
       $('#boot').style.opacity = 0;
       setTimeout(() => $('#boot') && $('#boot').remove(), 700);
     });
-    window.__bc = { S, REG, COMP, PAIRS, PAPERS, CAM, setForm, setLayer, setAngle, setPal, selectRegion, regionDossier, compDossier, highlightCompound, setView, buildConstellation, resetView, NB, ENG };
+    window.__bc = { S, REG, COMP, PAIRS, PAPERS, CAM, cov: () => { const s = new Set(); for (let i = 0; i < PI.length; i++) if (PI[i] >= 0) s.add(PI[i]); return [s.size, PAPL.length]; }, setForm, setLayer, setAngle, setPal, selectRegion, regionDossier, compDossier, highlightCompound, setView, buildConstellation, resetView, NB, ENG };
     checkConn();
   } catch (e) {
     console.error(e);
