@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Interactive 3D anatomical atlas of PubMed-backed compounds across 18 human body regions, 6 physiological systems, and 13,000+ indexed studies.">
+<meta name="description" content="Interactive 3D anatomical atlas of PubMed-backed compounds across 18 human body regions, 6 physiological systems, and 116,000+ indexed studies.">
 <title>biocorpus — 3D Human Compound Atlas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -451,64 +451,92 @@ html,body{font:12.5px/1.5 var(--sans);letter-spacing:-.005em;font-feature-settin
 #formBar .sep{width:1px;height:16px;background:var(--ln);margin:0 4px}
 #railForm,#view .sec:has(#sForm),#arrange .sec:has(#tbForms){display:none}
 @media (max-width:860px){#formBar .fg{display:none}#nav button small{display:none}#arrange{left:8px;right:8px;width:auto;top:auto;bottom:8px;max-height:58vh}}
-/* ---- Scale & typography v2 ---- */
-:root{--ink:#ededed;--mu:#a0a0a0;--dm:#6b6b6b;--ln:rgba(255,255,255,.085);--ln2:rgba(255,255,255,.05);--pn:rgba(11,11,12,.86);--pn2:rgba(14,14,15,.96);--z:1}
+/* ---- Scale, layout & typography v3 (native sizing, zero CSS zoom hacks) ---- */
+:root{--ink:#ededed;--mu:#a8aeb8;--dm:#78818e;--ln:rgba(255,255,255,.10);--ln2:rgba(255,255,255,.06);--pn:rgba(10,11,13,.88);--pn2:rgba(13,14,17,.96);--z:1}
 html,body{font-size:13px}
-#rail,.panel,#dossier,.dock,#stageTop,#legend,#tools,#stats,#hints,#spark,#cmdbox,#toast,#formHint,#fps,#ifilter,#stream,#vpick{zoom:var(--z)}
-#dossier{width:min(428px,calc(100vw / var(--z)))}
-.hd,#legend .hd,#arrange .hd,.dsec>.hd,.sec .hd{font-size:11.5px;letter-spacing:0;text-transform:none;font-weight:500;color:var(--dm)}
+#dossier{width:min(428px,100vw)}
+#stream{z-index:16}
+.hd,#legend .hd,#arrange .hd,.dsec>.hd,.sec .hd{font-size:11px;letter-spacing:.02em;text-transform:none;font-weight:500;color:var(--dm)}
 .mono,.lab small,#tip .ts,#cmdres small,.tier,.kv b,#stats,#fps{font-family:var(--sans)!important;font-variant-numeric:tabular-nums}
 #slog{font-family:var(--mono)}
 #nav button{font-size:13px;padding:6px 9px}#nav button small{font-size:11px}
 #q{font-size:12.5px;padding:7px 9px}
-#legend{font-size:12px}#legend .row{display:grid;grid-template-columns:10px 1fr 64px 34px;gap:8px;color:var(--mu)}#legend .row .mono{text-align:right;color:var(--dm)}#legend .row.on,#legend .row:hover{color:var(--ink)}#legend .h{display:grid;grid-template-columns:1fr 64px 34px;gap:8px}#legend .h .hd:not(:first-child){text-align:right}
+#legend{font-size:12px;width:274px}
+#legend .row{display:grid;grid-template-columns:10px 1fr 62px 32px;gap:8px;color:var(--mu)}
+#legend .row span:nth-child(2){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#legend .row .mono{text-align:right;color:var(--dm)}
+#legend .row.on,#legend .row:hover{color:var(--ink)}
+#legend .h{display:grid;grid-template-columns:1fr 62px 32px;gap:8px}
+#legend .h .hd:not(:first-child){text-align:right}
 #legend .row i{width:6px;height:6px}
 .tb{font-size:11.5px;color:var(--mu);grid-template-columns:0 1fr auto}
 .tier{display:inline-flex;align-items:center;gap:6px;font-size:11.5px!important;color:var(--mu)!important;white-space:nowrap}
-.tier b{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:4px;background:rgba(255,255,255,.08);color:var(--ink);font-weight:600;font-size:10.5px}
-.tier.A b{background:#ededed;color:#0b0b0c}.tier.B b{background:rgba(255,255,255,.28);color:#fff}
-.cn{font-size:13px}.cs{font-size:11.5px;color:var(--dm)}
+.tier b{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:4px;background:rgba(255,255,255,.08);color:var(--ink);font-weight:600;font-size:10.5px}
+.tier.A b{background:#ededed;color:#0b0b0c}.tier.B b{background:rgba(255,255,255,.26);color:#fff}
+.cn{font-size:13px}.cs{font-size:11.5px;color:var(--mu)}
 #dossier .meta{font-size:12.5px;color:var(--mu)}#dossier .tabs button{font-size:12.5px}
-.paper .t{font-size:12.5px;line-height:1.4}.paper .m{font-size:11px;font-family:var(--sans)}
+.paper .t{font-size:12.5px;line-height:1.42}.paper .m{font-size:11px;font-family:var(--sans)}
 .kv span{font-size:11px;color:var(--dm)}.kv b{font-size:18px}
 .btn,.btn.sm{font-size:12px}.chipz span,.chipz button{font-size:11.5px}
-.lab{font-size:11.5px}.lab.box{font-size:11.5px;padding:3px 8px}.lab.tick{font-size:10.5px}.lab.note{font-size:11.5px}
+.lab{font-size:11px}.lab.box{font-size:11px;padding:3px 8px}.lab.tick{font-size:10.5px}.lab.note{font-size:11px}
 #tip .tn{font-size:12.5px;letter-spacing:0}#tip .ts{font-size:11px;color:var(--mu)}
 #stats,#hints{font-size:11px}
-#arrange .gi{font-size:12.5px}#arrange .field{font-size:12.5px}#arrange select{font-size:12.5px}#arrange .presets button{font-size:11.5px}
-#layerBar button{font-size:12px}
-@media (max-width:860px){:root{--z:1}}
+#arrange .gi{font-size:12px}#arrange .field{font-size:12px}#arrange select{font-size:12px}#arrange .presets button{font-size:11px}
+#layerBar button{font-size:11.5px}
+#ctxBar{max-width:min(540px,calc(100vw - 40px));white-space:nowrap;overflow:hidden}
+#ctxTxt{overflow:hidden;text-overflow:ellipsis}
+
+/* Interactive tour control bar */
+#tourBar{
+  position:fixed;left:50%;bottom:48px;transform:translateX(-50%);z-index:26;
+  display:none;align-items:center;gap:10px;padding:7px 12px;max-width:min(620px,92vw);
+  background:rgba(10,12,16,.95);border:1px solid rgba(255,255,255,.22);border-radius:999px;
+  box-shadow:0 14px 36px rgba(0,0,0,.68);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+#tourBar.open{display:flex}
+#tourStep{font:500 10.5px var(--mono);color:var(--dm);white-space:nowrap}
+#tourMsg{font-size:12px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tourBar .tbtn{all:unset;cursor:pointer;font-size:11px;color:var(--mu);padding:3px 8px;border:1px solid var(--ln);border-radius:999px;white-space:nowrap}
+#tourBar .tbtn:hover{color:var(--ink);border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.07)}
+#tourBar .tbtn.stop{border-color:rgba(255,107,107,.35);color:#ff9494}
+
+/* Selected stack pill strip in Stack Builder */
+.selstrip{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.selpill{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:999px;font-size:11px;background:#ededed;color:#0b0b0c;font-weight:500}
+.selpill:hover{opacity:.88}
+
 /* ---- view picker ---- */
 #formBar{padding:3px;gap:2px;overflow:visible}
 #formBar .vpa{all:unset;padding:0;cursor:pointer;display:grid;place-items:center;width:28px;height:28px;border-radius:5px;color:var(--mu)}
 #formBar .vpa:hover{background:rgba(255,255,255,.07);color:var(--ink)}
-#formBar #vpCur{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;height:28px;padding:0 10px;border-radius:5px;color:var(--ink);font-size:13px;font-weight:500;min-width:150px}
-#formBar #vpCur:hover{background:rgba(255,255,255,.06)}#vpCur .ic{display:grid;color:var(--mu)}#vpGrp{margin-left:auto;font-size:11.5px;color:var(--dm);font-weight:400;font-variant-numeric:tabular-nums}#vpCur svg:last-child{color:var(--dm)}
-#vpPop{position:absolute;top:calc(100% + 8px);left:50%;transform:translate(-50%,-4px);width:620px;max-width:calc(100vw - 24px);padding:14px;border:1px solid var(--ln);border-radius:10px;background:var(--pn2);box-shadow:0 18px 50px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .14s,transform .14s;z-index:40}
+#formBar #vpCur{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;height:28px;padding:0 10px;border-radius:5px;color:var(--ink);font-size:12.5px;font-weight:500;min-width:144px}
+#formBar #vpCur:hover{background:rgba(255,255,255,.06)}#vpCur .ic{display:grid;color:var(--mu)}#vpGrp{margin-left:auto;font-size:11px;color:var(--dm);font-weight:400;font-variant-numeric:tabular-nums}#vpCur svg:last-child{color:var(--dm)}
+#vpPop{position:absolute;top:calc(100% + 8px);left:50%;transform:translate(-50%,-4px);width:640px;max-width:calc(100vw - 24px);max-height:calc(100vh - 110px);overflow:auto;padding:14px;border:1px solid var(--ln);border-radius:10px;background:var(--pn2);box-shadow:0 18px 50px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .14s,transform .14s;z-index:40}
 #vpPop.open{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
 .vph{font-size:12px;color:var(--mu);margin:2px 2px 8px;font-weight:500}.vph span{color:var(--dm);font-weight:400;margin-left:6px}
-.vpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:6px;margin-bottom:14px}
-.vpg button{all:unset;cursor:pointer;display:grid;grid-template-columns:22px 1fr;column-gap:8px;align-items:center;padding:8px 9px;border-radius:7px;border:1px solid transparent;background:rgba(255,255,255,.025)}
+.vpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:6px;margin-bottom:14px}
+.vpg button{all:unset;cursor:pointer;display:grid;grid-template-columns:22px 1fr;column-gap:8px;align-items:start;padding:8px 9px;border-radius:7px;border:1px solid transparent;background:rgba(255,255,255,.025)}
 .vpg button:hover{background:rgba(255,255,255,.06);border-color:var(--ln)}
-.vpg button.on{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.07)}
-.vpg .ic{grid-row:span 2;color:var(--mu)}.vpg button.on .ic,.vpg button:hover .ic{color:var(--ink)}
-.vpg b{font-size:12.5px;font-weight:500;color:var(--ink)}.vpg small{font-size:10.5px;color:var(--dm);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vpg button.on{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.08)}
+.vpg .ic{grid-row:span 2;color:var(--mu);margin-top:2px}.vpg button.on .ic,.vpg button:hover .ic{color:var(--ink)}
+.vpg b{font-size:12.5px;font-weight:500;color:var(--ink)}.vpg small{font-size:10.5px;color:var(--dm);line-height:1.34;white-space:normal}
 .vpf{display:flex;justify-content:space-between;font-size:11px;color:var(--dm);border-top:1px solid var(--ln2);padding-top:10px}
 kbd{font-family:var(--sans);font-size:10.5px;padding:1px 5px;border:1px solid var(--ln);border-radius:4px;margin-right:3px;color:var(--mu)}
+
 /* ---- insights ---- */
-#vInsights{width:min(760px,calc(100vw / var(--z) - var(--rail) - 120px))}
+#vInsights{width:min(740px,calc(100vw - var(--rail) - 60px))}
 .inhd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.inhd .cs{color:var(--mu);margin-top:2px}
 .incr{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.incr.hint{font-size:12px;color:var(--dm)}
 .incr button{all:unset;cursor:pointer;font-size:12px;color:var(--mu);padding:4px 9px;border-radius:6px;background:rgba(255,255,255,.06);border:1px solid var(--ln)}.incr button b{color:var(--ink);font-weight:500}.incr button span{margin-left:7px;color:var(--dm)}.incr button:hover{border-color:rgba(255,255,255,.25)}.incr .clr{background:none;border-color:transparent}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
 .kpi{padding:12px 13px;border:1px solid var(--ln);border-radius:8px;background:rgba(255,255,255,.02);display:flex;flex-direction:column;gap:2px}
-.kpi b{font-size:22px;font-weight:500;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}.kpi span{font-size:12px;color:var(--mu)}.kpi small{font-size:11px;color:var(--dm)}
+.kpi b{font-size:21px;font-weight:500;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}.kpi span{font-size:12px;color:var(--mu)}.kpi small{font-size:11px;color:var(--dm)}
 .incard{border:1px solid var(--ln);border-radius:8px;padding:13px 14px 12px;margin-bottom:12px;background:rgba(255,255,255,.015);min-width:0}
 .incard header{margin-bottom:10px}.incard h4{margin:0;font-size:13.5px;font-weight:500;color:var(--ink)}.incard p{margin:2px 0 0;font-size:11.5px;color:var(--dm)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.two .incard{margin-bottom:12px}
 .ch{display:block;overflow:visible;font-family:var(--sans)}
-.ch .gl{stroke:rgba(255,255,255,.06);stroke-width:1}.ch .ax{fill:#6b6b6b;font-size:10.5px;font-variant-numeric:tabular-nums}.ch .ax2{fill:#8a8a8a;font-size:10.5px}
-.ch .lb{fill:#a0a0a0;font-size:11.5px}.ch .vl{fill:#ededed;font-size:11.5px;font-variant-numeric:tabular-nums}
+.ch .gl{stroke:rgba(255,255,255,.06);stroke-width:1}.ch .ax{fill:#7a818c;font-size:10.5px;font-variant-numeric:tabular-nums}.ch .ax2{fill:#9aa2ad;font-size:10.5px}
+.ch .lb{fill:#a8aeb8;font-size:11.5px}.ch .vl{fill:#ededed;font-size:11.5px;font-variant-numeric:tabular-nums}
 .ch .xh{stroke:rgba(255,255,255,.35);stroke-width:1;pointer-events:none}.ch .hit{cursor:crosshair}
 .ch .brushed{fill:rgba(255,255,255,.05)}.ch .brushing{fill:rgba(255,255,255,.09);pointer-events:none}
 .hb g.row{cursor:pointer}.hb g.row:hover .lb,.hb g.row.on .lb{fill:#ededed}.hb g.row.on text.lb{font-weight:600}
@@ -520,7 +548,51 @@ kbd{font-family:var(--sans);font-size:10.5px;padding:1px 5px;border:1px solid va
 #ctip{position:fixed;left:0;top:0;z-index:90;pointer-events:none;opacity:0;transition:opacity .1s;background:rgba(16,16,18,.97);border:1px solid rgba(255,255,255,.12);border-radius:7px;padding:8px 10px;min-width:150px;font-size:12px;color:#ededed;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 #ctip .th{font-weight:500;display:flex;justify-content:space-between;gap:14px;margin-bottom:4px}#ctip .th span{color:#a0a0a0;font-weight:400}
 #ctip .tsub{color:#8a8a8a;font-size:11.5px}#ctip .tr{display:grid;grid-template-columns:10px 1fr auto;gap:6px;align-items:center;color:#a0a0a0;font-size:11.5px;line-height:1.6}#ctip .tr i{width:7px;height:7px;border-radius:2px}#ctip .tr b{color:#ededed;font-weight:500;font-variant-numeric:tabular-nums}
-@media (max-width:860px){.kpis{grid-template-columns:1fr 1fr}#vpPop{width:calc(100vw - 16px)}#vpCur{min-width:0}}
+
+/* ---- Mobile responsive overhaul (zero colliding chrome) ---- */
+@media (max-width:860px){
+  :root{--rail:0px}
+  #rail{padding:8px 10px 6px;gap:6px}
+  #q{padding:5px 8px;font-size:12px}#q kbd{display:none}
+  #nav{gap:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #nav::-webkit-scrollbar{display:none}
+  #nav button{white-space:nowrap;flex:none;padding:5px 9px;font-size:12px;border-left:0;border-bottom:1.5px solid transparent;border-radius:4px 4px 0 0}
+  #nav button.on{border-bottom-color:#ededed;background:rgba(255,255,255,.06)}
+  #nav button small{display:none}
+  /* Row 2 (y=86px): form picker on left, compact tools on right */
+  #stageTop{top:86px!important;left:8px!important;right:8px!important;transform:none!important;max-width:none!important;align-items:flex-start;gap:6px}
+  #formBar{padding:2px}
+  #formBar #vpCur{min-width:0;padding:0 6px;font-size:12px;gap:5px;height:26px}
+  #formBar .vpa{width:24px;height:26px}
+  #vpGrp{display:none}
+  #vpPop{left:0;transform:translate(0,-4px);width:calc(100vw - 16px);max-height:calc(100vh - 150px)}
+  #vpPop.open{transform:translate(0,0)}
+  #tools{top:86px!important;right:8px!important;gap:4px}
+  #tools .btn{padding:4px 7px;font-size:11px;height:30px}
+  #tools #bTour{display:none}
+  #tools #bFilter span:not(.badge),#tools #bView span{display:none}
+  /* Row 3 (y=124px): full-width horizontally scrollable layer bar */
+  #layerBar{width:100%;max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:3px}
+  #layerBar::-webkit-scrollbar{display:none}
+  #layerBar button{flex:none;font-size:11px;padding:4px 8px}
+  #ctxBar{max-width:100%;font-size:11px}
+  #view,#insp{top:124px!important;right:8px!important;left:8px;width:auto;max-height:calc(100vh - 144px);z-index:16}
+  .dock,#vInsights{left:8px!important;right:8px!important;width:auto!important;top:86px!important;bottom:8px!important;z-index:16;padding:12px 13px}
+  #arrange{left:8px!important;right:8px!important;width:auto!important;top:auto!important;bottom:8px!important;max-height:56vh;z-index:16}
+  #dossier{z-index:18}
+  #stream{z-index:19;bottom:10px;height:46vh}
+  .kpis{grid-template-columns:1fr 1fr}
+  .inhd>div:last-child{gap:10px!important}
+  #spark{bottom:8px;right:8px!important;width:96px}#spark canvas{width:96px;height:22px}#spark .hd{white-space:nowrap;font-size:9px}
+  #stats{left:10px;bottom:10px;max-width:calc(100vw - 120px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px}
+  #formHint{display:none}
+  #tourBar{bottom:44px;padding:6px 10px;gap:6px}#tourMsg{font-size:11px}
+  table.mx th,table.mx td{padding:7px 5px;font-size:11px}
+  table.mx th:nth-child(2),table.mx td:nth-child(2),
+  table.mx th:nth-child(5),table.mx td:nth-child(5),
+  table.mx th:nth-child(6),table.mx td:nth-child(6),
+  table.mx th:nth-child(7),table.mx td:nth-child(7){display:none}
+}
 </style>
 </head><body>
 
@@ -648,7 +720,7 @@ kbd{font-family:var(--sans);font-size:10.5px;padding:1px 5px;border:1px solid va
     <span class="hd">Motion &amp; Optics</span>
     <label class="tg">Auto-rotate<input type="checkbox" id="cRot" checked></label>
     <div class="sl"><span>Orbit</span><input type="range" id="rOrb" min="0" max="200" value="75"><span class="mono" id="vOrb">75%</span></div>
-    <div class="sl"><span>Bloom</span><input type="range" id="rBlm" min="0" max="200" value="95"><span class="mono" id="vBlm">95%</span></div>
+    <div class="sl"><span>Bloom</span><input type="range" id="rBlm" min="0" max="200" value="75"><span class="mono" id="vBlm">75%</span></div>
     <div class="sl"><span>Density</span><input type="range" id="rDen" min="20" max="100" value="100"><span class="mono" id="vDen">100%</span></div>
   </div>
   <div class="sec" style="display:flex;justify-content:space-between;padding-bottom:0">
@@ -666,6 +738,7 @@ kbd{font-family:var(--sans);font-size:10.5px;padding:1px 5px;border:1px solid va
     <label class="tg">Clinical &amp; observational<input type="checkbox" class="fEv" value="C" checked></label>
     <label class="tg">Preclinical &amp; review<input type="checkbox" class="fEv" value="P" checked></label>
     <label class="tg">Human studies only<input type="checkbox" id="fHum"></label>
+    <label class="tg">Exclude veterinary / livestock<input type="checkbox" id="fNoVet" checked></label>
   </div>
   <div class="sec"><span class="hd">Health Goal</span><div class="chips" id="fGoal"></div></div>
   <div class="sec"><span class="hd">Compound Class</span><select id="fCls" style="width:100%"><option value="">All classes</option></select></div>
@@ -708,6 +781,13 @@ kbd{font-family:var(--sans);font-size:10.5px;padding:1px 5px;border:1px solid va
 <div id="tip"><div class="tn"></div><div class="ts"></div></div>
 <div id="cmd"><div id="cmdbox" class="pn"><input id="cmdin" placeholder="Search an organ, muscle, compound, pathway, or PMID…" aria-label="Search atlas"><div id="cmdres"></div></div></div>
 <div id="toast"></div>
+<div id="tourBar" role="region" aria-label="Guided tour controls">
+  <span id="tourStep">1 / 10</span>
+  <span id="tourMsg"></span>
+  <button class="tbtn" id="tourPrev">Prev</button>
+  <button class="tbtn" id="tourNext">Next</button>
+  <button class="tbtn stop" id="tourStop">Stop ×</button>
+</div>
 <div id="formHint"></div>
 <div id="boot"><div class="box"><b><em>bio</em>corpus</b><div id="bootbar"><div id="bootfill"></div></div><span id="bootmsg">initializing WebGL2 atlas…</span></div></div>
 
@@ -1116,16 +1196,16 @@ function buildAnatomy(RIDX, SIDX) {
     for (let i = 0; i < 900; i++) { const a = rnd(), v = rnd(); const crest = [s * (0.08 + 0.34 * Math.sin(a * 2.6)), -0.1 - 0.04 * Math.sin(a * 3.1), -0.2 + 0.32 * a]; const ac = [s * 0.19, -0.48, 0.02]; const p = [0, 1, 2].map(j => crest[j] + (ac[j] - crest[j]) * v * v); add(p[0] + gauss() * 0.004, p[1], p[2] + gauss() * 0.004 - 0.03 * Math.sin(v * 3), 'bone', 'musculo', 0.82, 0, 0.6 + 0.2 * (1 - v), true, 2); }
     boneTube(cr([[s * 0.19, -0.48, 0.03], [s * 0.1, -0.53, 0.12], [s * 0.012, -0.55, 0.14]], 5), 0.016, 0.014, 160);
     boneTube(cr([[s * 0.19, -0.5, 0.0], [s * 0.13, -0.64, -0.04], [s * 0.06, -0.6, 0.08]], 5), 0.017, 0.014, 160);
-    // joints
-    for (const q of [A[0], A[2], A[4], Lg[0], Lg[2], Lg[4]]) { for (let i = 0; i < 150; i++) { const d = sdir(), rr = 0.034 + rnd() * 0.014; add(q[0] + d[0] * rr, q[1] + d[1] * rr * 0.62, q[2] + d[2] * rr, 'joint', 'musculo', 0.92, 2, 0.9, true, 2); } cluster(q, 0.012, 50, 'joint', 'musculo', 1.0, 0.98, true, 2); }
+    // joints (balanced brightness so knees/ankles integrate naturally with bones)
+    for (const q of [A[0], A[2], A[4], Lg[0], Lg[2], Lg[4]]) { for (let i = 0; i < 130; i++) { const d = sdir(), rr = 0.032 + rnd() * 0.013; add(q[0] + d[0] * rr, q[1] + d[1] * rr * 0.62, q[2] + d[2] * rr, 'joint', 'musculo', 0.88, 2, 0.72, true, 2); } cluster(q, 0.012, 36, 'joint', 'musculo', 0.92, 0.78, true, 2); }
 
     // ---------- muscles: neck & shoulder girdle
     sculpt({ path: [[s * 0.03, 1.68, 0.16], [s * 0.07, 1.88, 0.07], [s * 0.1, 2.08, -0.05]], core: neck, w0: 0.02, w1: 0.024, th: 0.026, fibers: 10, dens: 700 });
     sculpt({ path: [vadd(acro, [[0, 0.02, 0.02], 1]), vadd(H(0.16), [La, 0.085]), vadd(H(0.44), [La, 0.05])], core: shoulderCore, w0: 0.15, w1: 0.03, th: 0.07, fibers: 26, dens: 600, t0: 0.04, t1: 0.86 });
     // chest: clavicular, sternal and abdominal heads of pectoralis major
     for (const [y0, wd] of [[1.64, 0.085], [1.48, 0.1], [1.3, 0.085]]) sculpt({ path: [T(y0, 0.06, 1.0), T((y0 + 1.5) / 2, 0.48, 1.03), vadd(H(0.16), [F, 0.045])], core: torsoCore, w0: wd, w1: 0.02, th: 0.045, fibers: 16, dens: 520, t0: 0.02, t1: 0.86 });
-    sculpt({ path: [T(-0.4, 0.1, 1), T(0.3, 0.13, 1.01), T(1.06, 0.15, 1.0)], core: torsoCore, w0: 0.055, w1: 0.065, th: 0.025, fibers: 12, dens: 520, t0: 0.03, t1: 0.97, bands: [0.48, 0.64, 0.8] });
-    sculpt({ path: [T(1.0, 1.2, 1.0), T(0.55, 0.9, 1.01), T(0.05, 0.42, 1.0)], core: torsoCore, w0: 0.14, w1: 0.17, th: 0.02, fibers: 16, dens: 400, t0: 0.05, t1: 0.9, twist: 0.2 });
+    sculpt({ path: [T(-0.52, 0.09, 1), T(0.24, 0.13, 1.01), T(1.06, 0.15, 1.0)], core: torsoCore, w0: 0.058, w1: 0.068, th: 0.026, fibers: 12, dens: 520, t0: 0.03, t1: 0.97, bands: [0.46, 0.62, 0.78] });
+    sculpt({ path: [T(1.0, 1.2, 1.0), T(0.45, 0.92, 1.01), T(-0.22, 0.46, 1.0)], core: torsoCore, w0: 0.14, w1: 0.18, th: 0.022, fibers: 16, dens: 420, t0: 0.05, t1: 0.9, twist: 0.2 });
     for (let d = 0; d < 5; d++) { const y = 1.38 - d * 0.09; sculpt({ path: [T(y - 0.05, 1.05, 1.0), T(y + 0.02, 1.3, 1.01), T(y + 0.1, 1.55, 1.0)], core: torsoCore, w0: 0.026, w1: 0.02, th: 0.015, fibers: 6, dens: 600, t0: 0.04, t1: 0.92 }); }
     // back
     sculpt({ path: [[s * 0.03, 2.08, -0.12], [s * 0.22, 1.86, -0.19], vadd(acro, [Bk, 0.03])], core: neck, w0: 0.08, w1: 0.04, th: 0.03, fibers: 14, dens: 520, t0: 0.03, t1: 0.92 });
@@ -1141,7 +1221,8 @@ function buildAnatomy(RIDX, SIDX) {
     sculpt({ path: [vadd(H(0.72), [La, 0.05]), vadd(Fo(0.25), [La, 0.05], [F, 0.03]), vadd(Fo(0.9), [La, 0.03])], core: fore, w0: 0.032, w1: 0.016, th: 0.042, fibers: 9, dens: 620, t0: 0.05, t1: 0.6 });
     sculpt({ path: [vadd(A[2], [Me, 0.05], [F, 0.02]), vadd(Fo(0.33), [F, 0.045], [Me, 0.03]), vadd(Fo(0.96), [F, 0.025])], core: fore, w0: 0.05, w1: 0.022, th: 0.046, fibers: 13, dens: 580, t0: 0.06, t1: 0.62 });
     sculpt({ path: [vadd(A[2], [La, 0.04], [Bk, 0.035]), vadd(Fo(0.33), [Bk, 0.045], [La, 0.03]), vadd(Fo(0.96), [Bk, 0.025])], core: fore, w0: 0.045, w1: 0.022, th: 0.04, fibers: 12, dens: 580, t0: 0.06, t1: 0.62 });
-    // hips & legs
+    // hips, pelvic bridge (iliopsoas / anterior hip) & legs
+    sculpt({ path: [[s * 0.28, -0.18, 0.14], [s * 0.23, -0.44, 0.14], vadd(Fe(0.14), [F, 0.1])], core: p => [s * 0.16, p[1], -0.02], w0: 0.11, w1: 0.065, th: 0.042, fibers: 12, dens: 500, t0: 0.04, t1: 0.88 });
     sculpt({ path: [[s * 0.05, -0.36, -0.22], [s * 0.21, -0.52, -0.25], vadd(Fe(0.2), [La, 0.07], [Bk, 0.07])], core: p => [s * 0.2, p[1], -0.02], w0: 0.24, w1: 0.05, th: 0.09, fibers: 22, dens: 480, t0: 0.03, t1: 0.86 });
     sculpt({ path: [T(-0.12, 1.85, 1.0), [s * 0.4, -0.32, -0.08], vadd(Fe(0.04), [La, 0.08])], core: p => [s * 0.22, p[1], -0.03], w0: 0.15, w1: 0.04, th: 0.045, fibers: 14, dens: 500, t0: 0.03, t1: 0.86 });
     sculpt({ path: [[s * 0.38, -0.28, 0.09], vadd(Fe(0.5), [La, 0.12]), vadd(Fe(0.99), [La, 0.065])], core: fem, w0: 0.035, w1: 0.03, th: 0.014, fibers: 7, dens: 560, t0: 0.12, t1: 0.3 });
@@ -1155,20 +1236,30 @@ function buildAnatomy(RIDX, SIDX) {
     sculpt({ path: [vadd(Ti(0.25), [Bk, 0.07]), vadd(Ti(0.6), [Bk, 0.09]), vadd(Ti(0.95), [Bk, 0.045])], core: tib, w0: 0.075, w1: 0.03, th: 0.03, fibers: 12, dens: 520, t0: 0.05, t1: 0.82 });
     sculpt({ path: [vadd(Ti(0.06), [F, 0.05], [La, 0.025]), vadd(Ti(0.4), [F, 0.065], [La, 0.025]), vadd(Ti(0.96), [F, 0.04])], core: tib, w0: 0.032, w1: 0.014, th: 0.036, fibers: 8, dens: 620, t0: 0.05, t1: 0.7 });
   }
-  // skull: sparse cranial vault, cheekbones and mandible framing the brain (skeleton layer)
-  for (let i = 0; i < 1500; i++) { const d = sdir(); if (d[1] < -0.35 && d[2] < 0.5) continue; const p = [d[0] * 0.5, 2.62 + d[1] * 0.4, 0.02 + d[2] * 0.62]; add(p[0], p[1], p[2], 'bone', 'musculo', 0.7, 0, 0.32, false, 2); }
-  for (let i = 0; i < 360; i++) { const a = (rnd() - 0.5) * 2.6, p = [Math.sin(a) * 0.3, 2.2 + Math.abs(Math.sin(a)) * 0.1, 0.34 * Math.cos(a) * 1.05]; add(p[0] + gauss() * 0.006, p[1] + gauss() * 0.006, p[2], 'bone', 'musculo', 0.72, 0, 0.5, false, 2); }
-  for (const s of [-1, 1]) for (let i = 0; i < 140; i++) { const a = rnd() * 6.283; add(s * 0.15 + Math.cos(a) * 0.075, 2.36 + Math.sin(a) * 0.07, 0.52, 'bone', 'musculo', 0.7, 0, 0.48, false, 2); }
-  // Sternum + spinal facet discs (Layer 2)
-  for (let i = 0; i < 240; i++) add(gauss() * 0.012, 1.62 - rnd() * 0.44, 0.205 - rnd() * 0.012, 'bone', 'musculo', 0.84, 0, 0.72, true, 2);
-  for (const L of LV) { const c = spAt(L.y - 0.025); cluster([c[0], c[1], c[2] + 0.085], 0.01, 10, 'joint', 'musculo', 0.86, 0.74, false, 2); }
+  // skull: cranial vault, cheekbones and mandible framing the brain (skeleton layer)
+  for (let i = 0; i < 1800; i++) { const d = sdir(); if (d[1] < -0.35 && d[2] < 0.45) continue; const p = [d[0] * 0.44, 2.57 + d[1] * 0.36, 0.0 + d[2] * 0.55]; add(p[0], p[1], p[2], 'bone', 'musculo', 0.72, 0, 0.48, false, 2); }
+  for (let i = 0; i < 480; i++) { const a = (rnd() - 0.5) * 2.5, p = [Math.sin(a) * 0.27, 2.18 + Math.abs(Math.sin(a)) * 0.14, 0.32 * Math.cos(a) * 1.05]; add(p[0] + gauss() * 0.006, p[1] + gauss() * 0.006, p[2], 'bone', 'musculo', 0.74, 0, 0.58, false, 2); }
+  for (const s of [-1, 1]) for (let i = 0; i < 150; i++) { const a = rnd() * 6.283; add(s * 0.14 + Math.cos(a) * 0.068, 2.36 + Math.sin(a) * 0.064, 0.48, 'bone', 'musculo', 0.72, 0, 0.54, false, 2); }
+  // Sternum + reinforced lumbar/spinal bodies + facet discs (Layer 2)
+  for (let i = 0; i < 260; i++) add(gauss() * 0.014, 1.62 - rnd() * 0.44, 0.205 - rnd() * 0.012, 'bone', 'musculo', 0.84, 0, 0.74, true, 2);
+  for (const L of LV) { const c = spAt(L.y - 0.025); cluster([c[0], c[1], c[2] + 0.085], 0.011, 12, 'joint', 'musculo', 0.84, 0.68, false, 2); if (L.n[0] === 'L') cluster([c[0], c[1], c[2] + 0.04], 0.026, 48, 'bone', 'musculo', 0.86, 0.74, true, 2); }
 
   // ===== 5. DERMAL / SKIN ENVELOPE (Layer 5) =====
-  for (let i = 0; i < 3600; i++) { const y = 1.96 - rnd() * 2.7, q = torso(y, rnd() * 6.283, 1.055); add(q[0], q[1], q[2], 'skin', 'renal', 0.56, 4, 0.34, true, 5); }
+  for (let i = 0; i < 3600; i++) { const y = 1.96 - rnd() * 2.7, q = torso(y, rnd() * 6.283, 1.055); add(q[0], q[1], q[2], 'skin', 'renal', 0.58, 4, 0.38, true, 5); }
+  // Delicate head, jaw & neck contour so the brain sits naturally inside a human silhouette
+  for (let i = 0; i < 1400; i++) {
+    const d = sdir();
+    const isJaw = d[1] < -0.25 && d[2] > -0.1;
+    const rx = isJaw ? 0.30 : 0.45, ry = isJaw ? 0.44 : 0.39, rz = isJaw ? 0.42 : 0.56;
+    const p = [d[0] * rx, 2.53 + d[1] * ry, -0.01 + d[2] * rz];
+    if (p[1] < 2.08) continue;
+    add(p[0], p[1], p[2], 'skin', 'renal', 0.56, 4, 0.42, false, 5);
+  }
+  for (let i = 0; i < 420; i++) { const y = 2.12 - rnd() * 0.38, a = rnd() * 6.283; add(Math.cos(a) * 0.13, y, -0.04 + Math.sin(a) * 0.125, 'skin', 'renal', 0.56, 4, 0.38, false, 5); }
   for (const s of [-1, 1]) {
     for (const [L, r0, r1] of [[arm(s), 0.125, 0.06], [leg(s), 0.205, 0.08]]) {
       const pl = cr(L, 4);
-      for (let i = 0; i < 580; i++) { const t = rnd(), c = at(pl, t), a = rnd() * 6.283, r = r0 + (r1 - r0) * t; add(c[0] + Math.cos(a) * r, c[1], c[2] + Math.sin(a) * r, 'skin', 'renal', 0.56, 4, 0.32, true, 5); }
+      for (let i = 0; i < 580; i++) { const t = rnd(), c = at(pl, t), a = rnd() * 6.283, r = r0 + (r1 - r0) * t; add(c[0] + Math.cos(a) * r, c[1], c[2] + Math.sin(a) * r, 'skin', 'renal', 0.58, 4, 0.36, true, 5); }
     }
   }
 
@@ -1207,26 +1298,26 @@ vec3 heat(float e){ e=clamp(e,0.,1.);
   return mix(c,vec3(1.),smoothstep(.84,1.,e)); }
 vec3 naturalCol(float reg, float sys, float layer, float br, float isAnat){
   if(isAnat < 0.5){
-    // Cohesive biological system hues in Shells / Constellation / Clusters
+    // 6 clearly distinct biological system hues in Shells / Constellation / Clusters
     int si = int(clamp(sys+.5, 0., 5.));
-    vec3 sc = si==0 ? vec3(.58,.78,.96) : si==1 ? vec3(.96,.30,.36) : si==2 ? vec3(.88,.42,.44) : si==3 ? vec3(.92,.66,.26) : si==4 ? vec3(.78,.56,.62) : vec3(.34,.84,.60);
-    return mix(sc*.65, mix(sc, vec3(1.,.98,.94), .38), br*br);
+    vec3 sc = si==0 ? vec3(.48,.76,.98) : si==1 ? vec3(.96,.26,.34) : si==2 ? vec3(.95,.54,.30) : si==3 ? vec3(.94,.76,.26) : si==4 ? vec3(.80,.46,.82) : vec3(.28,.86,.58);
+    return mix(sc*.68, mix(sc, vec3(1.,.98,.94), .34), br*br);
   }
   int L = int(clamp(layer+.5, 0., 5.));
   if(L == 0){ // Nervous: luminous ivory-cyan synaptic matter
-    vec3 c = mix(vec3(.36,.56,.74), vec3(.90,.95,1.0), br);
-    return mix(c, vec3(1.,.96,.84), smoothstep(.76,1.,br)*.55);
+    vec3 c = mix(vec3(.38,.60,.80), vec3(.92,.96,1.0), br);
+    return mix(c, vec3(1.,.96,.86), smoothstep(.76,1.,br)*.5);
   }
-  if(L == 1){ // Muscles: anatomical crimson / striated terracotta
-    vec3 c = mix(vec3(.44,.07,.10), vec3(.90,.28,.30), br);
-    return mix(c, vec3(1.,.72,.66), smoothstep(.78,1.,br)*.45);
+  if(L == 1){ // Muscles: vivid anatomical crimson / striated terracotta
+    vec3 c = mix(vec3(.54,.10,.13), vec3(.96,.34,.34), br);
+    return mix(c, vec3(1.,.76,.70), smoothstep(.78,1.,br)*.45);
   }
   if(L == 2){ // Skeleton & Joints: pearl-ivory bone, aqua-pearl joints
-    if(reg >= 8.5 && reg <= 9.5){ return mix(vec3(.30,.66,.74), vec3(.84,.98,1.0), br); }
-    return mix(vec3(.46,.43,.39), vec3(.95,.92,.85), br);
+    if(reg >= 8.5 && reg <= 9.5){ return mix(vec3(.34,.72,.80), vec3(.84,.98,1.0), br); }
+    return mix(vec3(.52,.49,.44), vec3(.96,.93,.86), br);
   }
   if(L == 3){ // Vascular & Lungs
-    if(reg >= 5.5 && reg <= 6.5){ return mix(vec3(.30,.48,.60), vec3(.78,.64,.70), br); }
+    if(reg >= 5.5 && reg <= 6.5){ return mix(vec3(.36,.58,.74), vec3(.82,.72,.78), br); }
     vec3 c = mix(vec3(.50,.04,.09), vec3(1.0,.24,.30), br);
     return mix(c, vec3(1.,.76,.74), smoothstep(.82,1.,br)*.45);
   }
@@ -1310,48 +1401,52 @@ void main(){
     if(uDataCol < .5){ int ci = int(clamp(aQ.x + .5, 0., 23.)); dc = uCat[ci]; dc *= .82 + .36 * h1(ph*41.); }
     else { float v = clamp(aQ.y, 0., 1.); dc = mix(mix(vec3(.16,.22,.62), vec3(.18,.78,.86), smoothstep(0.,.45,v)), mix(vec3(1.,.72,.22), vec3(1.,.22,.16), smoothstep(.65,1.,v)), smoothstep(.4,.7,v)); }
     col = mix(col, dc, max(smoothstep(.3, .9, uWd), uDataTint * .92));
-    a = mix(a, (.95 + .35 * tw) * 1.15, uWd);
+    a = mix(a, (.66 + .24 * tw), uWd);
   }
 
   // Anatomical Layer balancing & isolation
   if(uW.x > 0.5){
     if(uLayer < -0.5){
       // Full Body balanced exposure: vivid muscles, organs & skeleton without brain/spine blowout
-      if(layer < 0.5) a *= 0.96;
-      else if(layer < 1.5) a *= 1.18;
-      else if(layer < 2.5) a *= 1.05;
-      else if(layer < 4.5) a *= 1.18;
-      else a *= 0.58;
+      if(layer < 0.5) a *= 1.04;
+      else if(layer < 1.5) a *= 1.70;
+      else if(layer < 2.5) a *= 1.46;
+      else if(layer < 4.5) a *= 1.60;
+      else a *= 0.84;
     } else {
       float match = 1. - step(0.5, abs(layer - uLayer));
       // Subtle helpful companion context: show skeleton gently under muscles, heart/lungs gently with organs
       float comp = 0.;
-      if(abs(uLayer - 1.0) < 0.5 && abs(layer - 2.0) < 0.5) comp = 0.28;
-      if(abs(uLayer - 4.0) < 0.5 && abs(layer - 3.0) < 0.5 && (reg >= 4.5 && reg <= 6.5)) comp = 0.48;
+      if(abs(uLayer - 1.0) < 0.5 && abs(layer - 2.0) < 0.5) comp = 0.34;
+      if(abs(uLayer - 4.0) < 0.5 && abs(layer - 3.0) < 0.5 && (reg >= 4.5 && reg <= 6.5)) comp = 0.52;
       if(match > 0.5){ a *= (abs(uLayer - 1.0) < 0.5 ? 2.15 : 1.72); }
       else if(comp > 0.01){ a *= comp; }
-      else { a *= 0.06; }
+      else { a *= 0.07; }
     }
   }
 
-  if(uW.y > .5 && uSel >= 0. && abs(aX.z - uSel) < .5){ col = mix(col, heat(.62 + .38 * br), .75); a *= 2.0; }
-  if(uW.z > .5 && aD.x >= 0. && abs(aD.x - uSel) < .5){ col = mix(col, vec3(1.), .7); a *= 1.55; }
+  if(uW.y > .5 && uSel >= 0. && abs(aX.z - uSel) < .5){ col = mix(col, heat(.62 + .38 * br), .75); a *= 1.85; }
+  if(uW.z > .5 && aD.x >= 0. && abs(aD.x - uSel) < .5){ col = mix(col, vec3(1.), .65); a *= 1.48; }
   if(uSel >= 0. && uW.x > .5){
     float d = length(aA - uSelC);
     float w = exp(-pow(d - (uT - uSelT) * 1.6, 2.) * 28.);
-    a *= 1. + w * 2.2;
+    a *= 1. + w * 2.0;
   }
   float dim = 1.;
   if(dataMode > .5){
-    if(uHoverG >= 0.){ if(abs(aQ.z - uHoverG) > .5) dim *= .3; else a *= 1.6; }
-    if(uSelG >= 0. && abs(aQ.z - uSelG) < .5) a *= 1.5;
+    if(uHoverG >= 0.){ if(abs(aQ.z - uHoverG) > .5) dim *= .3; else a *= 1.45; }
+    if(uSelG >= 0. && abs(aQ.z - uSelG) < .5) a *= 1.4;
   }
   if(uHover >= 0. && abs(rs - uHover) > .5) dim *= .38;
-  else if(uHover >= 0.) a *= 1.75;
+  else if(uHover >= 0.) a *= 1.65;
   if(uHiOn > .5 && dataMode < .5){
     float hv = rs >= 0. ? uHi[int(clamp(rs+.5, 0., 17.))] : 0.;
-    if(hv > 0.){ a *= 1. + hv * 1.45; col = mix(col, vec3(1.), hv * .22); }
-    else dim *= .24;
+    if(hv > 0.){
+      float boost = layer < 0.5 ? 0.24 : 0.56;
+      a *= 1. + hv * boost;
+      if(layer >= 0.5) col = mix(col, vec3(1.), hv * .10);
+    }
+    else dim *= .20;
   }
   if(uSysIso >= 0. && dataMode < .5 && abs(sysEff - uSysIso) > .5) dim *= .10;
   if(kind < .5 && uW.x > .5 && layer >= 3.5 && layer < 4.5) a *= mix(.25, 1., uCores);
@@ -1361,12 +1456,12 @@ void main(){
   float dvis = mix(1., step(.01, aQ.w), uWd);
   // filters & drill-downs from Arrange also apply to the body: unmatched particles become a faint ghost
   if(uDataAll > .5 && uWd < .5 && aQ.z < -.5) dim *= .07;
-  sz *= mix(1., aQ.w * 1.45, uWd);
-  // depth cue: far particles recede instead of piling up
+  sz *= mix(1., aQ.w * 1.32, uWd);
+  // depth cue: far particles recede gently without dimming full-body framing
   float depth = smoothstep(16., 4., cp.w);
-  float spark = pow(max(0., sin(uT * .9 + ph * 61.)), 60.) * 2.5;
-  gl_PointSize = clamp(sz * uH / max(cp.w, 0.2), 1., uSolid > .5 ? 18. : 44.);
-  vA = a * dim * vis * dvis * uDim * (1. + uHalo * ev * .55) * (.55 + .45 * depth) * (1. + spark);
+  float spark = pow(max(0., sin(uT * .9 + ph * 61.)), 60.) * 2.2;
+  gl_PointSize = clamp(sz * uH / max(cp.w, 0.2), 1., uSolid > .5 ? 18. : 42.);
+  vA = a * dim * vis * dvis * uDim * (1. + uHalo * ev * .5) * (.72 + .28 * depth) * (1. + spark);
   vC = col;
 }`;
 
@@ -1378,8 +1473,8 @@ void main(){
   if(d > 1.) discard;
   float r = sqrt(d);
   if(uSolid > .5){ if(r > .62 || vA < .1) discard; o = vec4(vC * min(1.4, .55 + vA * .9) * (1. - .35 * r), 1.); return; }
-  float g = exp(-d * 7.5) + .07 * exp(-d * 1.4);
-  o = vec4(vC * g * vA * .46, 1.);
+  float g = exp(-d * 5.4) + .095 * exp(-d * 1.3);
+  o = vec4(vC * g * vA * .52, 1.);
 }`;
 
 const VS_LN = `#version 300 es
@@ -1413,7 +1508,7 @@ void main(){
   else if(uHover >= 0.){ a *= 2.1; boost = .6; }
   if(uHiOn > .5){
     float hv = reg >= 0. ? uHi[int(clamp(reg+.5, 0., 17.))] : 0.;
-    if(hv > 0.){ a *= 1. + hv * 1.9; boost = hv; }
+    if(hv > 0.){ a *= 1. + hv * 1.45; boost = hv; }
     else a *= .22;
   }
   if(uSysIso >= 0. && abs(sys - uSysIso) > .5) a *= .08;
@@ -1427,25 +1522,25 @@ void main(){
   float sp = (.35 + vBoost * .9) * uSpeed;
   float f = fract(vL * 2.2 - uT * sp + vSeed);
   float pulse = pow(smoothstep(.0, .06, f) * (1. - smoothstep(.06, .22, f)), 2.) * uPulse * (1. + vBoost * 2.);
-  o = vec4(vC * (vA * .52 + pulse * vA * 4.6), 1.);
+  o = vec4(vC * (vA * .52 + pulse * vA * 4.2), 1.);
 }`;
 
 const VS_Q = `#version 300 es
 layout(location=0) in vec2 p; out vec2 uv; void main(){ uv = p * .5 + .5; gl_Position = vec4(p, 0., 1.); }`;
 const FS_BRIGHT = `#version 300 es
 precision highp float; in vec2 uv; uniform sampler2D t; uniform vec2 px; out vec4 o;
-void main(){ vec3 c = vec3(0.); for(int i=-1;i<=1;i+=2) for(int j=-1;j<=1;j+=2) c += texture(t, uv + vec2(i,j)*px).rgb; c *= .25; float l = max(c.r, max(c.g, c.b)); o = vec4(c * smoothstep(.14, .72, l), 1.); }`;
+void main(){ vec3 c = vec3(0.); for(int i=-1;i<=1;i+=2) for(int j=-1;j<=1;j+=2) c += texture(t, uv + vec2(i,j)*px).rgb; c *= .25; c = min(c, vec3(1.55)); float l = max(c.r, max(c.g, c.b)); o = vec4(c * smoothstep(.18, .78, l), 1.); }`;
 const FS_BLUR = `#version 300 es
 precision highp float; in vec2 uv; uniform sampler2D t; uniform vec2 dir; out vec4 o;
 void main(){ vec3 c = texture(t, uv).rgb * .227; c += (texture(t, uv + dir*1.384).rgb + texture(t, uv - dir*1.384).rgb) * .316; c += (texture(t, uv + dir*3.23).rgb + texture(t, uv - dir*3.23).rgb) * .07; o = vec4(c, 1.); }`;
 const FS_COMP = `#version 300 es
 precision highp float; in vec2 uv; uniform sampler2D s, b1, b2, b3; uniform float k; out vec4 o;
 void main(){
-  vec3 c = texture(s, uv).rgb + (texture(b1, uv).rgb * .55 + texture(b2, uv).rgb * .75 + texture(b3, uv).rgb * .95) * k;
-  c = 1. - exp(-c * 1.24);
+  vec3 c = texture(s, uv).rgb + (texture(b1, uv).rgb * .48 + texture(b2, uv).rgb * .66 + texture(b3, uv).rgb * .82) * k;
+  c = 1. - exp(-c * 1.14);
   vec2 q = uv - .5;
-  c *= 1. - dot(q, q) * .48;
-  o = vec4(pow(max(c, 0.), vec3(.96)), 1.);
+  c *= 1. - dot(q, q) * .42;
+  o = vec4(pow(max(c, 0.), vec3(.97)), 1.);
 }`;
 
 function Engine(canvas) {
@@ -1609,12 +1704,12 @@ const cleanTitle = t => {
 };
 
 const SYS = [
-  { id: 'neural', name: 'Neural & Brain', col: '#84b6ff', nat: '#95c4f2' },
-  { id: 'cardio', name: 'Cardiorespiratory', col: '#58e3f5', nat: '#f24b56' },
-  { id: 'musculo', name: 'Musculoskeletal', col: '#ff6470', nat: '#e06666' },
-  { id: 'endo', name: 'Endocrine & Metabolic', col: '#ffc34d', nat: '#e8a846' },
-  { id: 'renal', name: 'Renal & Dermal', col: '#f28ec2', nat: '#c98896' },
-  { id: 'gut', name: 'Gut & Immune', col: '#3de69c', nat: '#5ec98f' }
+  { id: 'neural', name: 'Neural & Brain', col: '#84b6ff', nat: '#7abff8' },
+  { id: 'cardio', name: 'Cardiorespiratory', col: '#58e3f5', nat: '#f54257' },
+  { id: 'musculo', name: 'Musculoskeletal', col: '#ff6470', nat: '#f28a4d' },
+  { id: 'endo', name: 'Endocrine & Metabolic', col: '#ffc34d', nat: '#f0c242' },
+  { id: 'renal', name: 'Renal & Dermal', col: '#f28ec2', nat: '#cc75d1' },
+  { id: 'gut', name: 'Gut & Immune', col: '#3de69c', nat: '#47db94' }
 ];
 const SIDX = Object.fromEntries(SYS.map((s, i) => [s.id, i]));
 const REG_SHORT = {
@@ -1638,8 +1733,10 @@ const PALS = [
   { n: 'Heatmap', a: '#ff8a2a', b: '#7a0014' },
   { n: 'Starlight', a: '#e8eef8', b: '#59606b' }
 ];
-const TYN = { M: 'Meta-analysis / SR', R: 'Human RCT', C: 'Clinical trial', O: 'Observational', H: 'Human study', V: 'Review', P: 'Preclinical' };
+const TYN = { M: 'Meta-analysis / SR', R: 'Human RCT', C: 'Clinical trial', O: 'Observational', H: 'Human study', V: 'Review', J: 'Journal article', P: 'Preclinical' };
 const TYG = t => t === 'M' ? 'M' : t === 'R' ? 'R' : (t === 'C' || t === 'O' || t === 'H' || t === 'J') ? 'C' : 'P';
+const RET_RE = /^\[?(retraction|retracted|erratum|corrigendum|expression of concern|withdrawn)\b/i;
+const VET_RE = /\b(broilers?|chickens?|poultry|ducklings?|quail|turkeys?|tilapia|sea bass|carp|trout|salmon|shrimp|catfish|zebrafish|aquaculture|acrossocheilus|dairy cows?|cattle|calves|heifers|steers|bulls|swine|piglets?|weaned pigs?|sows?|sheep|lambs?|goats?|equine|horses?|canine|dogs?|feline|cats?|rabbits?|laying hens|livestock|ruminants?)\b/i;
 const GOALS = { Performance: [0, 1], Cognition: [2, 3], Recovery: [5, 6, 9], Longevity: [4, 8, 9], Protection: [4, 7, 9] };
 const PRESET_STACKS = [
   { name: 'Strength & Muscle', ids: ['creatine', 'betaala', 'caffeine'] },
@@ -1653,10 +1750,10 @@ const hex3 = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 const S = {
   pal: 0, form: 0, layer: -1, angle: 'front',
   w: [1, 0, 0, 0, 0], solid: false, fil: true, pul: true, lab: false, halo: false, cores: true, rot: true,
-  orb: 0.75, bloom: 0.95, den: 1,
+  orb: 0.75, bloom: 0.75, den: 1,
   hover: -1, sel: -1, selT: -10, selC: [0, 0, 0], comp: null, pathName: null,
   hi: new Float32Array(18), hiOn: 0, sysIso: -1, sysPrev: -1,
-  f: { ev: new Set(['M', 'R', 'C', 'P']), hum: false, goal: null, cls: '', y0: 1970, y1: 2026 },
+  f: { ev: new Set(['M', 'R', 'C', 'P']), hum: false, noVet: true, goal: null, cls: '', y0: 1970, y1: 2026 },
   occL: 222, occR: 0, occLg: 222, occRg: 0,
   dossier: false, dHist: [], view: 'corpus', synSel: [], cfocus: null, live: 0
 };
@@ -1700,13 +1797,19 @@ function model() {
     COMP[c[0]] = { id: c[0], name: c[1], cls: c[2], q: c[3], paths: c[4].split('|'), regs: c[5].split('|'), alias: c[6], total: D.compTotals[c[0]] || 0, pairs: [] };
   }
   for (const [id, p] of Object.entries(D.papers)) {
-    PAPERS[id] = { pmid: id, t: p[0], j: p[1], y: p[2], ty: p[3], ch: p[4], ds: p[5], o: p[6], w: p[7], hasAb: p[8], ab: null };
+    const title = p[0] || '';
+    PAPERS[id] = { pmid: id, t: title, j: p[1], y: p[2], ty: p[3], ch: p[4], ds: p[5], o: p[6], w: p[7], hasAb: p[8], ab: null, ret: RET_RE.test(title), vet: VET_RE.test(title) };
   }
+  const pairMap = new Map(), pairIdSets = new Map();
   for (const p of D.pairs) {
-    const P = { c: p[0], r: RIDX[p[1]], T: p[2], M: p[3], R: p[4], H: p[5], ids: p[6].filter(i => PAPERS[i]), live: [], sweep: 0 };
+    const ids = p[6].filter(i => PAPERS[i]);
+    const P = { c: p[0], r: RIDX[p[1]], T: p[2], M: p[3], R: p[4], H: p[5], ids, live: [], sweep: 0 };
     PAIRS.push(P); REG[P.r].pairs.push(P); COMP[P.c].pairs.push(P);
+    pairMap.set(`${P.c}|${P.r}`, P);
+    pairIdSets.set(P, new Set(ids));
   }
-  for (const c of Object.values(COMP)) {
+  const compList = Object.values(COMP);
+  for (const c of compList) {
     const terms = [...c.q.matchAll(/"([^"]+)"|\b([A-Za-z][A-Za-z\-']{2,})\*?\[(?:tiab|ti)\]/g)].map(m => (m[1] || m[2]).replace(/\*$/, '')).filter(t => !/^(supplement|ingestion|oral|intake|administration|exercise|performance|humans|cognit|stress|dietary)/i.test(t));
     c.re = new RegExp('\\b(' + [...new Set([c.name.replace(/\s*\(.*\)/, ''), ...terms])].map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'i');
   }
@@ -1714,12 +1817,20 @@ function model() {
   for (const R of REG) {
     R.land = ((D.land || {})[R.id] || []).filter(i => PAPERS[i]);
     for (const id of R.land) {
-      const p = PAPERS[id], txt = p.t + ' ' + p.ch.join(' | ');
-      for (const c of Object.values(COMP)) {
+      const p = PAPERS[id];
+      if (p.ret) continue;
+      const txt = p.t + ' ' + p.ch.join(' | ');
+      for (const c of compList) {
         if (!c.re.test(txt)) continue;
-        let P = PAIRS.find(x => x.c === c.id && x.r === R.i);
-        if (!P) { P = { c: c.id, r: R.i, T: 0, M: 0, R: 0, H: 0, ids: [], live: [], sweep: 0 }; PAIRS.push(P); R.pairs.push(P); c.pairs.push(P); }
-        if (!P.ids.includes(id)) { P.ids.push(id); P.sweep++; }
+        const key = `${c.id}|${R.i}`;
+        let P = pairMap.get(key);
+        if (!P) {
+          P = { c: c.id, r: R.i, T: 0, M: 0, R: 0, H: 0, ids: [], live: [], sweep: 0 };
+          PAIRS.push(P); R.pairs.push(P); c.pairs.push(P);
+          pairMap.set(key, P); pairIdSets.set(P, new Set());
+        }
+        const idSet = pairIdSets.get(P);
+        if (!idSet.has(id)) { idSet.add(id); P.ids.push(id); P.sweep++; }
       }
     }
   }
@@ -1766,7 +1877,7 @@ function rescore() {
     c.rct = Math.max(...c.pairs.map(p => p.R));
   }
 }
-const paperPass = p => { const f = S.f; if (!f.ev.has(TYG(p.ty))) return false; if (f.hum && p.ty === 'P') return false; if (p.y && (p.y < f.y0 || p.y > f.y1)) return false; return true; };
+const paperPass = p => { const f = S.f; if (p.ret) return false; if (f.noVet && p.vet) return false; if (!f.ev.has(TYG(p.ty))) return false; if (f.hum && p.ty === 'P') return false; if (p.y && (p.y < f.y0 || p.y > f.y1)) return false; return true; };
 
 // ---------- particle layouts: Anatomy, Shells, Constellation, Clusters ----------
 const hsh = i => { let x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
@@ -1889,7 +2000,7 @@ function shellLines(sel) {
 // 4th Form: 6 System Clusters (Mindcorpus Spheres-inspired)
 function buildClusters() {
   const { C: Cc, X, N } = CPU;
-  const C0 = [0, 0.92, 0];
+  const C0 = [0, 1.12, 0];
   const sysStudies = SYS.map((s, si) => REG.filter(r => r.si === si).reduce((a, r) => a + r.studies, 0));
   const maxSt = Math.max(...sysStudies, 1);
   CLUSTERS = SYS.map((s, si) => {
@@ -2010,6 +2121,7 @@ function anatLines() {
 
 function pathwayLines(regs) {
   const P = [], Mt = [], SL = []; const st = REPS[RIDX.stem].c;
+  const lineW = clamp(0.26 / Math.sqrt(Math.max(1, regs.length / 3)), 0.08, 0.26);
   regs.forEach((ri, k) => {
     const c = REPS[ri].c; const sp = [0, clamp(c[1], -0.9, 2.08), -0.17];
     const pts = [];
@@ -2022,7 +2134,7 @@ function pathwayLines(regs) {
     for (let i = 1; i < pts.length; i++) {
       const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2]);
       P.push(...pts[i - 1], ...pts[i]);
-      Mt.push(ri, L, k * 0.17, 0.34, ri, L + l, k * 0.17, 0.34);
+      Mt.push(ri, L, k * 0.17, lineW, ri, L + l, k * 0.17, lineW);
       SL.push(REG[ri].si, 0, REG[ri].si, 0);
       L += l;
     }
@@ -2035,19 +2147,24 @@ const FOV = 0.64;
 const TAN_HF = Math.tan(FOV / 2);
 function fitDist(spanY, spanX) {
   const availW = Math.max(260, innerWidth - S.occLg - S.occRg);
-  const availH = Math.max(300, innerHeight - 104);
+  const topPad = innerWidth <= 860 ? 172 : (S.form === 0 ? 106 : 78);
+  const botPad = innerWidth <= 860 ? 52 : 44;
+  const availH = Math.max(260, innerHeight - topPad - botPad);
   const dV = (spanY * 0.5) / (TAN_HF * (availH / innerHeight));
   const dH = (spanX * 0.5) / (TAN_HF * (availW / innerHeight));
-  return clamp(Math.max(dV, dH), 4.5, 21);
+  return clamp(Math.max(dV, dH), 4.5, 22);
 }
-const CAM = { yaw: 0.14, pitch: 0.04, dist: 9.8, t: [0, 0.22, 0] };
+const CAM = { yaw: 0.14, pitch: 0.04, dist: 10.6, t: [0, 0.25, 0] };
 let TW = null;
 function CAMDEF(keepYaw = false) {
   if (S.form >= 4) return dataCam();
-  if (S.form === 0) return { yaw: keepYaw ? CAM.yaw : (S.angle === 'back' ? Math.PI : S.angle === 'side' ? Math.PI * 0.5 : 0.14), pitch: 0.04, dist: fitDist(6.35, 2.3), t: [0, 0.22, 0] };
-  if (S.form === 1) return { yaw: 0, pitch: 0.08, dist: fitDist(6.2, 6.4), t: [0, 1.0, 0] };
-  if (S.form === 2) return { yaw: 0, pitch: 0.28, dist: fitDist(7.2, 7.2), t: [0, 1.0, 0] };
-  return { yaw: 0.1, pitch: 0.16, dist: fitDist(5.6, 5.8), t: [0, 0.92, 0] };
+  if (S.form === 0) {
+    const ty = innerWidth <= 860 ? 0.36 : 0.25;
+    return { yaw: keepYaw ? CAM.yaw : (S.angle === 'back' ? Math.PI : S.angle === 'side' ? Math.PI * 0.5 : 0.14), pitch: 0.04, dist: fitDist(6.2, 2.35), t: [0, ty, 0] };
+  }
+  if (S.form === 1) return { yaw: 0, pitch: 0.08, dist: fitDist(6.5, 6.8), t: [0, 1.0, 0] };
+  if (S.form === 2) return { yaw: 0, pitch: 0.28, dist: fitDist(7.9, 7.9), t: [0, 1.0, 0] };
+  return { yaw: 0.1, pitch: 0.16, dist: fitDist(6.3, 6.6), t: [0, 1.12, 0] };
 }
 function flyTo(g, dur = 1.05) {
   const y0 = CAM.yaw; let gy = g.yaw ?? y0;
@@ -2059,40 +2176,44 @@ const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
 function syncLayout(instant = false) {
   const desktop = innerWidth > 860;
-  const Z = innerWidth > 1700 ? 1.18 : innerWidth > 1250 ? 1.12 : innerWidth > 860 ? 1.04 : 1;
-  document.documentElement.style.setProperty('--z', Z); S.Z = Z;
-  const rail = desktop ? 222 * Z : 0;
+  S.Z = 1;
+  const rail = desktop ? 222 : 0;
   const dockEl = $$('.dock.open')[0];
+  const arrOpen = !!($('#arrange') && $('#arrange').classList.contains('open'));
   const viewOpen = $('#view').classList.contains('open');
   const inspOpen = $('#insp').classList.contains('open');
   let occL = rail, occR = 0;
   if (desktop) {
     if (dockEl) occL = dockEl.getBoundingClientRect().right + 16;
-    else if ($('#arrange') && $('#arrange').classList.contains('open')) occL = rail + 268 * Z;
-    if (S.dossier) occR = Math.min(428 * Z, innerWidth);
-    else if (viewOpen || inspOpen) occR = 288 * Z;
+    else if (arrOpen) occL = rail + 276;
+    if (S.dossier) occR = Math.min(428, innerWidth);
+    else if (viewOpen || inspOpen) occR = 288;
   }
   S.occLg = occL; S.occRg = occR;
   if (instant) { S.occL = occL; S.occR = occR; }
   const availW = Math.max(240, innerWidth - occL - occR);
-  const lb = $('#layerBar'); if (lb) lb.style.display = desktop && availW / Z < 640 ? 'none' : '';
-  // Center the top layer bar over the visible unoccluded canvas; drop cleanly to row 2 when #tools would overlap
+  const lb = $('#layerBar'); if (lb) lb.style.display = desktop && availW < 520 ? 'none' : '';
+  // Center the top view/layer bar over the visible unoccluded canvas; drop to row 2 if #formBar would collide with #tools
   const topBar = $('#stageTop');
   if (topBar) {
     if (desktop) {
-      const needRow2 = availW < 1080 || !!dockEl || S.dossier;
-      topBar.classList.toggle('row2', needRow2);
       const cx = occL + availW * 0.5;
-      topBar.style.left = `${Math.round(cx / Z)}px`;
+      const toolsW = ($('#tools') ? $('#tools').offsetWidth : 300) + 16;
+      const toolsRight = S.dossier ? (innerWidth - 440) : (innerWidth - 14);
+      const toolsLeft = toolsRight - toolsW;
+      const needRow2 = (cx + 132 > toolsLeft) || (cx - 132 < occL + 8);
+      topBar.classList.toggle('row2', needRow2);
+      topBar.style.left = `${Math.round(cx)}px`;
       topBar.style.maxWidth = `${Math.max(220, availW - 24)}px`;
     } else {
       topBar.classList.remove('row2');
-      topBar.style.left = '50%';
+      topBar.style.left = '';
+      topBar.style.maxWidth = '';
     }
   }
-  $('#legend').style.display = (dockEl || !desktop) ? 'none' : '';
+  $('#legend').style.display = (dockEl || arrOpen || !desktop) ? 'none' : '';
   // Hide right-bottom orbit hints when Dossier/Dock narrows footer so #stats never collides
-  $('#hints').classList.toggle('hidden', !desktop || S.dossier || availW < 960);
+  $('#hints').classList.toggle('hidden', !desktop || S.dossier || availW < 920);
   document.body.classList.toggle('dossier-open', S.dossier && desktop);
 }
 
@@ -2298,7 +2419,7 @@ function labels() {
       if (q) placed.push({ x: q[0], y: q[1], h: esc(s.name), cls: 'click', act: () => { S.sysIso = S.sysIso === si ? -1 : si; legend(); updateCtxBar(); } });
     });
     const sat = proj([-2.65, 3.04, -0.25]);
-    if (sat) placed.push({ x: sat[0], y: sat[1], h: 'Emerging · preclinical', cls: 'box', act: null });
+    if (sat) placed.push({ x: sat[0], y: sat[1], h: 'Preclinical · emerging', cls: 'box', act: null });
     if (S.sel >= 0 && SECT[S.sel]) {
       const r = REG[S.sel], sc = SECT[S.sel], a = (sc.a0 + sc.a1) / 2;
       const lab = [['Meta-Analysis Core', r.ma], ['Human RCT Ring', r.rct], ['Clinical · Preclinical', Math.max(0, r.tot - r.ma - r.rct)]];
@@ -2307,12 +2428,16 @@ function labels() {
         if (q) placed.push({ x: q[0], y: q[1], h: `${lab[j][0]} · ${fmt(lab[j][1])}`, cls: 'box', act: null });
       });
     }
-    // Simple 2D box repulsion so satellite never collides with Neural / Brain
+    // Keep labels clear of left legend & each other
+    const legVis = $('#legend') && $('#legend').style.display !== 'none';
+    for (const it of placed) {
+      if (legVis && it.x < 520 && it.y > innerHeight - 235) it.x = Math.max(it.x, 530);
+    }
     for (let p = 0; p < 5; p++) {
       for (let i = 0; i < placed.length; i++) for (let j = i + 1; j < placed.length; j++) {
         const dx = placed[j].x - placed[i].x, dy = placed[j].y - placed[i].y;
-        if (Math.abs(dx) < 120 && Math.abs(dy) < 26) {
-          const push = (26 - Math.abs(dy)) * 0.52;
+        if (Math.abs(dx) < 126 && Math.abs(dy) < 28) {
+          const push = (28 - Math.abs(dy)) * 0.52;
           placed[i].y -= dy >= 0 ? push : -push;
           placed[j].y += dy >= 0 ? push : -push;
         }
@@ -2362,7 +2487,12 @@ function labels() {
 
 function hoverAt(x, y) {
   PERF.lblRev++;
-  const h = pick(x, y), tip = $('#tip');
+  const tip = $('#tip');
+  if (x < S.occL || x > innerWidth - S.occR) {
+    S.hover = -1; HN = null; HC = null; HOVP = -1; HOVG2 = -1;
+    tip.style.display = 'none'; hoverLeader = ''; return;
+  }
+  const h = pick(x, y);
   const r = h ? h.r : -1;
   HN = h && h.node ? h.node : null;
   HC = h && h.cluster ? h.cluster : null;
@@ -2371,12 +2501,13 @@ function hoverAt(x, y) {
   if (!h) { tip.style.display = 'none'; hoverLeader = ''; HOVP = -1; HOVG2 = -1; return; }
   let title = '', sub = '', anchor = null;
   if (h.paper) {
-    const p = h.paper; title = p.t.length > 96 ? p.t.slice(0, 94) + '…' : p.t;
-    const g = DGROUPS[DGIDX[p.i]]; sub = `${p.y || 'n.d.'} · ${TYPEN[p.ty] || ''} · ${g ? g.k : ''} · PMID ${p.pmid}`;
+    const p = h.paper, ct = cleanTitle(p.t);
+    title = ct.length > 96 ? ct.slice(0, 94) + '…' : ct;
+    const g = DGROUPS[DGIDX[p.i]]; sub = `${p.y || 'n.d.'} · ${TYPEN[p.ty] || 'Journal article'} · ${g ? g.k : ''} · PMID ${p.pmid}`;
     anchor = proj([CPU.ANC[p.i * 3], CPU.ANC[p.i * 3 + 1], CPU.ANC[p.i * 3 + 2]]); HOVP = p.i; HOVG2 = DGIDX[p.i];
   } else if (HN) {
     title = HN.kind === 'pap' ? `PMID ${HN.ref.id}` : (HN.full || HN.label);
-    sub = HN.kind === 'pap' ? `${HN.pp.y || ''} · ${TYN[HN.pp.ty] || ''}` : (HN.sub || HN.kind);
+    sub = HN.kind === 'pap' ? `${HN.pp.y || ''} · ${TYN[HN.pp.ty] || 'Journal article'}` : (HN.sub || HN.kind);
     anchor = proj(HN.p);
   } else if (HC) {
     title = HC.s.name;
@@ -2394,7 +2525,8 @@ function hoverAt(x, y) {
   tip.querySelector('.tn').textContent = title;
   tip.querySelector('.ts').textContent = sub;
   tip.style.display = 'block';
-  const maxX = (S.dossier && innerWidth > 860 ? innerWidth - 428 : innerWidth) - tip.offsetWidth - 14;
+  const rightLim = innerWidth - (S.occR ? S.occR + 14 : 14);
+  const maxX = rightLim - tip.offsetWidth;
   const tx = clamp(x + 34, S.occL + 10, Math.max(S.occL + 10, maxX));
   const ty = clamp(y - 46, 60, innerHeight - 76);
   tip.style.left = tx + 'px'; tip.style.top = ty + 'px';
@@ -2428,7 +2560,7 @@ function radar(t) {
 function sparkline() {
   const c = $('#spk'), g = c.getContext('2d'), W = c.width, H = c.height; g.clearRect(0, 0, W, H);
   const scope = S.comp ? COMP[S.comp].pairs.flatMap(p => p.papers) : S.sel >= 0 ? REG[S.sel].pairs.flatMap(p => p.papers).concat((REG[S.sel].land || []).map(i => PAPERS[i])) : Object.values(PAPERS);
-  const bins = new Array(37).fill(0); scope.forEach(p => { if (p.y >= 1990) bins[Math.min(36, p.y - 1990)]++; });
+  const bins = new Array(37).fill(0); scope.forEach(p => { if (p && !p.ret && p.y >= 1990) bins[Math.min(36, p.y - 1990)]++; });
   const mx = Math.max(1, ...bins);
   g.fillStyle = 'rgba(255,255,255,.78)';
   bins.forEach((v, i) => { const h = v / mx * (H - 6); g.fillRect(i * W / 37, H - h - 2, W / 37 - 2, h); });
@@ -2436,14 +2568,17 @@ function sparkline() {
 }
 
 function telemetry() {
-  const ps = Object.values(PAPERS), n = ps.length, rct = ps.filter(p => p.ty === 'R' || p.ty === 'M').length;
+  const ps = Object.values(PAPERS).filter(paperPass), n = ps.length, totN = Object.keys(PAPERS).length;
+  const rct = ps.filter(p => p.ty === 'R' || p.ty === 'M').length;
   const set = (k, f, v) => { $('#t' + k).style.width = (clamp(f, 0, 1) * 100) + '%'; $('#t' + k + 'v').textContent = v; };
-  set(1, n / 15000, `${fmt(n)} papers`);
+  set(1, n / Math.max(1, totN), `${fmt(n)} papers`);
   set(2, rct / Math.max(1, n), `${Math.round(rct / Math.max(1, n) * 100)}% RCT+MA`);
-  set(3, Object.keys(COMP).length / 100, `${Object.keys(COMP).length} compounds`);
+  set(3, Object.keys(COMP).length / 103, `${Object.keys(COMP).length} compounds`);
   $('#navC').textContent = Object.keys(COMP).length;
   const studies = REG.reduce((s, r) => s + r.studies, 0);
-  $('#stats').textContent = `${fmt(NB + POOLc)} particles · ${fmt(AN.fibers.length)} fibers · 18 regions · ${fmt(n)} papers · ${fmt(studies)} PubMed hits`;
+  const mob = innerWidth <= 860;
+  $('#stats').textContent = mob ? `${fmt(n)} papers · ${Object.keys(COMP).length} compounds` : `${fmt(NB + POOLc)} particles · ${fmt(AN.fibers.length)} fibers · 18 regions · ${fmt(n)} papers · ${fmt(studies)} PubMed hits`;
+  const spkl = $('#spkl'); if (spkl) spkl.textContent = mob ? 'PubMed log' : 'PubMed · 1990–2026';
   $('#navsub').textContent = S.sel >= 0 ? REG[S.sel].name : S.comp ? COMP[S.comp].name : S.layer >= 0 ? LAYER_NAMES[S.layer] : 'Whole body · Full view';
 }
 
@@ -2489,6 +2624,7 @@ function updateCtxBar() {
   let fc = 0;
   if (S.f.ev.size < 4) fc++;
   if (S.f.hum) fc++;
+  if (!S.f.noVet) fc++;
   if (S.f.goal) fc++;
   if (S.f.cls) fc++;
   if (S.f.y0 > 1970 || S.f.y1 < 2026) fc++;
@@ -2553,8 +2689,25 @@ function setForm(f) {
   if (f === 1) shellLines(S.sel);
   if (f === 2) buildConstellation(S.comp ? { t: 'c', id: S.comp } : S.sel >= 0 ? { t: 'r', i: S.sel } : null);
   if (f === 3) clusterLines();
-  if (f >= 4) { buildData(f); if (innerWidth > 860) { $('#arrange').classList.add('open'); $('#nArr') && $('#nArr').classList.add('on'); syncLayout(); } }
-  else { leaveData(f); if (TB.drill.length || TB.hidden.size) computeQ(); arrangePanel(); }
+  if (f >= 4) {
+    buildData(f);
+    if (innerWidth > 860) {
+      $$('.dock').forEach(d => d.classList.remove('open'));
+      S.view = 'corpus';
+      $('#arrange').classList.add('open');
+      $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === 'arrange'));
+      syncLayout();
+    }
+  } else {
+    leaveData(f);
+    if ($('#arrange') && $('#arrange').classList.contains('open')) {
+      $('#arrange').classList.remove('open');
+      $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === S.view));
+    }
+    if (TB.drill.length || TB.hidden.size) computeQ();
+    arrangePanel();
+    syncLayout();
+  }
   updateCtxBar(); PERF.lblRev++; showHint(f);
   flyTo(f === 0 && S.sel >= 0 ? { t: REPS[S.sel].c, dist: clamp(REPS[S.sel].ext * 5.2 + 1.65, 2.1, 6.2), pitch: 0.07 } : CAMDEF(), 1.15);
 }
@@ -2579,8 +2732,17 @@ function openDossier(html, head, pushEntry) {
   $('#dhead').innerHTML = backHtml + head;
   $('#dbody').innerHTML = html;
   $('#dbody').scrollTop = 0;
-  // Close right Display panel so Dossier never collides with it
+  // Clear hover tooltip and close overlapping panels cleanly
+  $('#tip').style.display = 'none'; hoverLeader = ''; S.hover = -1;
   $('#view').classList.remove('open'); $('#bView').classList.remove('on');
+  $('#insp').classList.remove('open'); $('#bFilter').classList.remove('on');
+  $('#stream').classList.remove('open');
+  if (innerWidth < 1480) {
+    $$('.dock').forEach(d => d.classList.remove('open'));
+    $('#arrange').classList.remove('open');
+    S.view = 'corpus';
+    $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === 'corpus'));
+  }
   $('#dossier').classList.add('open');
   S.dossier = true;
   syncLayout();
@@ -2611,15 +2773,16 @@ function specBar(p) {
 
 function regionDossier(i, tab = 'ov', push = true) {
   const R = REG[i], ps = R.pairs.filter(p => p.rank > 0);
+  const regPapers = [...new Map(ps.flatMap(p => p.papers).concat((R.land || []).map(id => PAPERS[id]).filter(Boolean)).map(p => [p.pmid, p])).values()].filter(paperPass);
   const head = `<span class="hd">Region · ${esc(SYS[R.si].name)}</span><h2>${esc(R.name)}</h2><div class="meta">${esc(R.role)}</div>
-  <div class="kv"><div><b>${fmt(R.studies)}</b><span>PubMed studies</span></div><div><b>${ps.length}</b><span>Compounds</span></div><div><b>${fmt(new Set(ps.flatMap(p => p.ids).concat(R.land || [])).size)}</b><span>Indexed papers</span></div></div>
+  <div class="kv"><div><b>${fmt(R.studies)}</b><span>PubMed studies</span></div><div><b>${ps.length}</b><span>Compounds</span></div><div><b>${fmt(regPapers.length)}</b><span>Indexed papers</span></div></div>
   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
     <button class="btn sm" id="dFocusBtn">Focus organ</button>
     <button class="btn sm" id="dStarBtn">Open star-map</button>
 
     <button class="btn sm" id="dScrapeBtn">Search live PubMed</button>
   </div>
-  <div class="tabs"><button data-tab="ov" class="${tab === 'ov' ? 'on' : ''}">Overview</button><button data-tab="pp" class="${tab === 'pp' ? 'on' : ''}">Papers (${fmt(new Set(ps.flatMap(p => p.ids).concat(R.land || [])).size)})</button></div>`;
+  <div class="tabs"><button data-tab="ov" class="${tab === 'ov' ? 'on' : ''}">Overview</button><button data-tab="pp" class="${tab === 'pp' ? 'on' : ''}">Papers (${fmt(regPapers.length)})</button></div>`;
   let body = '';
   if (tab === 'ov') {
     body += `<div class="dsec"><span class="hd">Top compounds · ranked by evidence${S.f.goal ? ' + ' + esc(S.f.goal) : ''}</span>` +
@@ -2633,7 +2796,7 @@ function regionDossier(i, tab = 'ov', push = true) {
     body += `<div class="dsec"><span class="hd">Biological pathways</span><div class="chipz">${Object.entries(pw).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([n]) => `<button data-pw="${esc(n)}">${esc(n)}</button>`).join('')}</div></div>`;
     body += `<div class="note">Evidence scores combine meta-analyses, randomized controlled trials, human studies, and publication recency from PubMed (NCBI). Tier A: ≥10 meta-analyses &amp; ≥30 RCTs · Tier B: ≥8 RCTs or ≥3 meta-analyses. Educational literature explorer only — not medical advice.</div>`;
   } else {
-    body += papersBlock(ps.flatMap(p => p.papers).concat((R.land || []).map(id => PAPERS[id])), 'r' + i, ps.map(p => COMP[p.c]));
+    body += papersBlock(regPapers, 'r' + i, ps.map(p => COMP[p.c]));
   }
   openDossier(body, head, push ? { key: 'r:' + i, label: R.short, open: () => { selectRegion(i); regionDossier(i, 'ov', true); } } : null);
   $('#dFocusBtn').onclick = () => { if (S.form !== 0) setForm(0); selectRegion(i); };
@@ -2644,7 +2807,7 @@ function regionDossier(i, tab = 'ov', push = true) {
 }
 
 function compDossier(id, push = true) {
-  const c = COMP[id], ps = c.pairs, all = [...new Map(ps.flatMap(p => p.papers).map(p => [p.pmid, p])).values()];
+  const c = COMP[id], ps = c.pairs, all = [...new Map(ps.flatMap(p => p.papers).map(p => [p.pmid, p])).values()].filter(paperPass);
   const ty = { M: 0, R: 0, C: 0, P: 0 }; all.forEach(p => ty[TYG(p.ty)]++); const tot = all.length || 1;
   const doses = {}; all.forEach(p => p.ds.forEach(d => { const k = d.replace(/\s+/g, ' ').replace(/(\d),(\d)/, '$1.$2').toLowerCase(); doses[k] = (doses[k] || 0) + 1; }));
   const co = {}; all.forEach(p => Object.values(COMP).forEach(o => { if (o.id !== id && p.ch.some(n => o.re.test(n))) co[o.id] = (co[o.id] || 0) + 1; }));
@@ -2673,13 +2836,14 @@ function compDossier(id, push = true) {
 }
 
 const PF = {}, PFN = {};
+const TRANK = { M: 0, R: 1, C: 2, O: 2, H: 2, V: 3, J: 4, P: 5 };
 function papersBlock(list, scope, comps) {
   const f = PF[scope] || (PF[scope] = 'all');
   const uniq = [...new Map(list.map(p => [p.pmid, p])).values()].filter(paperPass).filter(p => f === 'all' || TYG(p.ty) === f)
-    .sort((a, b) => ({ M: 0, R: 1, C: 2, O: 2, H: 2, V: 3, P: 4 }[a.ty] - { M: 0, R: 1, C: 2, O: 2, H: 2, V: 3, P: 4 }[b.ty]) || b.y - a.y);
+    .sort((a, b) => ((TRANK[a.ty] ?? 5) - (TRANK[b.ty] ?? 5)) || ((b.y || 0) - (a.y || 0)));
   const kw = comps.map(c => c.re.source).join('|');
   return `<div class="dsec"><span class="hd">Linked PubMed papers (${fmt(uniq.length)})</span><div class="chips" data-scope="${esc(scope)}" style="margin-bottom:8px">${[['all', 'All'], ['M', 'Meta'], ['R', 'RCT'], ['C', 'Clinical'], ['P', 'Preclinical']].map(([k, n]) => `<button data-pf="${k}" class="${f === k ? 'on' : ''}">${n}</button>`).join('')}</div>
-  ${uniq.slice(0, PFN[scope] || 50).map(p => `<div class="paper" data-p="${esc(p.pmid)}" data-kw="${esc(kw)}"><div class="t">${esc(cleanTitle(p.t))}</div><div class="m"><span>${esc(p.j)}</span><span>${p.y || ''}</span><span class="typ">${esc(TYN[p.ty] || p.ty)}</span><a href="https://pubmed.ncbi.nlm.nih.gov/${esc(p.pmid)}/" target="_blank" rel="noopener">PMID ${esc(p.pmid)}</a>${p.doi && /^10\./.test(p.doi) ? `<a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">DOI</a>` : ''}${p.live ? '<span style="color:var(--acc)">live</span>' : ''}<button class="x abt" style="font-size:10px">Abstract ▾</button></div></div>`).join('') || '<div class="cs">No papers match the active evidence filters.</div>'}
+  ${uniq.slice(0, PFN[scope] || 50).map(p => `<div class="paper" data-p="${esc(p.pmid)}" data-kw="${esc(kw)}"><div class="t">${esc(cleanTitle(p.t))}</div><div class="m"><span>${esc(p.j)}</span><span>${p.y || ''}</span><span class="typ">${esc(TYN[p.ty] || 'Journal article')}</span><a href="https://pubmed.ncbi.nlm.nih.gov/${esc(p.pmid)}/" target="_blank" rel="noopener">PMID ${esc(p.pmid)}</a>${p.doi && /^10\./.test(p.doi) ? `<a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">DOI</a>` : ''}${p.live ? '<span style="color:var(--acc)">live</span>' : ''}<button class="x abt" style="font-size:10px">Abstract ▾</button></div></div>`).join('') || '<div class="cs">No papers match the active evidence filters.</div>'}
   ${uniq.length > (PFN[scope] || 50) ? `<button class="btn sm" data-more="${esc(scope)}" style="margin-top:10px">Show ${Math.min(100, uniq.length - (PFN[scope] || 50))} more (${fmt(uniq.length - (PFN[scope] || 50))} remaining)</button>` : ''}<div class="cs" style="margin-top:8px">Source: PubMed (NCBI, U.S. National Library of Medicine)</div></div>`;
 }
 
@@ -2884,11 +3048,14 @@ function setView(v) {
   S.view = v;
   $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
   $$('.dock').forEach(d => d.classList.remove('open'));
-  if (v !== 'corpus') { $('#arrange').classList.remove('open'); }
+  $('#arrange').classList.remove('open');
   const map = { compounds: '#vCompounds', synergies: '#vSynergies', harvester: '#vHarvester', insights: '#vInsights' };
   if (map[v]) {
+    if (innerWidth < 1480 && S.dossier) closeDossier(true);
     $(map[v]).classList.add('open');
     ({ compounds: viewMatrix, synergies: viewSyn, harvester: viewHarv, insights: viewInsights })[v]();
+  } else if (v === 'corpus' && S.form >= 4) {
+    S._noCarry = true; setForm(0); S._noCarry = false;
   }
   syncLayout();
   if (S.form === 0 && S.sel < 0) flyTo(CAMDEF(true), 0.75);
@@ -2923,7 +3090,7 @@ function viewMatrix() {
   );
   const val = c => ({ name: c.name, cls: c.cls, tier: c.tier, score: c.best.score * (1 + 0.6 * c.best.goalFit), total: c.total, ma: c.ma, rct: c.rct, regs: c.pairs.length })[MXS.k];
   rows.sort((a, b) => { const x = val(a), y = val(b); return (typeof x === 'string' ? x.localeCompare(y) : x - y) * MXS.d * (MXS.k === 'tier' ? -1 : 1); });
-  $('#mxb').innerHTML = rows.map(c => `<tr data-c="${esc(c.id)}"><td style="color:var(--ink);font-weight:500">${esc(c.name)}</td><td>${esc(c.cls)}</td><td><span class="tier ${c.tier}">${c.tier}</span></td><td class="n">${c.best.score}<div class="bar" style="height:2px"><i style="width:${c.best.score}%;background:var(--acc)"></i></div></td><td class="n">${fmt(c.total)}</td><td class="n">${fmt(c.ma)}</td><td class="n">${fmt(c.rct)}</td><td>${c.pairs.slice(0, 4).map(p => esc(REG[p.r].short)).join(', ')}${c.pairs.length > 4 ? ` <span class="mono" style="color:var(--dm)">+${c.pairs.length - 4}</span>` : ''}</td></tr>`).join('') || '<tr><td colspan="8" style="text-align:center;padding:24px">No compounds match the current filters.</td></tr>';
+  $('#mxb').innerHTML = rows.map(c => `<tr data-c="${esc(c.id)}"><td style="color:var(--ink);font-weight:500">${esc(c.name)}</td><td>${esc(c.cls)}</td><td><span class="tier ${c.tier}"><b>${c.tier}</b></span></td><td class="n">${c.best.score}<div class="bar" style="height:2px"><i style="width:${c.best.score}%;background:var(--acc)"></i></div></td><td class="n">${fmt(c.total)}</td><td class="n">${fmt(c.ma)}</td><td class="n">${fmt(c.rct)}</td><td>${c.pairs.slice(0, 4).map(p => esc(REG[p.r].short)).join(', ')}${c.pairs.length > 4 ? ` <span class="mono" style="color:var(--dm)">+${c.pairs.length - 4}</span>` : ''}</td></tr>`).join('') || '<tr><td colspan="8" style="text-align:center;padding:24px">No compounds match the current filters.</td></tr>';
   $('#mxb').querySelectorAll('tr[data-c]').forEach(tr => tr.onclick = () => { highlightCompound(tr.dataset.c); compDossier(tr.dataset.c); });
 }
 
@@ -2933,7 +3100,12 @@ function viewSyn() {
   sel.forEach(id => COMP[id] && COMP[id].pairs.forEach(p => { const e = m.get(p.r) || { n: 0, s: 0, c: [] }; e.n++; e.s += p.score; e.c.push(id); m.set(p.r, e); }));
   const rows = [...m.entries()].sort((a, b) => b[1].n - a[1].n || b[1].s - a[1].s);
   const pw = {}; sel.forEach(id => COMP[id] && [...new Set(COMP[id].paths.concat(COMP[id].pairs.flatMap(p => p.pw)))].forEach(w => (pw[w] = pw[w] || []).push(id)));
-  const co = Object.values(PAPERS).filter(p => sel.length > 1 && sel.filter(id => p.ch.some(n => COMP[id].re.test(n)) || COMP[id].re.test(p.t)).length >= 2);
+  const co = sel.length > 1 ? PAPL.filter(p => {
+    if (!paperPass(p)) return false;
+    let hits = 0;
+    for (const id of sel) { if (p.cset && p.cset.has(id)) hits++; }
+    return hits >= 2;
+  }).sort((a, b) => ((TRANK[a.ty] ?? 5) - (TRANK[b.ty] ?? 5)) || ((b.y || 0) - (a.y || 0))) : [];
   const validPresets = PRESET_STACKS.filter(st => st.ids.every(id => COMP[id]));
 
   el.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:baseline"><h3>Stack Builder · Multi-Compound Overlap</h3><button class="x" data-close-view aria-label="Close">×</button></div>
@@ -2943,17 +3115,19 @@ function viewSyn() {
     ${validPresets.map((st, idx) => `<button class="btn sm preset" data-idx="${idx}">${esc(st.name)}</button>`).join('')}
     ${sel.length ? '<button class="btn sm" id="synclr" style="margin-left:auto">Clear stack</button>' : ''}
   </div>
+  ${sel.length ? `<div class="selstrip">${sel.map(id => `<span class="selpill">${esc(COMP[id].name)}<button data-rm="${esc(id)}" aria-label="Remove ${esc(COMP[id].name)}">×</button></span>`).join('')}</div>` : ''}
   <input class="in" id="synq" placeholder="Filter compounds to add…" style="margin-top:8px">
-  <div class="scrollbox" style="flex:0 0 auto;max-height:${sel.length ? '148px' : '270px'};margin-top:8px;padding-right:4px">
+  <div class="scrollbox" style="flex:0 0 auto;max-height:${sel.length ? '152px' : '276px'};margin-top:8px;padding-right:4px">
     <div class="grid2" id="syng">${Object.values(COMP).sort((a, b) => a.name.localeCompare(b.name)).map(c => `<button class="cpick${sel.includes(c.id) ? ' on' : ''}" data-c="${esc(c.id)}">${esc(c.name)}</button>`).join('')}</div>
   </div>
   <div class="scrollbox" style="padding-bottom:14px">${sel.length ? `
     <div class="dsec" style="margin-top:6px"><span class="hd">Shared organ targets (${rows.length})</span>${rows.map(([r, e]) => `<div class="ovl"><span style="color:var(--ink)">${esc(REG[r].name)}</span><i style="width:${clamp(e.s / sel.length, 4, 100)}%;opacity:${0.38 + 0.62 * e.n / sel.length}"></i><span class="mono">${e.n}/${sel.length}</span></div>`).join('')}</div>
     <div class="dsec"><span class="hd">Shared biological pathways</span><div class="chipz">${Object.entries(pw).filter(x => x[1].length > 1).map(([w, ids]) => `<button data-pw="${esc(w)}">${esc(w)} · ${ids.map(i => esc(COMP[i].name)).join(' + ')}</button>`).join('') || '<span>No direct pathway overlap across selected compounds</span>'}</div></div>
-    <div class="dsec"><span class="hd">Co-indexed PubMed papers (${co.length})</span>${co.slice(0, 18).map(p => `<div class="paper"><div class="t">${esc(cleanTitle(p.t))}</div><div class="m"><span>${esc(p.j)}</span><span>${p.y || ''}</span><span class="typ">${esc(TYN[p.ty] || p.ty)}</span><a href="https://pubmed.ncbi.nlm.nih.gov/${esc(p.pmid)}/" target="_blank" rel="noopener">PMID ${esc(p.pmid)}</a></div></div>`).join('') || '<div class="cs">No single paper in the local index cites multiple compounds from this stack yet.</div>'}</div>
+    <div class="dsec"><span class="hd">Co-indexed PubMed papers (${fmt(co.length)})</span>${co.slice(0, 18).map(p => `<div class="paper"><div class="t">${esc(cleanTitle(p.t))}</div><div class="m"><span>${esc(p.j)}</span><span>${p.y || ''}</span><span class="typ">${esc(TYN[p.ty] || 'Journal article')}</span><a href="https://pubmed.ncbi.nlm.nih.gov/${esc(p.pmid)}/" target="_blank" rel="noopener">PMID ${esc(p.pmid)}</a></div></div>`).join('') || '<div class="cs">No single paper in the local index cites multiple compounds from this stack yet.</div>'}</div>
   ` : '<div class="note" style="margin-top:14px">Choose a preset stack above or pick up to 4 compounds to illuminate their combined organ coverage on the 3D body.</div>'}</div>`;
 
   el.querySelectorAll('.preset').forEach(b => b.onclick = () => { S.synSel = validPresets[+b.dataset.idx].ids.slice(); viewSyn(); });
+  el.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { S.synSel = sel.filter(x => x !== b.dataset.rm); viewSyn(); });
   el.querySelectorAll('.cpick').forEach(b => b.onclick = () => { const id = b.dataset.c; S.synSel = sel.includes(id) ? sel.filter(x => x !== id) : sel.concat(id).slice(-4); viewSyn(); });
   el.querySelectorAll('[data-pw]').forEach(b => b.onclick = () => pathwayFocus(b.dataset.pw));
   $('#synq').oninput = e => { const q = e.target.value.toLowerCase(); el.querySelectorAll('.cpick').forEach(b => b.style.display = b.textContent.toLowerCase().includes(q) ? '' : 'none'); };
@@ -2968,30 +3142,49 @@ function viewSyn() {
   updateCtxBar();
 }
 
+function toggleStream(force) {
+  const el = $('#stream');
+  const open = force != null ? !!force : !el.classList.contains('open');
+  if (open) {
+    $('#view').classList.remove('open'); $('#bView').classList.remove('on');
+    $('#insp').classList.remove('open'); $('#bFilter').classList.remove('on');
+  }
+  el.classList.toggle('open', open);
+  syncLayout();
+}
+
 function viewHarv() {
   const el = $('#vHarvester');
   if (!el.dataset.init) {
     el.dataset.init = 1;
+    const allP = Object.values(PAPERS);
+    const rctMa = allP.filter(p => !p.ret && (p.ty === 'M' || p.ty === 'R')).length;
+    const chemN = allP.reduce((s, p) => s + p.ch.length, 0);
     el.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:baseline"><h3>PubMed Live · Real-Time Literature Fetch</h3><button class="x" data-close-view aria-label="Close">×</button></div>
     <div id="hstat" class="note" style="margin-top:8px"></div>
-    <div class="sec"><span class="hd">Search PubMed (NCBI E-utilities)</span>
-      <input class="in" id="hQ" placeholder="Topic or keywords, e.g. creatine cognition, tendon collagen">
-      <div class="chips" style="margin-top:7px">${QUICK_QUERIES.map(q => `<button class="hqchip" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
-      <div style="display:flex;gap:6px;margin-top:9px">
-        <select id="hReg" style="flex:1"><option value="">Auto-detect body regions</option>${REG.map(r => `<option value="${r.i}">${esc(r.name)}</option>`).join('')}</select>
-        <select id="hN"><option value="10">10 papers</option><option value="20" selected>20 papers</option><option value="40">40 papers</option></select>
-        <button class="btn on" id="hGo">Fetch live</button>
+    <div class="scrollbox" style="margin-top:6px;padding-bottom:12px">
+      <div class="sec"><span class="hd">Search PubMed (NCBI E-utilities)</span>
+        <input class="in" id="hQ" placeholder="Topic or keywords, e.g. creatine cognition, tendon collagen">
+        <div class="chips" style="margin-top:7px">${QUICK_QUERIES.map(q => `<button class="hqchip" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+        <div style="display:flex;gap:6px;margin-top:9px">
+          <select id="hReg" style="flex:1"><option value="">Auto-detect body regions</option>${REG.map(r => `<option value="${r.i}">${esc(r.name)}</option>`).join('')}</select>
+          <select id="hN"><option value="10">10 papers</option><option value="20" selected>20 papers</option><option value="40">40 papers</option></select>
+          <button class="btn on" id="hGo">Fetch live</button>
+        </div>
       </div>
-    </div>
-    <div class="sec" id="hKeyRow" style="display:none"><span class="hd">Optional NCBI API Key (10 req/s)</span>
-      <div style="display:grid;grid-template-columns:1fr auto;gap:6px"><input class="in" id="hKey" placeholder="Paste free NCBI API key (stored locally in browser)" autocomplete="off"><button class="btn" id="hKeySave">Save</button></div>
-    </div>
-    <div class="sec"><span class="hd">Recent Jobs</span><div id="hjobs" class="mono" style="font-size:10.5px"></div></div>
-    <div class="sec"><span class="hd">Atlas Provenance</span><div class="cs" style="color:var(--mu);line-height:1.58">Seed corpus harvested ${esc(new Date(D.harvested).toUTCString().slice(5, 22))} UTC via NCBI E-utilities: ${fmt(D.requests || 0)} queries across ${D.pairs.length} compound × region pairs; ${fmt(Object.keys(D.papers).length)} papers parsed for publication type, MeSH tags, chemical substances, and study dosages. Abstracts load on demand from PubMed.</div>
-    <button class="btn sm" id="hLog" style="margin-top:9px">Toggle ingestion log</button></div>`;
+      <div class="sec" id="hKeyRow" style="display:none"><span class="hd">Optional NCBI API Key (10 req/s)</span>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:6px"><input class="in" id="hKey" placeholder="Paste free NCBI API key (stored locally in browser)" autocomplete="off"><button class="btn" id="hKeySave">Save</button></div>
+      </div>
+      <div class="sec"><span class="hd">Recent Jobs</span><div id="hjobs" class="mono" style="font-size:10.5px"></div></div>
+      <div class="sec"><span class="hd">Seed Index Summary</span>
+        <div class="kv" style="margin-bottom:8px"><div><b>${fmt(allP.length)}</b><span>Indexed papers</span></div><div><b>${fmt(rctMa)}</b><span>RCTs &amp; Meta</span></div><div><b>${fmt(chemN)}</b><span>Chemical tags</span></div></div>
+        <div class="cs" style="color:var(--mu);line-height:1.58">Seed corpus harvested ${esc(new Date(D.harvested).toUTCString().slice(5, 22))} UTC via NCBI E-utilities: ${fmt(D.requests || 0)} queries across ${D.pairs.length} compound × region pairs across 18 body regions and ${Object.keys(COMP).length} compounds. Retractions are excluded automatically; veterinary/livestock studies are filtered out by default (toggleable in Filters). Abstracts load on demand from PubMed.</div>
+        <button class="btn sm" id="hLog" style="margin-top:10px">Toggle ingestion log</button>
+      </div>
+    </div>`;
     el.querySelectorAll('.hqchip').forEach(b => b.onclick = () => { $('#hQ').value = b.dataset.q; });
     $('#hGo').onclick = runScrape;
-    $('#hLog').onclick = () => $('#stream').classList.toggle('open');
+    $('#hLog').onclick = () => toggleStream();
     $('#hQ').onkeydown = e => { if (e.key === 'Enter') runScrape(); };
     $('#hKey').value = NCBI_KEY;
     $('#hKeySave').onclick = () => { NCBI_KEY = $('#hKey').value.trim(); try { localStorage.setItem('bc.ncbikey', NCBI_KEY); } catch (e) { } toast(NCBI_KEY ? 'NCBI key saved · 10 req/s enabled' : 'NCBI key cleared · 3 req/s'); };
@@ -3103,21 +3296,28 @@ function clearContext() {
   if (S.view === 'synergies') viewSyn();
 }
 
-function resetView() {
+function resetView(keepTour = false) {
+  if (!keepTour) stopTour();
   S.layer = -1; S.angle = 'front';
   $$('#layerBar button[data-l]').forEach(b => b.classList.toggle('on', +b.dataset.l === -1));
   $$('#layerBar .ang').forEach(b => b.classList.toggle('on', b.dataset.ang === 'front'));
   closeDossier(true);
+  $$('.dock').forEach(d => d.classList.remove('open'));
+  $('#arrange').classList.remove('open');
+  S.view = 'corpus';
+  $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === 'corpus'));
   S.sel = -1;
   clearContext();
-  if (S.form === 2) buildConstellation(null);
+  if (S.form !== 0) { S._noCarry = true; setForm(0); S._noCarry = false; }
+  syncLayout();
   flyTo(CAMDEF(false), 1.0);
 }
 
 function clearAllFilters() {
-  S.f = { ev: new Set(['M', 'R', 'C', 'P']), hum: false, goal: null, cls: '', y0: 1970, y1: 2026 };
+  S.f = { ev: new Set(['M', 'R', 'C', 'P']), hum: false, noVet: true, goal: null, cls: '', y0: 1970, y1: 2026 };
   $$('.fEv').forEach(c => c.checked = true);
   $('#fHum').checked = false;
+  if ($('#fNoVet')) $('#fNoVet').checked = true;
   $$('#fGoal button').forEach(x => x.classList.remove('on'));
   $('#fCls').value = '';
   $('#fY0').value = 1970; $('#fY1').value = 2026;
@@ -3126,44 +3326,68 @@ function clearAllFilters() {
 }
 
 function refilter() {
-  rescore(); uniformsFromData(); legend();
+  rescore(); uniformsFromData(); legend(); telemetry();
   if (!S.comp && !S.synSel.length && !S.pathName) setHi(goalHi());
   if (S.view === 'compounds') viewMatrix();
+  if (S.view === 'synergies') viewSyn();
   if (S.dossier) { if (S.comp) compDossier(S.comp, false); else if (S.sel >= 0) regionDossier(S.sel, 'ov', false); }
   if (S.form === 2) buildConstellation(S.cfocus);
+  if (S.form >= 4 || TB.drill.length || TB.hidden.size) rebuildData();
   updateCtxBar();
   if (S.view === 'insights') viewInsights();
 }
 
-let tourAbort = 0;
-async function tour() {
-  const myId = ++tourAbort;
-  const tb = (o) => { Object.assign(TB, { color: 'group', size: 'evidence', order: 'count', group2: 'type' }, o); TB.hidden = new Set(); TB.colorUser = false; };
-  const steps = [
-    [`${fmt(PAPL.length)} PubMed papers, sculpted into a body`, () => { resetView(); TB.drill = []; setForm(0); setPal(0); }],
-    ['Muscular system · every fibre is literature on that tissue', () => { setLayer(1); setAngle('front'); }],
-    ['The same particles, re-sorted: a wheel of body systems through time', () => { setLayer(-1); tb({ group: 'system' }); TB.drill = []; setForm(4); }],
-    ['A time spiral · each arm a measured outcome', () => { tb({ group: 'outcome' }); setForm(11); }],
-    ['Compound × study-design matrix', () => { tb({ group: 'compound', group2: 'type' }); setForm(9); }],
-    ['Papers per year, stacked · the field took off after 2015', () => { tb({ group: 'system' }); setForm(10); }],
-    ['Region nebulae · filaments are papers shared between organs', () => { tb({ group: 'region' }); setForm(12); }],
-    ['Drill into Creatine', () => { tb({ group: 'region' }); TB.drill = [{ f: 'hasComp', v: 'creatine', label: 'Creatine' }]; setForm(5); compDossier('creatine'); }],
-    ['…and back to the body: only Creatine research stays lit', () => { closeDossier(true); S._noCarry = true; setForm(0); S._noCarry = false; }],
-    ['Treemap · compound class › study design', () => { TB.drill = []; tb({ group: 'class', group2: 'type' }); setForm(13); }],
-    ['Back to the atlas', () => { TB.drill = []; setForm(0); resetView(); }]
-  ];
-  for (const [m, f] of steps) {
-    if (tourAbort !== myId) return;
-    toast(m); f();
-    await new Promise(r => setTimeout(r, 4600));
+const TOUR = { active: false, idx: 0, timer: null, steps: [] };
+function stopTour() {
+  if (!TOUR.active) return;
+  TOUR.active = false;
+  clearTimeout(TOUR.timer); TOUR.timer = null;
+  const bar = $('#tourBar'); if (bar) bar.classList.remove('open');
+  $('#bTour')?.classList.remove('on');
+}
+function runTourStep(idx, auto = true) {
+  if (!TOUR.active) return;
+  clearTimeout(TOUR.timer);
+  if (idx >= TOUR.steps.length) { stopTour(); return; }
+  TOUR.idx = clamp(idx, 0, TOUR.steps.length - 1);
+  const [m, f] = TOUR.steps[TOUR.idx];
+  const bar = $('#tourBar');
+  if (bar) {
+    $('#tourStep').textContent = `${TOUR.idx + 1}/${TOUR.steps.length}`;
+    $('#tourMsg').textContent = m;
+    $('#tourPrev').disabled = TOUR.idx === 0;
+    $('#tourNext').textContent = TOUR.idx === TOUR.steps.length - 1 ? 'Done' : 'Next ›';
+    bar.classList.add('open');
   }
+  f();
+  if (auto) TOUR.timer = setTimeout(() => runTourStep(TOUR.idx + 1, true), 4800);
+}
+function tour() {
+  if (TOUR.active) { stopTour(); return; }
+  const tb = (o) => { Object.assign(TB, { color: 'group', size: 'evidence', order: 'count', group2: 'type' }, o); TB.hidden = new Set(); TB.colorUser = false; };
+  TOUR.steps = [
+    [`${fmt(PAPL.filter(paperPass).length)} PubMed papers sculpted into a human body`, () => { resetView(true); TB.drill = []; setPal(0); }],
+    ['Muscular system · isolating skeletal muscle research', () => { setLayer(1); setAngle('front'); }],
+    ['Wheel view · the same papers sorted by body system through time', () => { setLayer(-1); tb({ group: 'system' }); TB.drill = []; setForm(4); }],
+    ['Time spiral · each arm maps a measured clinical outcome', () => { tb({ group: 'outcome' }); setForm(11); }],
+    ['Compound × study-design matrix · bubble area equals papers', () => { tb({ group: 'compound', group2: 'type' }); setForm(9); }],
+    ['Stacked bars · annual growth across body systems', () => { tb({ group: 'system' }); setForm(10); }],
+    ['Region nebula · filaments connect organs sharing papers', () => { tb({ group: 'region' }); setForm(12); }],
+    ['Creatine drill-down · Ribbon timeline + live Dossier', () => { tb({ group: 'region' }); TB.drill = [{ f: 'hasComp', v: 'creatine', label: 'Creatine' }]; setForm(5); compDossier('creatine'); }],
+    ['Back to the body · only Creatine-linked regions stay lit', () => { closeDossier(true); S._noCarry = true; setForm(0); S._noCarry = false; }],
+    ['Treemap · compound class nested by study design', () => { TB.drill = []; tb({ group: 'class', group2: 'type' }); setForm(13); }],
+    ['Tour complete · returning to Full Body atlas', () => { TB.drill = []; resetView(true); }]
+  ];
+  TOUR.active = true;
+  $('#bTour')?.classList.add('on');
+  runTourStep(0, true);
 }
 
 function bindInput() {
   const cv = $('#gl');
   cv.addEventListener('contextmenu', e => e.preventDefault());
   cv.addEventListener('pointerdown', e => {
-    tourAbort++;
+    stopTour();
     cv.setPointerCapture(e.pointerId);
     ptrs.set(e.pointerId, [e.clientX, e.clientY]);
     drag = { x: e.clientX, y: e.clientY, b: e.button === 2 || e.shiftKey ? 'pan' : 'orbit', moved: 0, pinch: ptrs.size === 2 ? pinchD() : 0 };
@@ -3197,11 +3421,15 @@ function bindInput() {
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); setForm((S.form + (e.key === 'ArrowRight' ? 1 : 13)) % 14); return; }
     if (e.key === 'f' || e.key === 'F') focusSel();
     else if (e.key === 'Escape') {
-      if ($('#view').classList.contains('open')) { $('#view').classList.remove('open'); $('#bView').classList.remove('on'); syncLayout(); }
+      if ($('#vpPop') && $('#vpPop').classList.contains('open')) { $('#vpPop').classList.remove('open'); }
+      else if (TOUR.active) stopTour();
+      else if ($('#stream').classList.contains('open')) { toggleStream(false); }
+      else if ($('#view').classList.contains('open')) { $('#view').classList.remove('open'); $('#bView').classList.remove('on'); syncLayout(); }
       else if ($('#insp').classList.contains('open')) { $('#insp').classList.remove('open'); $('#bFilter').classList.remove('on'); syncLayout(); }
+      else if ($('#arrange').classList.contains('open')) { $('#arrange').classList.remove('open'); $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === S.view)); syncLayout(); }
       else if (S.dossier) closeDossier();
       else if (S.view !== 'corpus') setView('corpus');
-      else if (S.sysIso >= 0 || S.comp || S.synSel.length || S.pathName) clearContext();
+      else if (S.sysIso >= 0 || S.comp || S.synSel.length || S.pathName || TB.drill.length) clearContext();
     }
     else if ('1234'.includes(e.key)) setForm(+e.key - 1);
     else if (e.key === 'p') setPal((S.pal + 1) % PALS.length);
@@ -3212,18 +3440,40 @@ function bindInput() {
   $('#cmd').onclick = e => { if (e.target.id === 'cmd') closeCmd(); };
   $('#q').onclick = openCmd; $('#q').onkeydown = e => { if (e.key === 'Enter') openCmd(); };
   $('#radar').onclick = resetView;
-  $$('#nav button').forEach(b => b.onclick = () => { if (b.dataset.v === 'arrange') { const el = $('#arrange'), op = !el.classList.contains('open'); el.classList.toggle('open', op); b.classList.toggle('on', op); if (op) { $$('.dock').forEach(d => d.classList.remove('open')); arrangePanel(); if (S.form < 4) setForm(4); } syncLayout(); return; } setView(b.dataset.v === S.view && b.dataset.v !== 'corpus' ? 'corpus' : b.dataset.v); });
+  $$('#nav button').forEach(b => b.onclick = () => {
+    if (b.dataset.v === 'arrange') {
+      const el = $('#arrange'), op = !el.classList.contains('open');
+      if (op) {
+        $$('.dock').forEach(d => d.classList.remove('open'));
+        if (innerWidth < 1480 && S.dossier) closeDossier(true);
+        S.view = 'corpus';
+        el.classList.add('open');
+        $$('#nav button').forEach(x => x.classList.toggle('on', x === b));
+        arrangePanel();
+        if (S.form < 4) setForm(4);
+      } else {
+        el.classList.remove('open');
+        $$('#nav button').forEach(x => x.classList.toggle('on', x.dataset.v === S.view));
+      }
+      syncLayout();
+      return;
+    }
+    setView(b.dataset.v === S.view && b.dataset.v !== 'corpus' ? 'corpus' : b.dataset.v);
+  });
   $$('#layerBar button[data-l]').forEach(b => b.onclick = () => setLayer(+b.dataset.l));
   $$('#layerBar .ang').forEach(b => b.onclick = () => setAngle(b.dataset.ang));
   $('#ctxClr').onclick = clearContext;
   $('#ctxOpen').onclick = () => { if (S.pathName) pathwayFocus(S.pathName); else if (S.comp) compDossier(S.comp); else if (S.sel >= 0) regionDossier(S.sel); };
+  if ($('#tourPrev')) $('#tourPrev').onclick = () => runTourStep(TOUR.idx - 1, false);
+  if ($('#tourNext')) $('#tourNext').onclick = () => runTourStep(TOUR.idx + 1, false);
+  if ($('#tourStop')) $('#tourStop').onclick = stopTour;
 
   document.addEventListener('click', e => {
     const c = e.target.closest('[data-close]');
     if (c) {
       const id = c.dataset.close; $('#' + id).classList.remove('open');
       if (id === 'view') $('#bView').classList.remove('on');
-      if (id === 'arrange') { $('#nArr').classList.remove('on'); syncLayout(); }
+      if (id === 'arrange') { $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === S.view)); }
       if (id === 'insp') $('#bFilter').classList.remove('on');
       syncLayout();
     }
@@ -3233,6 +3483,7 @@ function bindInput() {
   $('#bView').onclick = () => {
     const open = !$('#view').classList.contains('open');
     $('#insp').classList.remove('open'); $('#bFilter').classList.remove('on');
+    $('#stream').classList.remove('open');
     if (open && S.dossier) closeDossier(true);
     $('#view').classList.toggle('open', open);
     $('#bView').classList.toggle('on', open);
@@ -3241,16 +3492,18 @@ function bindInput() {
   $('#bFilter').onclick = () => {
     const open = !$('#insp').classList.contains('open');
     $('#view').classList.remove('open'); $('#bView').classList.remove('on');
+    $('#stream').classList.remove('open');
+    if (open && S.dossier) closeDossier(true);
     $('#insp').classList.toggle('open', open);
     $('#bFilter').classList.toggle('on', open);
     syncLayout();
   };
   $('#dclose').onclick = () => closeDossier();
-  $('#bReset').onclick = resetView;
+  $('#bReset').onclick = () => resetView();
   $('#bFocus').onclick = focusSel;
   $('#bTour').onclick = tour;
-  $('#spark').onclick = () => $('#stream').classList.toggle('open');
-  $('#spark').onkeydown = e => { if (e.key === 'Enter') $('#stream').classList.toggle('open'); };
+  $('#spark').onclick = () => toggleStream();
+  $('#spark').onkeydown = e => { if (e.key === 'Enter') toggleStream(); };
 
   $$('#sPal button').forEach(b => b.onclick = () => setPal(+b.dataset.v));
   $$('#sForm button,#railForms button').forEach(b => b.onclick = () => setForm(+b.dataset.v)); vpInit();
@@ -3261,8 +3514,10 @@ function bindInput() {
 
   $('#bDefaults').onclick = () => {
     setPal(0);
-    [['#cFil', 1], ['#cPul', 1], ['#cLab', 0], ['#cHalo', 0], ['#cCore', 1], ['#cRot', 1]].forEach(([i, v]) => { $(i).checked = !!v; $(i).dispatchEvent(new Event('change')); });
-    [['#rOrb', 75], ['#rBlm', 95], ['#rDen', 100]].forEach(([i, v]) => { $(i).value = v; $(i).dispatchEvent(new Event('input')); });
+    TB.color = S.form >= 4 ? 'group' : 'anatomical'; TB.colorUser = false;
+    [['#cFil', 1], ['#cPul', 1], ['#cLab', 0], ['#cHalo', 0], ['#cCore', 1], ['#cRot', 1], ['#cSolid', 0]].forEach(([i, v]) => { $(i).checked = !!v; $(i).dispatchEvent(new Event('change')); });
+    [['#rOrb', 75], ['#rBlm', 75], ['#rDen', 100]].forEach(([i, v]) => { $(i).value = v; $(i).dispatchEvent(new Event('input')); });
+    rebuildData();
   };
 
   $('#lrows').addEventListener('click', e => {
@@ -3283,12 +3538,14 @@ function bindInput() {
   $('#fCls').onchange = e => { S.f.cls = e.target.value; refilter(); };
   $$('.fEv').forEach(c => c.onchange = () => { S.f.ev = new Set($$('.fEv').filter(x => x.checked).map(x => x.value)); refilter(); });
   $('#fHum').onchange = e => { S.f.hum = e.target.checked; refilter(); };
+  if ($('#fNoVet')) $('#fNoVet').onchange = e => { S.f.noVet = e.target.checked; refilter(); };
   const yr = () => { let a = +$('#fY0').value, b = +$('#fY1').value; if (a > b) [a, b] = [b, a]; S.f.y0 = a; S.f.y1 = b; $('#vY0').textContent = a; $('#vY1').textContent = b; refilter(); };
   $('#fY0').oninput = yr; $('#fY1').oninput = yr;
   $('#bClrFilters').onclick = clearAllFilters;
 
   addEventListener('resize', () => {
     syncLayout(true);
+    telemetry();
     if (S.sel < 0) { const def = CAMDEF(true); CAM.dist = def.dist; CAM.t = def.t.slice(); }
   });
 }
@@ -3299,18 +3556,18 @@ const FORM_NAMES = ['Anatomy', 'Shells', 'Constellation', 'Clusters', 'Wheel', '
 const CATHEX = ['#ff5a4e', '#ff9330', '#ffc845', '#d9e85a', '#86e06a', '#36dca0', '#2ccfd6', '#45a6ff', '#6a7dff', '#9a6bff', '#c95cf0', '#ff5cbf', '#ff8fa8', '#e7ad82', '#b9d79e', '#97cfee', '#c4b6ff', '#f4d6a4', '#7fe0c2', '#ffb08a', '#d0ff8a', '#ffb8e8', '#a9bccf', '#8a8f99'];
 const CAT = new Float32Array(CATHEX.flatMap(hex3));
 const OTHER = 23;
-const TYPEN = { M: 'Meta-analysis', R: 'Randomised trial', C: 'Clinical study', O: 'Clinical study', H: 'Clinical study', V: 'Review', P: 'Preclinical', J: 'Other article' };
+const TYPEN = { M: 'Meta-analysis', R: 'Randomised trial', C: 'Clinical study', O: 'Clinical study', H: 'Clinical study', V: 'Review', P: 'Preclinical', J: 'Journal article' };
 const FACETS = {
   system: { n: 'Body system', key: p => p.sys >= 0 ? SYS[p.sys].name : 'Unassigned', next: 'region' },
   region: { n: 'Body region', key: p => p.r >= 0 ? REG[p.r].name : 'Unassigned', next: 'compound' },
   class: { n: 'Compound class', key: p => p.c ? COMP[p.c].cls : 'Unlinked', next: 'compound' },
   compound: { n: 'Compound', key: p => p.c ? COMP[p.c].name : 'Unlinked', next: 'type' },
-  type: { n: 'Study design', key: p => TYPEN[p.ty] || 'Other', next: 'system' },
+  type: { n: 'Study design', key: p => TYPEN[p.ty] || 'Journal article', next: 'system' },
   outcome: { n: 'Outcome measured', key: p => { for (let i = 0; i < 10; i++) if (p.o >> i & 1) return D.OUT[i]; return 'Mechanistic only'; }, next: 'compound' },
   pathway: { n: 'Pathway signal', key: p => { for (let i = 0; i < 14; i++) if (p.w >> i & 1) return D.PW[i]; return 'No pathway signal'; }, next: 'compound' },
   period: { n: 'Publication period', key: p => !p.y ? 'Undated' : p.y < 2000 ? 'Before 2000' : p.y < 2010 ? '2000–2009' : p.y < 2016 ? '2010–2015' : p.y < 2020 ? '2016–2019' : p.y < 2023 ? '2020–2022' : '2023–2026', next: 'type' }
 };
-const TB = { group: 'system', color: 'anatomical', size: 'evidence', order: 'count', hidden: new Set(), drill: [], counts: true, colorUser: false, group2: 'type' };
+const TB = { group: 'system', color: 'anatomical', size: 'evidence', order: 'count', hidden: new Set(), drill: [], counts: true, colorUser: false, group2: 'type', showUnlinked: false };
 let PAPL = [], PI = null, PSUB = null, DGROUPS = [], DGIDX = null, DLAB = [], DGUIDE = [], DCAM = null, TMS = 1, TMT = 0, HOVG = -1, HOVP = -1;
 
 function paperFacets() {
@@ -3340,6 +3597,9 @@ function groupPapers() {
   const F = FACETS[TB.group], counts = new Map(), ev = new Map(), yr = new Map();
   const vis = PAPL.filter(p => paperPass(p) && drillPass(p));
   for (const p of vis) { const k = F.key(p); counts.set(k, (counts.get(k) || 0) + 1); ev.set(k, (ev.get(k) || 0) + p.score); yr.set(k, (yr.get(k) || 0) + (p.y || 2000)); }
+  if ((TB.group === 'compound' || TB.group === 'class') && !TB.showUnlinked && counts.size > 1 && counts.has('Unlinked')) {
+    TB.hidden.add('Unlinked');
+  }
   let g = [...counts.keys()].map(k => ({ k, n: counts.get(k), ev: ev.get(k) / counts.get(k), y: yr.get(k) / counts.get(k) }));
   const ord = { count: (a, b) => b.n - a.n, name: (a, b) => a.k.localeCompare(b.k), evidence: (a, b) => b.ev - a.ev, year: (a, b) => b.y - a.y }[TB.order];
   g.sort(ord);
@@ -3474,27 +3734,40 @@ function leaveData(f) { if (f < 4 && !TB.colorUser) { TB.color = 'anatomical'; g
 
 // ---- picking in data forms: nearest paper anchor, or a group label
 function pickData(mx, my) {
-  if (!CPU.ANC) return null; let best = -1, bd = 9;
-  const step = PAPL.length > 9000 ? 1 : 1;
-  for (let pi = 0; pi < PAPL.length; pi += step) { if (!CPU.ANCOK[pi]) continue; const q = proj([CPU.ANC[pi * 3], CPU.ANC[pi * 3 + 1], CPU.ANC[pi * 3 + 2]]); if (!q) continue; const d = Math.hypot(q[0] - mx, q[1] - my); if (d < bd) { bd = d; best = pi; } }
+  if (!CPU.ANC) return null;
+  const anc = CPU.ANC, ok = CPU.ANCOK, m = PV, W = innerWidth, H = innerHeight;
+  const len = PAPL.length;
+  const step = Math.max(1, Math.floor(len / 3200));
+  let best = -1, bd = 12 * 12;
+  for (let pi = 0; pi < len; pi += step) {
+    if (!ok[pi]) continue;
+    const j = pi * 3, x = anc[j], y = anc[j + 1], z = anc[j + 2];
+    const cw = m[3] * x + m[7] * y + m[11] * z + m[15];
+    if (cw <= 0.01) continue;
+    const sx = ((m[0] * x + m[4] * y + m[8] * z + m[12]) / cw * 0.5 + 0.5) * W;
+    const sy = (0.5 - (m[1] * x + m[5] * y + m[9] * z + m[13]) / cw * 0.5) * H;
+    const dx = sx - mx, dy = sy - my, d2 = dx * dx + dy * dy;
+    if (d2 < bd) { bd = d2; best = pi; }
+  }
   return best >= 0 ? { paper: PAPL[best], r: -1 } : null;
 }
 function drillInto(gi) {
   const g = DGROUPS[gi]; if (!g || g.other) return;
   if (TB.group === 'region') { const R = REG.find(r => r.name === g.k); if (R) { S.sel = R.i; regionDossier(R.i); } }
   else if (TB.group === 'compound') { const c = Object.values(COMP).find(c => c.name === g.k); if (c) { S.comp = c.id; compDossier(c.id); } }
-  TB.drill.push({ f: TB.group, v: g.k }); TB.group = FACETS[TB.group].next; TB.hidden.clear(); HOVG = -1; rebuildData(); flyTo(dataCam(), 1.2);
+  TB.drill.push({ f: TB.group, v: g.k }); TB.group = FACETS[TB.group].next; TB.hidden.clear(); TB.showUnlinked = false; HOVG = -1; rebuildData(); flyTo(dataCam(), 1.2);
 }
-function drillBack(k) { TB.drill = TB.drill.slice(0, k); TB.hidden.clear(); if (k < (TB._groupStack || []).length) { } rebuildData(); flyTo(dataCam(), 1.1); }
+function drillBack(k) { TB.drill = TB.drill.slice(0, k); TB.hidden.clear(); TB.showUnlinked = false; rebuildData(); flyTo(dataCam(), 1.1); }
 
 // ---- labels for data forms (called from labels())
 function dataLabels(place, svgPaths) {
   const tm = TMS; if (tm < 0.35) return;
   const items = [];
+  let topNoteY = 64;
   for (const L of DLAB) {
     const q = proj(L.p); if (!q) continue;
     if (L.cls.startsWith('tick')) { place(q[0], q[1], esc(L.h), L.cls, null); continue; }
-    if (L.cls === 'note') { place(q[0], q[1], esc(L.h), 'note', null); continue; }
+    if (L.cls === 'note') { const ny = clamp(q[1], 56, innerHeight - 46); if (ny < innerHeight * 0.45) topNoteY = Math.max(topNoteY, ny); place(q[0], ny, esc(L.h), 'note', null); continue; }
     items.push({ L, x: q[0], y: q[1], a: L.anchor ? proj(L.anchor) : null });
   }
   if (S.form === 4) {
@@ -3506,6 +3779,22 @@ function dataLabels(place, svgPaths) {
     return;
   }
   if (S.form === 5) { const lead = items.map(it => ({ ...it, y0: it.y })); relaxY(lead, 22, 70, innerHeight - 60); lead.forEach(it => { if (Math.abs(it.y - it.y0) > 2) svgPaths.push(`<path d="M${(it.x + 4).toFixed(1)},${it.y0.toFixed(1)} L${(it.x - 2).toFixed(1)},${it.y.toFixed(1)}" stroke="rgba(255,255,255,.25)" fill="none"/>`); }); items.splice(0, items.length, ...lead); }
+  if (S.form === 12 || S.form === 13) {
+    // 2D collision avoidance so Treemap/Nebula category pills never pile on top of each other or the subtitle
+    const minY = S.form === 13 ? Math.max(topNoteY + 26, 94) : 64;
+    for (const it of items) it.y = Math.max(it.y, minY);
+    for (let pass = 0; pass < 7; pass++) {
+      for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
+        const dx = items[j].x - items[i].x, dy = items[j].y - items[i].y;
+        if (Math.abs(dx) < 118 && Math.abs(dy) < 24) {
+          const push = (24 - Math.abs(dy)) * 0.52;
+          items[i].y -= dy >= 0 ? push : -push;
+          items[j].y += dy >= 0 ? push : -push;
+        }
+      }
+      for (const it of items) it.y = clamp(it.y, minY, innerHeight - 54);
+    }
+  }
   for (const it of items) place(it.x, it.y, grpHTML(it.L), 'box click ' + (it.L.cls.includes('right-al') ? 'left' : it.L.cls.includes('left-al') ? 'tl' : '') + (it.L.gi === HOVG ? ' hot' : ''), () => drillInto(it.L.gi), it.L.gi);
 }
 const grpHTML = L => `<i style="background:${TB.color === 'group' ? CATHEX[L.gi] : 'rgba(255,255,255,.7)'}"></i>${esc(L.h)}${TB.counts ? ` <span>${fmt(L.n)}</span>` : ''}`;
@@ -3531,12 +3820,21 @@ function arrangePanel() {
     <label class="tg">Counts on labels<input type="checkbox" id="tbN" ${TB.counts ? 'checked' : ''}></label></div>
   <div class="sec"><span class="hd">Form</span><div class="formGrid three" id="tbForms">${FORM_NAMES.map((n, k) => `<button data-v="${k}" class="${S.form === k ? 'on' : ''}">${n}</button>`).join('')}</div></div>
   <div class="foot">Each particle is one indexed PubMed paper. Colour, show/hide and drill-downs apply to every form, including the body. Click a label to drill in.</div>`;
-  el.querySelectorAll('[data-crumb]').forEach(b => b.onclick = () => { const k = +b.dataset.crumb; const back = TB.drill.slice(k); TB.drill = TB.drill.slice(0, k); if (back.length) TB.group = back[0].f; TB.hidden.clear(); rebuildData(); flyTo(dataCam(), 1.1); });
-  el.querySelectorAll('.glist input').forEach(c => c.onchange = () => { c.checked ? TB.hidden.delete(c.dataset.k) : TB.hidden.add(c.dataset.k); rebuildData(); });
-  el.querySelectorAll('[data-only]').forEach(b => b.onclick = e => { e.preventDefault(); TB.hidden = new Set(g.map(x => x.k).filter(k => k !== b.dataset.only)); rebuildData(); });
+  el.querySelectorAll('[data-crumb]').forEach(b => b.onclick = () => { const k = +b.dataset.crumb; const back = TB.drill.slice(k); TB.drill = TB.drill.slice(0, k); if (back.length) TB.group = back[0].f; TB.hidden.clear(); TB.showUnlinked = false; rebuildData(); flyTo(dataCam(), 1.1); });
+  el.querySelectorAll('.glist input').forEach(c => c.onchange = () => {
+    if (c.dataset.k === 'Unlinked') TB.showUnlinked = c.checked;
+    c.checked ? TB.hidden.delete(c.dataset.k) : TB.hidden.add(c.dataset.k);
+    rebuildData();
+  });
+  el.querySelectorAll('[data-only]').forEach(b => b.onclick = e => {
+    e.preventDefault();
+    if (b.dataset.only === 'Unlinked') TB.showUnlinked = true;
+    TB.hidden = new Set(g.map(x => x.k).filter(k => k !== b.dataset.only));
+    rebuildData();
+  });
   el.querySelectorAll('.gi').forEach(r => { r.onmouseenter = () => HOVG = +r.dataset.g; r.onmouseleave = () => HOVG = -1; });
-  el.querySelectorAll('[data-pre]').forEach(b => b.onclick = () => { const p = PRESETS[+b.dataset.pre]; Object.assign(TB, p.tb); TB.hidden = new Set(); TB.drill = []; setForm(p.form); });
-  const on = (id, k) => { const x = $(id); if (x) x.onchange = () => { TB[k] = x.value; if (k === 'color') TB.colorUser = true; if (k === 'group') TB.hidden.clear(); rebuildData(); if (k === 'group' && S.form >= 4) flyTo(dataCam(), 1.1); }; };
+  el.querySelectorAll('[data-pre]').forEach(b => b.onclick = () => { const p = PRESETS[+b.dataset.pre]; Object.assign(TB, p.tb); TB.hidden = new Set(); TB.showUnlinked = false; TB.drill = []; setForm(p.form); });
+  const on = (id, k) => { const x = $(id); if (x) x.onchange = () => { TB[k] = x.value; if (k === 'color') TB.colorUser = true; if (k === 'group') { TB.hidden.clear(); TB.showUnlinked = false; } rebuildData(); if (k === 'group' && S.form >= 4) flyTo(dataCam(), 1.1); }; };
   on('#tbG', 'group'); on('#tbG2', 'group2'); on('#tbO', 'order'); on('#tbC', 'color'); on('#tbS', 'size');
   $('#tbN').onchange = e => { TB.counts = e.target.checked; };
   el.querySelectorAll('#tbForms button').forEach(b => b.onclick = () => setForm(+b.dataset.v));
@@ -3558,7 +3856,7 @@ const PRESETS = [
 function paperDossier(p, push = true) {
   const comps = [...new Set(PAIRS.filter(P => P.ids.includes(p.pmid) || P.live.includes(p.pmid)).map(P => P.c))];
   const regs = [...p.regs].map(r => REG[r]);
-  const head = `<span class="hd">Paper · ${esc(TYN[p.ty] || p.ty)}</span><h2 class="ptitle">${esc(p.t)}</h2><div class="meta">${esc(p.j)} · ${p.y || 'n.d.'} · <a href="https://pubmed.ncbi.nlm.nih.gov/${esc(p.pmid)}/" target="_blank" rel="noopener">PMID ${esc(p.pmid)}</a>${p.doi && /^10\./.test(p.doi) ? ` · <a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">DOI</a>` : ''}</div>`;
+  const head = `<span class="hd">Paper · ${esc(TYN[p.ty] || 'Journal article')}</span><h2 class="ptitle">${esc(cleanTitle(p.t))}</h2><div class="meta">${esc(p.j)} · ${p.y || 'n.d.'} · <a href="https://pubmed.ncbi.nlm.nih.gov/${esc(p.pmid)}/" target="_blank" rel="noopener">PMID ${esc(p.pmid)}</a>${p.doi && /^10\./.test(p.doi) ? ` · <a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">DOI</a>` : ''}</div>`;
   const body = `<div class="dsec"><span class="hd">Linked compounds</span><div class="chipz">${comps.map(c => `<button data-c="${esc(c)}">${esc(COMP[c].name)}</button>`).join('') || '<span>None linked</span>'}</div></div>
   <div class="dsec"><span class="hd">Body regions</span><div class="chipz">${regs.map(r => `<button data-rg="${r.i}">${esc(r.name)}</button>`).join('')}</div></div>
   ${p.ch.length ? `<div class="dsec"><span class="hd">Indexed substances</span><div class="chipz">${p.ch.map(n => `<span>${esc(n)}</span>`).join('')}</div></div>` : ''}
@@ -3574,7 +3872,7 @@ function paperDossier(p, push = true) {
   toggleAbstract(b.querySelector('.paper'));
 }
 // open a data form pre-filtered from an anatomy/compound context
-function openAsData(form, drill, group) { TB.drill = drill; TB.group = group; TB.hidden = new Set(); closeDossier(true); S._noCarry = true; setForm(form); S._noCarry = false; }
+function openAsData(form, drill, group) { TB.drill = drill; TB.group = group; TB.hidden = new Set(); TB.showUnlinked = false; closeDossier(true); S._noCarry = true; setForm(form); S._noCarry = false; }
 
 // ---- flow: "View as" chips that open any paper form pre-filtered to the current context
 const VIEWAS = [[4, 'Wheel'], [5, 'Ribbon'], [9, 'Matrix'], [10, 'Bars'], [11, 'Spiral'], [12, 'Nebula'], [13, 'Treemap'], [7, 'Spheres'], [8, 'Helix'], [6, 'Grid']];
@@ -3595,17 +3893,17 @@ function groupPapers2() {
 }
 const short = (s, n = 16) => s.length > n ? s.slice(0, n - 1) + '…' : s;
 function layoutMatrix(g) {
-  const g2 = groupPapers2(), rows = g.filter(x => !x.hidden), m = g2.length, n = rows.length, cw = 0.66, gap = 0.05, ch = Math.min(0.34, 5.6 / Math.max(1, n) - gap);
+  const g2 = groupPapers2(), rows = g.filter(x => !x.hidden), m = g2.length, n = rows.length, cw = 0.72, gap = 0.05, ch = Math.min(0.32, 5.2 / Math.max(1, n) - gap);
   const W = m * (cw + gap), H = n * (ch + gap), cnt = new Map(); let mx = 1;
   for (const p of PAPL) if (DGIDX[p.i] >= 0) { const k = DGIDX[p.i] * 64 + DG2IDX[p.i]; const v = (cnt.get(k) || 0) + 1; cnt.set(k, v); if (v > mx) mx = v; }
   const rowY = []; rows.forEach((x, r) => rowY[x.i] = C0[1] + H / 2 - r * (ch + gap) - ch / 2);
-  const anchor = p => { const c = DG2IDX[p.i], k = DGIDX[p.i] * 64 + c, f = Math.sqrt((cnt.get(k) || 1) / mx), cx = -W / 2 + c * (cw + gap) + cw / 2, cy = rowY[DGIDX[p.i]], a = hsh(p.i * 3.1) * 6.283, rr = Math.sqrt(hsh(p.i * 5.7)); return [cx + Math.cos(a) * rr * cw * 0.47 * f, cy + Math.sin(a) * rr * ch * 0.47 * f, (hsh(p.i * 7.3) - 0.5) * 0.04]; };
+  const anchor = p => { const c = DG2IDX[p.i], k = DGIDX[p.i] * 64 + c, f = Math.sqrt((cnt.get(k) || 1) / mx), cx = -W / 2 + c * (cw + gap) + cw / 2, cy = rowY[DGIDX[p.i]], a = hsh(p.i * 3.1) * 6.283, rr = Math.sqrt(hsh(p.i * 5.7)); return [cx + Math.cos(a) * rr * cw * 0.45 * f, cy + Math.sin(a) * rr * ch * 0.45 * f, (hsh(p.i * 7.3) - 0.5) * 0.04]; };
   const G = [], L = [];
   for (let c = 0; c <= m; c++) { const x = -W / 2 + c * (cw + gap) - gap / 2; G.push([[x, C0[1] - H / 2, 0], [x, C0[1] + H / 2, 0], 0.03]); }
-  rows.forEach(x => { const y = rowY[x.i]; G.push([[-W / 2, y - ch / 2 - gap / 2, 0], [W / 2, y - ch / 2 - gap / 2, 0], 0.025]); L.push({ p: [-W / 2 - 0.1, y, 0], h: x.k, n: x.n, gi: x.i, cls: 'grp right-al' }); });
-  g2.forEach((x, c) => L.push({ p: [-W / 2 + c * (cw + gap) + cw / 2, C0[1] + H / 2 + 0.14, 0], h: short(x.k, 14), cls: 'tick col' }));
-  L.push({ p: [0, C0[1] + H / 2 + 0.42, 0], h: `Rows: ${FACETS[TB.group].n} · Columns: ${FACETS[DG2.facet].n} · bubble area = papers`, cls: 'note' });
-  return { anchor, jit: 0.006, G, L, cam: { yaw: 0, pitch: 0, span: [H + 1.1, W + 3.0], t: [-0.8, C0[1] + 0.15, 0] } };
+  rows.forEach(x => { const y = rowY[x.i]; G.push([[-W / 2, y - ch / 2 - gap / 2, 0], [W / 2, y - ch / 2 - gap / 2, 0], 0.025]); L.push({ p: [-W / 2 - 0.12, y, 0], h: x.k, n: x.n, gi: x.i, cls: 'grp right-al' }); });
+  g2.forEach((x, c) => L.push({ p: [-W / 2 + c * (cw + gap) + cw / 2, C0[1] + H / 2 + 0.15, 0], h: short(x.k, 18), cls: 'tick col' }));
+  L.push({ p: [0, C0[1] + H / 2 + 0.48, 0], h: `Rows: ${FACETS[TB.group].n} · Columns: ${FACETS[DG2.facet].n} · bubble area = papers`, cls: 'note' });
+  return { anchor, jit: 0.006, G, L, cam: { yaw: 0, pitch: 0, span: [H + 2.1, W + 3.4], t: [-0.85, C0[1] + 0.05, 0] } };
 }
 function layoutBars(g) {
   const W = 8.2, H = 4.6, bins = Y1 - Y0 + 1, bw = W / bins, by = new Array(bins).fill(0).map(() => []);
@@ -3669,8 +3967,8 @@ function layoutTreemap(g) {
     if (r.w > 0.55 && r.h > 0.3) L.push({ p: [r.x + 0.04, r.y + r.h - 0.04, 0], h: r.x0.k, n: r.x0.n, gi: r.x0.i, cls: 'grp tl2' });
   }
   const anchor = p => { const s = cell.get(DGIDX[p.i] * 64 + DG2IDX[p.i]); if (!s) return [0, C0[1], 0]; return [s.x + 0.012 + hsh(p.i * 2.3) * (s.w - 0.024), s.y + 0.012 + hsh(p.i * 4.7) * (s.h - 0.024), (hsh(p.i * 6.1) - 0.5) * 0.03]; };
-  L.push({ p: [0, C0[1] + H / 2 + 0.3, 0], h: `${FACETS[TB.group].n} › ${FACETS[DG2.facet].n} · area = papers`, cls: 'note' });
-  return { anchor, jit: 0.004, G, L, cam: { yaw: 0, pitch: 0, span: [H + 1.2, W + 1.0], t: [0, C0[1], 0] } };
+  L.push({ p: [0, C0[1] + H / 2 + 0.44, 0], h: `${FACETS[TB.group].n} › ${FACETS[DG2.facet].n} · area = papers`, cls: 'note' });
+  return { anchor, jit: 0.004, G, L, cam: { yaw: 0, pitch: 0, span: [H + 1.65, W + 1.0], t: [0, C0[1] + 0.05, 0] } };
 }
 // wheel with categorical rings when the second axis is not time
 function layoutWheel2(g) {
@@ -3729,7 +4027,7 @@ function vpSync() {
 
 // ================= Insights: linked charts over the same filters & drill-down =================
 // palette: validated dark-mode categorical slots (dataviz reference, OKLab ΔE checked vs #0c0c0d)
-const IN_DESIGN = [['M', 'Meta-analysis', '#338ced'], ['R', 'Randomised trial', '#e76624'], ['C', 'Clinical study', '#00a888'], ['V', 'Review', '#d28e05'], ['P', 'Preclinical', '#e24d8b'], ['J', 'Other article', '#0aac23']];
+const IN_DESIGN = [['M', 'Meta-analysis', '#338ced'], ['R', 'Randomised trial', '#e76624'], ['C', 'Clinical study', '#00a888'], ['V', 'Review', '#d28e05'], ['P', 'Preclinical', '#e24d8b'], ['J', 'Journal article', '#0aac23']];
 const IN_SEQ = ['#0e3d7e', '#0f4a96', '#1757ac', '#1b64be', '#2370cd', '#257de0', '#338ced', '#519ced', '#6aabf1', '#84b9f3', '#9dc8f7'];
 const inDes = t => t === 'M' ? 0 : t === 'R' ? 1 : (t === 'C' || t === 'O' || t === 'H') ? 2 : t === 'V' ? 3 : t === 'J' ? 5 : 4;
 const IN = { y0: 1990, brush: null };
